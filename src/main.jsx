@@ -256,22 +256,56 @@ function formatAudioTime(seconds) {
   return `${minutes}:${String(remainder).padStart(2, '0')}`;
 }
 
+function AudioUnavailable({ note }) {
+  return <div className="audio-unavailable" role="status">
+    <p className="audio-unavailable-title">التسجيل غير متاح حاليًا</p>
+    {note && <p>{note}</p>}
+  </div>;
+}
+
 function AudioPlayer({ src, title, onPlayingChange }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState('');
+  const [failed, setFailed] = useState(false);
+  const stallTimer = useRef(null);
+
+  const clearStall = () => {
+    if (stallTimer.current) { clearTimeout(stallTimer.current); stallTimer.current = null; }
+  };
+
+  const fail = message => {
+    clearStall();
+    setFailed(true);
+    setPlaying(false);
+    setError(message || '');
+    onPlayingChange?.(false);
+    const audio = audioRef.current;
+    if (audio) { try { audio.pause(); } catch { /* nothing left to pause */ } }
+  };
+
+  useEffect(() => () => {
+    clearStall();
+    const audio = audioRef.current;
+    if (audio) { try { audio.pause(); } catch { /* already gone */ } }
+  }, []);
 
   const togglePlayback = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || failed) return;
     if (audio.paused) {
       setError('');
+      // A dead host leaves the request pending forever and never fires `error`.
+      clearStall();
+      stallTimer.current = setTimeout(() => {
+        if (audio.readyState === 0) fail('تعذر الوصول إلى مصدر الصوت. يرجى المحاولة لاحقًا.');
+      }, 12000);
       try {
         await audio.play();
       } catch {
-        setError('تعذر تشغيل المقطع. يرجى التحقق من مصدر الصوت والمحاولة مجددًا.');
+        fail('تعذر تشغيل المقطع من مصدره الحالي.');
       }
     } else {
       audio.pause();
@@ -283,6 +317,8 @@ function AudioPlayer({ src, title, onPlayingChange }) {
     setDuration(Number.isFinite(audioDuration) ? audioDuration : 0);
   };
 
+  if (failed) return <AudioUnavailable note={error} />;
+
   return <div>
     <audio
       ref={audioRef}
@@ -291,12 +327,13 @@ function AudioPlayer({ src, title, onPlayingChange }) {
       preload="none"
       src={src}
       onTimeUpdate={event => setCurrentTime(event.currentTarget.currentTime)}
-      onLoadedMetadata={updateDuration}
+      onLoadedMetadata={event => { clearStall(); updateDuration(event); }}
+      onCanPlay={clearStall}
       onDurationChange={updateDuration}
-      onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
+      onPlay={() => { clearStall(); setPlaying(true); onPlayingChange?.(true); }}
       onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
       onEnded={() => { setPlaying(false); setCurrentTime(0); onPlayingChange?.(false); }}
-      onError={() => setError('تعذر تحميل المقطع الصوتي. يرجى المحاولة لاحقًا.')}
+      onError={() => fail('تعذر تحميل المقطع الصوتي من مصدره. يرجى المحاولة لاحقًا.')}
     />
     <div className="audio-player">
       <button
@@ -336,6 +373,12 @@ function AudioPlayer({ src, title, onPlayingChange }) {
 }
 
 function SpotifyEmbed({ record = {}, title = '', spotifyUrl = '', compact = false, onPlayingChange }) {
+  if (record.audioUnavailable) {
+    return <div className="spotify-player">
+      {!compact && <h2>استماع</h2>}
+      <AudioUnavailable note={record.audioNote} />
+    </div>;
+  }
   if (record.audioUrl) {
     return <div className="spotify-player">
       {!compact && <h2>استماع</h2>}

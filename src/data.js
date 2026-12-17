@@ -363,7 +363,7 @@ const filmOverrides={
 
 const songOverrides={
 "rubaiyat":{
-"audioUrl":"https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Roba3yat.Elkhyam.mp3",
+"audioUrl":"https://web.archive.org/web/20241213150303/https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Roba3yat.Elkhyam.mp3",
 "lyrics":[
 "سمــعت صـوتاً هاتــفاً في السحر نادى من الغـيب غفاة البشر",
 "هبوا املأوا كــأس المـنى قبل أن تملأ كأس العـــمر كف القدر",
@@ -399,7 +399,7 @@ const songOverrides={
 },
 "enta":{
 "no":60,"summary":"صاغت «أنت عمري» علاقة حب طويلة في صورة عاطفية واسعة، وتجمع بين غناء أم كلثوم وكتابة أحمد شفيق كامل ولحن محمد عبد الوهاب. بدأت العلاقة الموسيقية المتكررة بين المطربة والملحن بعد سنوات من التعاون، وصارت هذه الأغنية واحدة من أشهر أعمالهما المشتركين. تم تسجيلها وطرحها في عام ١٩٦٤ وفق المصادر المتداولة، ويظل وصفها بالغني العاطفي أقرب إلى مضمونها دون ذكر نصها.","occasion":"أغنية مستقلة من دار المونولوج العاطفي",
-"audioUrl":"https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Enta.3omry.mp3",
+"audioUrl":"https://web.archive.org/web/20240116172711/https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Enta.3omry.mp3",
 "lyrics":`رجعوني عينيك لأيامي اللي راحوا
 علموني أندم على الماضي وجراحه
 اللي شفته قبل ما تشوفك عينيا
@@ -501,7 +501,7 @@ const songOverrides={
 },
 "atlal":{
 "no":61,"summary":"تظهر «الأطلال» في ذاكرة أم كلثوم بصفتها أغنية كبيرة تتحول فيه النداء والذكريات إلى محنة غنائية واسعة. كلماتها للشاعر إبراهيم ناجي ولحنها رياض السنباطي، وقد سُجلت عام ١٩٦٦. تقوم قصتها الموسيقية على قلب الشعر البصري إلى صياغة شعبية، وتعلو فيها النبرة التأملية والحزن دون الاعتماد على سرد قصصي مباشر.","occasion":"أغنية مستقلة",
-"audioUrl":"https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Elatlal.mp3",
+"audioUrl":"https://web.archive.org/web/20230520222705/https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Elatlal.mp3",
 "lyrics":`يا فؤادي، يا فؤادي، يا فؤادي لا تسل أين الهوى
 يا فؤادي، يا فؤادي لا تسل أين الهوى
 كان صرحاً من خيالٍ فهوى
@@ -562,7 +562,7 @@ const songOverrides={
 "sources":["https://ar.wikipedia.org/wiki/%D8%A3%D9%85_%D9%83%D8%AB%D9%84%D8%AB%D9%88%D9%85_(%D9%85%D8%B7%D8%B1%D8%A8%D8%A9)","https://en.wikipedia.org/wiki/Umm_Kulthum"],"verified":true,"notes":"تختلف بعض القوائم في سنة تسجيلها أو إصدارها، والسجل الحالي ١٩٦٦ هو الأرجح ويظل قابلًا للمراجعة بقاعدة موسيقية متخصصة."
 },
 "alf":{
-"audioUrl":"https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Alf.Lela.W.Lela.mp3",
+"audioUrl":"https://web.archive.org/web/20230506202306/https://serv100.albumaty.com/dl/alf/om-kalsoum/Albumaty.com.Om.Kalsoum.Alf.Lela.W.Lela.mp3",
 "lyrics":`يا حبيبي، يا حبيبي، يا حبيبي
 الليل وسماه ونجومه وقمره، قمره وسهره
 وإنت وأنا يا حبيبي أنا يا حياتي أنا
@@ -636,7 +636,7 @@ const songOverrides={
 زي الليلة، زي الليلة، الليلة زي الليلة`
 },
 "ahwak":{
-"audioUrl":"https://serv100.albumaty.com/dl/3en/abd-elhalim/singels/06.Ahwak.mp3",
+"audioUrl":"https://web.archive.org/web/20240927001558/https://serv100.albumaty.com/dl/3en/abd-elhalim/singels/06.Ahwak.mp3",
 "lyrics":`أهواك وأتمنّى لو أنساك وأنسى روحي ويّاك
 وإن ضاعت يبقى فداك لو تنساني
 وأنساك وأتاريني بنسى جفاك وأشتاق لعذابي معاك
@@ -675,7 +675,7 @@ const songOverrides={
 وساعتها يهون في هواك في هواك طول حرماني`
 },
 "gana-el-hawa":{
-"audioUrl":"https://serv100.albumaty.com/dl/3en/abd-elhalim/singels/44.Gana_El_Hawa.mp3",
+"audioUrl":"",
 "lyrics":`جانا الهوى جانا، ورمانـا الـهـوى رمـانا
 جانا الهوى جانا، ورمانـا الـهـوى رمـانا
 ورمش الأسمراني شبكنـا بالهـوى
@@ -779,7 +779,7 @@ const songOverrides={
 اللي شبـكنا يخلصنا`
 },
 "ala-hasab-wedad":{
-"audioUrl":"https://serv100.albumaty.com/dl/3en/abd-elhalim/singels/09.Ala_Hesb_Wedad.mp3",
+"audioUrl":"https://web.archive.org/web/20220605040343/https://serv100.albumaty.com/dl/3en/abd-elhalim/singels/09.Ala_Hesb_Wedad.mp3",
 "lyrics":`على حسب وداد قلبي يا بوي
 راح أقول للزين سلامات
 سلامات، سلامات، سلامات
@@ -963,7 +963,7 @@ const songOverrides={
 كل ده كان ليه`
 },
 "la-mosh-ana-ely-abky":{
-"audioUrl":"https://serv2.albumaty.com/2025/Albumaty.Com_mhmd_abd_alwhab_la_msh_ana_ally_abky.mp3",
+"audioUrl":"https://web.archive.org/web/20260116170130/https://serv2.albumaty.com/2025/Albumaty.Com_mhmd_abd_alwhab_la_msh_ana_ally_abky.mp3",
 "lyrics":`لا مش أنا اللى ابكي
 ولا أنا اللى اشكى
 لو جار عليا هواك
@@ -1021,7 +1021,7 @@ const songOverrides={
 ارجع لك تانى لا`
 },
 "emta-el-zaman":{
-"audioUrl":"https://ls1.arabmelody.net/41/L7n_me_Amte_Al-zman_5063.mp3",
+"audioUrl":"https://web.archive.org/web/20171001180428/http://ls1.arabmelody.net/41/L7n_me_Amte_Al-zman_5063.mp3",
 "lyrics":`امتى الزمان يسمح يا جميل واسهر معاك على شط النيل
 الجو كله سكون والورد نام عالغصون
 والقمر طالل علينا و العذول غاب عن عنينا
@@ -1039,7 +1039,7 @@ const songOverrides={
 قاعدين سوا  على شط النيل`
 },
 "ya-habaybi-ya-ghaybin":{
-"audioUrl":"https://abd.albumaty.com/uploads/songs/Fared.Al2trsh/Nagham.Fi.Hayati.Enta.Habibi/1 - Ya Habaybi Ya Ghaybin.mp3",
+"audioUrl":"",
 "lyrics":`يا حبايبي يا غايبين، واحشيني يا غاليين
 آه يا حبايبي يا غايبين، واحشيني يا غاليين
 لو أغمض وأفتح، لو أغمض وأفتح وألاقيكم جايين، جايين
@@ -1144,7 +1144,7 @@ const songOverrides={
 قلبى و مفتاحه و مفتاحه دول ملك ايديك`
 },
 "ya-habibi-taala-elhaani":{
-"audioUrl":"https://serv100.albumaty.com/dl/alf/asmhan/Albumaty.Asmhan.Ya.Habiby.T3ala.El.72ny.mp3",
+"audioUrl":"",
 "lyrics":`يا حبيبى تعالا الحقنى شوف اللى جرا لى
 من بعدك
 سهرانه من وجدى بناجى خيالك
@@ -1167,7 +1167,7 @@ const songOverrides={
 ولا عندى لا عم ولاب اب ولاجد اشكيلو`
 },
 "ana-ahwa":{
-"audioUrl":"https://serv100.albumaty.com/dl/alf/asmhan/Albumaty.Asmhan.Ahwa.mp3",
+"audioUrl":"",
 "lyrics":`قهوه .. قهوه
 انا انا انا انا اهوا
 يا مين يقول لى قهوه
@@ -1190,7 +1190,7 @@ const songOverrides={
 انا انا انا انا اهوا`
 },
 "ya-touyour":{
-"audioUrl":"https://serv100.albumaty.com/dl/alf/asmhan/Albumaty.Asmhan.Ya.Tyor.mp3",
+"audioUrl":"",
 "lyrics":`يا طيور غني حبي وانشدي وجدي وآمالى
 للي جنبي واللــي شايف ماجرى لي
 اشتـــكى لـــه يبتسم ويزيـــد ولوعـــــي
@@ -1255,7 +1255,7 @@ const songOverrides={
 حافضل انا برضه انا`
 },
 "leh-khaletny-ahebak":{
-"audioUrl":"https://ls1.arabmelody.net/124/L7n_me_Leh_Khltne_A7bk_9456.mp3",
+"audioUrl":"",
 "lyrics":`ليه خليتنى احبك .. لا تلومنى ولا اعاتبك
 فين اهرب من حبك.. روح منك لله
 بدموعى الحيرانه ..و عيونى السهرانه
@@ -1282,7 +1282,7 @@ const songOverrides={
 ليه ليه`
 },
 "saat-saat":{
-"audioUrl":"https://serv100.albumaty.com/dl/sen/sabah/30_-_Saat_Saat.mp3",
+"audioUrl":"https://web.archive.org/web/20260110121524/https://serv100.albumaty.com/dl/sen/sabah/30_-_Saat_Saat.mp3",
 "lyrics":`ساعات ساعات
 احب عمري ...واعشق الحاجات
 احب كل الناس .. واتملي احساس
@@ -1316,7 +1316,7 @@ const songOverrides={
 احب عمري واعشق الحاجات`
 },
 "zi-el-asal":{
-"audioUrl":"https://serv100.albumaty.com/dl/sen/sabah/32_-_Zay_Elasl.mp3",
+"audioUrl":"https://web.archive.org/web/20230129083521/https://serv100.albumaty.com/dl/sen/sabah/32_-_Zay_Elasl.mp3",
 "lyrics":`قابلت كتير
 فرشوا لي عشاني الارض حرير
 وشفت كتير وماشفتش زي حبيبي امير
@@ -1341,7 +1341,7 @@ const songOverrides={
 زي العسل على قلبي هواه`
 },
 "yana-yana":{
-"audioUrl":"https://serv100.albumaty.com/dl/sen/sabah/29_-_Yana_Yana.mp3",
+"audioUrl":"https://web.archive.org/web/20230125211829/https://serv100.albumaty.com/dl/sen/sabah/29_-_Yana_Yana.mp3",
 "lyrics":`يانا يانا يانا يانا
 فى حبيبي اموت انا فى حبيبي
 اموت انا بلهيبي و عذابي وحبيبي
@@ -1376,7 +1376,7 @@ const songOverrides={
 وعلشانه اموت انا`
 },
 "ba-habbak":{
-"audioUrl":"https://serv100.albumaty.com/dl/sen/sabah/27_-_Bh_Fatha_Bh.mp3",
+"audioUrl":"",
 "lyrics":`ب فتحه با باحبك .. ب كسره بي بشده
 ب فتحه با باحبك.. ب كسره بي بشده
 ر ضمه روحي .. روحي جنبك
@@ -1410,7 +1410,7 @@ const songOverrides={
 ر ضمه روحي .. روحي جنبك`
 },
 "batwanes-beek":{
-"audioUrl":"https://serv100.albumaty.com/dl/waw/warda/Batwanes_Beek.mp3",
+"audioUrl":"https://web.archive.org/web/20220508222400/https://serv100.albumaty.com/dl/waw/warda/Batwanes_Beek.mp3",
 "lyrics":`بتونس بيك وانت معايا
 بتونس بيك وبلاقي بقربك دنيايا
 لما تقرب انا بتونس بيك
@@ -1455,7 +1455,7 @@ const songOverrides={
 بتونس بيك وانت معايا`
 },
 "haremt-ahebak":{
-"audioUrl":"https://abd.albumaty.com/uploads/songs/Warda/7aramt.A7ebak/01.7arramt A7ebak.mp3",
+"audioUrl":"",
 "lyrics":`حرمت احبك ما تحبنيش
 وابعد بقلبك وسيبنى اعيش
 ولا تشاغلنى ولا تحايلني
@@ -1537,7 +1537,7 @@ const songOverrides={
 إيه رأيك (آه) رأيك (آه) جرب ووصفلي`
 },
 "wehyat-eineik":{
-"audioUrl":"https://cdn1.esm3.com/music/162/shadia39.mp3",
+"audioUrl":"https://web.archive.org/web/20220122232013/https://cdn1.esm3.com//music/162/shadia39.mp3",
 "lyrics":`وحياة عينيك وفداها عينيّ أنا بحبك قد عينيّ
 وحياة عينيك وفداها عينيّ أنا بحبك قد عينيّ
 لاء قد روحي لاء، لاء شوية
@@ -1616,7 +1616,7 @@ const songOverrides={
 ميحبش مرتين`
 },
 "ya-habibty-ya-masr":{
-"audioUrl":"https://serv100.albumaty.com/songs_2020/Albumaty.Com_shadyt_ya_hbybty_ya_msr.mp3",
+"audioUrl":"",
 "lyrics":`يابلادى
 يا احلى البلاد يا بلادى
 فداكى انا والولاد يا بلادى
@@ -1665,7 +1665,7 @@ const songOverrides={
 في جاه نبي الهدى ومقامه .. عليك صلاة الله وسلامه`
 },
 "qariat":{
-"audioUrl":"https://serv100.albumaty.com/dl/3en/abd-elhalim/singels/57.Kareaat_Al_Fengan.mp3",
+"audioUrl":"",
 "lyrics":`جلست والخوف بعينيها .. تتـأمـل فنجـانى الـمقلوب
 قالت يا ولدى لا تحـزن .. الحـب علـيك هـو الـمكتـوب
 يا ولدى .. قـد مات شهيــداً .. من مات فـداء للمحبـوب ياولدى ياولدي
@@ -1713,6 +1713,23 @@ export const A=baseA.map(a=>({
   sources:[...((artistOverrides[a.id]||{}).sources||a.sources||[]),...(filmographyUrls[a.id]?[filmographyUrls[a.id]]:[])],
   filmographyUrl:filmographyUrls[a.id]||""
 }));
+const noAudio=new Set([
+"ana-ahwa",
+"ba-habbak",
+"gana-el-hawa",
+"haremt-ahebak",
+"leh-khaletny-ahebak",
+"qariat",
+"ya-habaybi-ya-ghaybin",
+"ya-habibi-taala-elhaani",
+"ya-habibty-ya-masr",
+"ya-touyour",
+"wayak-wayak",
+"yalli-shaghalti-elalb",
+"ya-leil-warda"
+]);
+const noAudioNote="التسجيل غير متاح حاليًا: النسخة التي كان الموقع يحملها توقفت، ولم نجد نسخة أخرى موثوقة نستطيع تشغيلها من هنا.";
+
 const songSummaries={
 "rubaiyat":"تأمل غنائي في تقلّب الزمن وقِصر العمر، يدعو إلى اغتنام الحاضر والتواضع أمام أسرار الحياة والقدر.",
 "alf":"حكاية عاطفية تتخذ من ألف ليلة وليلة وصورها الخيالية إطارًا للغزل والاحتفاء بالمحبوب.",
@@ -1749,4 +1766,4 @@ const songSummaries={
 "in-rah-menak-ya-ain":"حديث مع النفس عن تجاوز حبيب راحل واستعادة القوة، رغم بقاء أثر الحب والذكريات.",
 "ya-habibty-ya-masr":"أغنية وطنية تحتفي بمصر وأهلها ونيلها، وتعبّر عن الانتماء والتضحية من أجل الوطن."
 };
-export const S=[...baseS,...addedSongs].map(s=>({ ...s, no:songOverrides[s.id]?.no||0, spotifyUrl:s.spotifyUrl||"", previewUrl:s.previewUrl||"", sources:s.sources||[],verified:s.verified??false,notes:s.notes||"", ...(songOverrides[s.id]||{}), summary:songOverrides[s.id]?.summary||s.summary||songSummaries[s.id]||""}));
+export const S=[...baseS,...addedSongs].map(s=>({ ...s, audioUnavailable:noAudio.has(s.id), audioNote:noAudio.has(s.id)?noAudioNote:"", no:songOverrides[s.id]?.no||0, spotifyUrl:s.spotifyUrl||"", previewUrl:s.previewUrl||"", sources:s.sources||[],verified:s.verified??false,notes:s.notes||"", ...(songOverrides[s.id]||{}), summary:songOverrides[s.id]?.summary||s.summary||songSummaries[s.id]||""}));
