@@ -476,6 +476,8 @@ function Artist({ id }) {
   const a = AM[id];
   if (!a) return <NotFound />;
   const i = A.indexOf(a);
+  const [wIndex, setWIndex] = useState(null);
+  useEffect(() => { let on = true; import('./works.js').then(mod => { if (on) setWIndex(mod.W); }).catch(() => {}); return () => { on = false; }; }, []);
   const works = a.w.map(x => {
     const kind = x[0];
     if (kind === 'p') {
@@ -498,6 +500,8 @@ function Artist({ id }) {
   const filmWorks = works.filter(w => w.kind === 'فيلم');
   const playWorks = works.filter(w => w.kind === 'مسرحية');
   const nonFilmWorks = works.filter(w => w.kind !== 'فيلم' && w.kind !== 'مسرحية');
+  const curated = new Set(works.map(w => nz(w.title)));
+  const moreWorks = (wIndex || []).filter(w => w.cr.some(c => c[0] === a.id) && !curated.has(nz(w.ar))).sort((x, y) => (x.y == null ? 9999 : x.y) - (y.y == null ? 9999 : y.y));
   return <section className="view"><Crumb section="#/artists" title="الوجوه" current={a.ar} />
     <article className="profile"><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · {a.r.map(x => K[x]).join(' · ')}</p><h1>{a.ar}</h1><p className="latin">{a.en}</p><p className="pull">{a.t}</p>
@@ -514,6 +518,7 @@ function Artist({ id }) {
       {a.r.includes('act') && <div className="sec"><h2>المسيرة السينمائية</h2>{filmWorks.length ? <div className="tw"><table className="works"><thead><tr><th>السنة</th><th>الفيلم</th><th>الصفة</th></tr></thead><tbody>{filmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div> : <p className="note">لا توجد أفلام مفهرسة محليًا في هذا السجل حتى الآن.</p>}{a.filmographyUrl && <p><a href={a.filmographyUrl} target="_blank" rel="noreferrer">الفيلموجرافيا الكاملة للأفلام على السينما.كوم ↗</a></p>}</div>}
       {playWorks.length > 0 && <div className="sec"><h2>المسرح</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>المسرحية</th><th>الصفة</th></tr></thead><tbody>{playWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
       {nonFilmWorks.length > 0 && <div className="sec"><h2>{a.r.includes('act') ? 'أعمال أخرى' : 'أعماله'}</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th></tr></thead><tbody>{nonFilmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.kind}</td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
+      {moreWorks.length > 0 && <div className="sec"><h2>أعمال موثقة أخرى</h2><p className="note">{ar(moreWorks.length)} عملًا موثقًا من ويكي بيانات وويكيبيديا، خارج ما هو مفصّل أعلاه.</p><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th><th>المصدر</th></tr></thead><tbody>{moreWorks.map(w => <tr key={w.id}><td>{yearLabel(w.y)}</td><td>{w.ar}</td><td>{w.t}</td><td>{w.cr.filter(c => c[0] === a.id).map(c => c[1]).join(' + ')}</td><td>{w.src ? <a href={w.src[0] === 'Q' ? `https://www.wikidata.org/wiki/${w.src}` : w.src} target="_blank" rel="noreferrer">المصدر ↗</a> : '—'}</td></tr>)}</tbody></table></div></div>}
       {co.length > 0 && <div className="sec"><h2>شركاء في أعمال</h2><p>{co.map((b, n) => <React.Fragment key={b.id}>{n ? ' · ' : ''}<a href={`#/artist/${b.id}`}>{b.ar}</a></React.Fragment>)}</p></div>}
       {linkedSongs.length > 0 && <ArtistPreviews artist={a} songs={linkedSongs} />}
     </div></article><ShareAndTail related={related} items={AR} i={AR.indexOf(a)} type="artist" /></section>;
