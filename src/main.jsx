@@ -21,50 +21,50 @@ const AR = A.filter(x => x.w.length);
 const own = (map, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : undefined;
 
 const IMG = {
-  'artist:umm': { u: '/images/artist-umm.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أم كلثوم في صورة فوتوغرافية بجوار الأهرامات' },
-  'artist:halim': { u: '/images/artist-halim.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ في صورة فوتوغرافية' },
-  'artist:wahab': { u: '/images/film-wardaabyad.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمد عبد الوهاب في ملصق فيلم الوردة البيضاء (1933)' },
-  'artist:farid': { u: '/images/artist-farid.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٣٫٠ · تصوير Cyrus243', alt: 'فريد الأطرش ممثلاً ومطرباً يحمل العود' },
-  'artist:asmahan': { u: '/images/artist-asmahan.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أسمهان في صورة شخصية بالأبيض والأسود' },
-  'artist:laila': { u: '/images/artist-laila.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ليلى مراد في صورة شخصية بالأبيض والأسود في الأربعينيات' },
-  'artist:sabah': { u: '/images/artist-sabah.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'صباح في صورة من عام 1961' },
-  'artist:warda': { u: '/images/artist-warda.jpg', c: 'ويكيميديا كومنز · الملكية العامة في الجزائر', alt: 'وردة الجزائرية في صورة عام 1977' },
-  'film:almaz-abdo': { u: '/images/artist-warda.jpg', c: 'ويكيميديا كومنز · الملكية العامة في الجزائر', alt: 'صورة وردة الجزائرية، بطلة فيلم ألمظ وعبده الحامولي' },
-  'film:amira-al-arab': { u: '/images/artist-warda.jpg', c: 'ويكيميديا كومنز · الملكية العامة في الجزائر', alt: 'صورة وردة الجزائرية، بطلة فيلم أميرة العرب' },
-  'artist:faten': { u: '/images/film-faten.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة في صورة فوتوغرافية' },
-  'artist:shadia': { u: '/images/film-shadia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'شادية في صورة فوتوغرافية من عام 1957' },
-  'artist:omar': { u: '/images/artist-omar.jpg', c: 'ويكيميديا كومنز · CC0', alt: 'عمر الشريف في بطولة بريدج بأمستردام عام 1967' },
-  'artist:ismail': { u: '/images/film-ismail.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'إسماعيل ياسين في صورة فوتوغرافية' },
-  'artist:soad': { u: '/images/film-zoza.jpg', c: 'ويكيميديا كومنز · الملكية العامة', alt: 'سعاد حسني في صورة فوتوغرافية' },
-  'artist:hind': { u: '/images/film-hind.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'هند رستم في صورة فوتوغرافية من خمسينيات القرن العشرين' },
-  'artist:nadia': { u: '/images/artist-nadia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'نادية لطفي في صورة فوتوغرافية' },
-  'artist:tahia': { u: '/images/artist-tahia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'تحية كاريوكا في صورة فوتوغرافية' },
-  'artist:samia': { u: '/images/artist-samia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'سامية جمال في صورة فوتوغرافية' },
-  'artist:rihani': { u: '/images/artist-rihani.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'نجيب الريحاني في صورة فوتوغرافية' },
-  'artist:wahbi': { u: '/images/artist-wahbi.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'يوسف وهبي في صورة فوتوغرافية' },
-  'artist:meligy': { u: '/images/film-meligy.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمود المليجي في لقطة من فيلم سيف الجلاد (1944)' },
-  'artist:rushdy': { u: '/images/artist-rushdy.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'رشدي أباظة في صورة فوتوغرافية' },
-  'artist:zulfikar': { u: '/images/artist-zulfikar.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'صلاح ذو الفقار في صورة فوتوغرافية' },
-  'artist:wagdi': { u: '/images/artist-wagdi.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أنور وجدي في صورة فوتوغرافية' },
-  'film:intisar': { u: '/images/artist-asmahan.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أسمهان بطلة فيلم انتصار الشباب (1941)' },
-  'film:wardaabyad': { u: '/images/film-wardaabyad.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ملصق فيلم الوردة البيضاء (1933)' },
-  'film:wedad': { u: '/images/film-wedad.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أم كلثوم في فيلم وداد (1936)' },
-  'film:salama': { u: '/images/film-salama.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'لقطة من فيلم سلامة (1945)' },
-  'film:ghazl': { u: '/images/film-ghazl.jpg', c: 'ويكيميديا كومنز · الملكية العامة', alt: 'نجيب الريحاني مع بعض الممثلين في كواليس غزل البنات (1949)' },
-  'film:afrita': { u: '/images/film-afrita.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فريد الأطرش وسامية جمال في عفريتة هانم (1949)' },
-  'film:sira': { u: '/images/film-faten.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة بطلة صراع في الوادي (1954)' },
-  'film:ismailg': { u: '/images/film-ismail.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'إسماعيل ياسين بطل إسماعيل ياسين في الجيش (1955)' },
-  'film:lahn': { u: '/images/artist-halim.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ بطل لحن الوفاء (1955)' },
-  'film:shabab': { u: '/images/film-shadia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'شادية بطلة شباب امرأة (1956)' },
-  'film:bab': { u: '/images/film-hind.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'هند رستم بطلة باب الحديد (1958)' },
-  'film:bayn': { u: '/images/film-faten.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة بطلة بين الأطلال (1959)' },
-  'film:doaa': { u: '/images/film-faten.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة بطلة دعاء الكروان (1959)' },
-  'film:zawja': { u: '/images/film-shadia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'شادية بطلة الزوجة الثانية (1967)' },
-  'film:abi': { u: '/images/artist-halim.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ بطل أبي فوق الشجرة (1969)' },
-  'film:ard': { u: '/images/film-meligy.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمود المليجي ويوسف وهبي في لقطة من فيلم سيف الجلاد (1944)، والمليجي بطل الأرض' },
-  'film:zoza': { u: '/images/film-zoza.jpg', c: 'ويكيميديا كومنز · الملكية العامة', alt: 'سعاد حسني في لقطة من فيلم خلي بالك من زوزو (1972)' },
-  'film:karnak': { u: '/images/film-karnak.jpg', c: 'ويكيميديا كومنز · الملكية العامة', alt: 'ملصق فيلم الكرنك (1975)' },
-  'film:mummy': { u: '/images/film-mummy.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ملصق فيلم المومياء لعام ١٩٦٩' }
+  'artist:umm': { u: '/images/artist-umm.jpg', w: 960, h: 743, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أم كلثوم في صورة فوتوغرافية بجوار الأهرامات' },
+  'artist:halim': { u: '/images/artist-halim.jpg', w: 455, h: 600, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ في صورة فوتوغرافية' },
+  'artist:wahab': { u: '/images/film-wardaabyad.jpg', w: 960, h: 1386, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمد عبد الوهاب في ملصق فيلم الوردة البيضاء (1933)' },
+  'artist:farid': { u: '/images/artist-farid.jpg', w: 600, h: 710, c: 'ويكيميديا كومنز · CC BY-SA ٣٫٠ · تصوير Cyrus243', alt: 'فريد الأطرش ممثلاً ومطرباً يحمل العود' },
+  'artist:asmahan': { u: '/images/artist-asmahan.jpg', w: 720, h: 894, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أسمهان في صورة شخصية بالأبيض والأسود' },
+  'artist:laila': { u: '/images/artist-laila.jpg', w: 825, h: 1200, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ليلى مراد في صورة شخصية بالأبيض والأسود في الأربعينيات' },
+  'artist:sabah': { u: '/images/artist-sabah.jpg', w: 842, h: 842, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'صباح في صورة من عام 1961' },
+  'artist:warda': { u: '/images/artist-warda.jpg', w: 315, h: 480, c: 'ويكيميديا كومنز · الملكية العامة في الجزائر', alt: 'وردة الجزائرية في صورة عام 1977' },
+  'film:almaz-abdo': { u: '/images/artist-warda.jpg', w: 315, h: 480, c: 'ويكيميديا كومنز · الملكية العامة في الجزائر', alt: 'صورة وردة الجزائرية، بطلة فيلم ألمظ وعبده الحامولي' },
+  'film:amira-al-arab': { u: '/images/artist-warda.jpg', w: 315, h: 480, c: 'ويكيميديا كومنز · الملكية العامة في الجزائر', alt: 'صورة وردة الجزائرية، بطلة فيلم أميرة العرب' },
+  'artist:faten': { u: '/images/film-faten.jpg', w: 424, h: 642, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة في صورة فوتوغرافية' },
+  'artist:shadia': { u: '/images/film-shadia.jpg', w: 960, h: 1431, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'شادية في صورة فوتوغرافية من عام 1957' },
+  'artist:omar': { u: '/images/artist-omar.jpg', w: 960, h: 633, c: 'ويكيميديا كومنز · CC0', alt: 'عمر الشريف في بطولة بريدج بأمستردام عام 1967' },
+  'artist:ismail': { u: '/images/film-ismail.jpg', w: 431, h: 600, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'إسماعيل ياسين في صورة فوتوغرافية' },
+  'artist:soad': { u: '/images/film-zoza.jpg', w: 219, h: 300, c: 'ويكيميديا كومنز · الملكية العامة', alt: 'سعاد حسني في صورة فوتوغرافية' },
+  'artist:hind': { u: '/images/film-hind.jpg', w: 960, h: 1378, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'هند رستم في صورة فوتوغرافية من خمسينيات القرن العشرين' },
+  'artist:nadia': { u: '/images/artist-nadia.jpg', w: 353, h: 534, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'نادية لطفي في صورة فوتوغرافية' },
+  'artist:tahia': { u: '/images/artist-tahia.jpg', w: 960, h: 1371, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'تحية كاريوكا في صورة فوتوغرافية' },
+  'artist:samia': { u: '/images/artist-samia.jpg', w: 493, h: 624, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'سامية جمال في صورة فوتوغرافية' },
+  'artist:rihani': { u: '/images/artist-rihani.jpg', w: 220, h: 195, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'نجيب الريحاني في صورة فوتوغرافية' },
+  'artist:wahbi': { u: '/images/artist-wahbi.jpg', w: 372, h: 500, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'يوسف وهبي في صورة فوتوغرافية' },
+  'artist:meligy': { u: '/images/film-meligy.jpg', w: 640, h: 526, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمود المليجي في لقطة من فيلم سيف الجلاد (1944)' },
+  'artist:rushdy': { u: '/images/artist-rushdy.jpg', w: 338, h: 481, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'رشدي أباظة في صورة فوتوغرافية' },
+  'artist:zulfikar': { u: '/images/artist-zulfikar.jpg', w: 960, h: 1109, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'صلاح ذو الفقار في صورة فوتوغرافية' },
+  'artist:wagdi': { u: '/images/artist-wagdi.jpg', w: 140, h: 170, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أنور وجدي في صورة فوتوغرافية' },
+  'film:intisar': { u: '/images/artist-asmahan.jpg', w: 720, h: 894, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أسمهان بطلة فيلم انتصار الشباب (1941)' },
+  'film:wardaabyad': { u: '/images/film-wardaabyad.jpg', w: 960, h: 1386, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ملصق فيلم الوردة البيضاء (1933)' },
+  'film:wedad': { u: '/images/film-wedad.jpg', w: 167, h: 167, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أم كلثوم في فيلم وداد (1936)' },
+  'film:salama': { u: '/images/film-salama.jpg', w: 960, h: 1439, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'لقطة من فيلم سلامة (1945)' },
+  'film:ghazl': { u: '/images/film-ghazl.jpg', w: 403, h: 292, c: 'ويكيميديا كومنز · الملكية العامة', alt: 'نجيب الريحاني مع بعض الممثلين في كواليس غزل البنات (1949)' },
+  'film:afrita': { u: '/images/film-afrita.jpg', w: 300, h: 201, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فريد الأطرش وسامية جمال في عفريتة هانم (1949)' },
+  'film:sira': { u: '/images/film-faten.jpg', w: 424, h: 642, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة بطلة صراع في الوادي (1954)' },
+  'film:ismailg': { u: '/images/film-ismail.jpg', w: 431, h: 600, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'إسماعيل ياسين بطل إسماعيل ياسين في الجيش (1955)' },
+  'film:lahn': { u: '/images/artist-halim.jpg', w: 455, h: 600, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ بطل لحن الوفاء (1955)' },
+  'film:shabab': { u: '/images/film-shadia.jpg', w: 960, h: 1431, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'شادية بطلة شباب امرأة (1956)' },
+  'film:bab': { u: '/images/film-hind.jpg', w: 960, h: 1378, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'هند رستم بطلة باب الحديد (1958)' },
+  'film:bayn': { u: '/images/film-faten.jpg', w: 424, h: 642, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة بطلة بين الأطلال (1959)' },
+  'film:doaa': { u: '/images/film-faten.jpg', w: 424, h: 642, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة بطلة دعاء الكروان (1959)' },
+  'film:zawja': { u: '/images/film-shadia.jpg', w: 960, h: 1431, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'شادية بطلة الزوجة الثانية (1967)' },
+  'film:abi': { u: '/images/artist-halim.jpg', w: 455, h: 600, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ بطل أبي فوق الشجرة (1969)' },
+  'film:ard': { u: '/images/film-meligy.jpg', w: 640, h: 526, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمود المليجي ويوسف وهبي في لقطة من فيلم سيف الجلاد (1944)، والمليجي بطل الأرض' },
+  'film:zoza': { u: '/images/film-zoza.jpg', w: 219, h: 300, c: 'ويكيميديا كومنز · الملكية العامة', alt: 'سعاد حسني في لقطة من فيلم خلي بالك من زوزو (1972)' },
+  'film:karnak': { u: '/images/film-karnak.jpg', w: 640, h: 922, c: 'ويكيميديا كومنز · الملكية العامة', alt: 'ملصق فيلم الكرنك (1975)' },
+  'film:mummy': { u: '/images/film-mummy.jpg', w: 828, h: 1200, c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ملصق فيلم المومياء لعام ١٩٦٩' }
 };
 
 // Only http(s) URLs and site-relative paths become href/src values. Anything else
@@ -90,7 +90,7 @@ function LinkName({ name }) {
 
 function Placeholder({ label, cls = '', itemKey }) {
   const image = itemKey ? IMG[itemKey] : null;
-  if (image) return <figure className={`ph ${cls} photo`}><img src={image.u} alt={image.alt || label} loading="lazy" /></figure>;
+  if (image) return <figure className={`ph ${cls} photo`}><img src={image.u} width={image.w} height={image.h} alt={image.alt || label} loading="lazy" /></figure>;
   return <figure className={`ph ${cls}`} role="img" aria-label={label}>
     <span>{cls === 'portrait' ? 'صورة أرشيفية' : 'صورة'}<br />تُستكمل من مصدر موثّق</span>
   </figure>;
@@ -169,7 +169,7 @@ function Home() {
         <p className="lede">فهرس مفتوح لوجوه السينما والموسيقى المصرية بين أول فيلم روائي طويل ورحيل عبد الحليم. كل بطاقة تقود إلى أخرى: مطربة إلى ملحّنها، وفيلم إلى مخرجه، وأغنية إلى سنتها.</p>
         <a className="btn" href="#/artists">افتح الفهرس</a>
       </div>
-      <figure className="ph tall photo" aria-label="صورة أم كلثوم"><img src="/images/artist-umm.jpg" alt="أم كلثوم في صورة شخصية من عام ١٩٦٧" loading="lazy" /><figcaption>أم كلثوم · بطاقة رقم ٠٠١</figcaption></figure>
+      <figure className="ph tall photo" aria-label="صورة أم كلثوم"><img src={IMG['artist:umm'].u} width={IMG['artist:umm'].w} height={IMG['artist:umm'].h} alt="أم كلثوم في صورة شخصية من عام ١٩٦٧" loading="lazy" /><figcaption>أم كلثوم · بطاقة رقم ٠٠١</figcaption></figure>
     </div>
     <div className="strip" aria-label="مختارات">
       <a href="#/artist/umm"><small>٠٠١</small><b>أم كلثوم</b><i>Umm Kulthum</i></a>
@@ -186,7 +186,7 @@ function Home() {
       </header>
       <div className="home-era-grid">
         {eras.map(era => <a className="home-era-card" href={era.href} key={era.href}>
-          <img src={era.image.u} alt={era.image.alt} loading="lazy" />
+          <img src={era.image.u} width={era.image.w} height={era.image.h} alt={era.image.alt} loading="lazy" />
           <div className="home-era-copy">
             <small>{era.period}</small>
             <h3>{era.title}</h3>
@@ -197,7 +197,7 @@ function Home() {
     </section>
     <article className="home-story" aria-labelledby="home-story-title">
       <figure className="home-story-photo ph photo">
-        <img src={IMG['artist:umm'].u} alt="أم كلثوم في صورة فوتوغرافية من عام ١٩٦٧" loading="lazy" />
+        <img src={IMG['artist:umm'].u} width={IMG['artist:umm'].w} height={IMG['artist:umm'].h} alt="أم كلثوم في صورة فوتوغرافية من عام ١٩٦٧" loading="lazy" />
         <figcaption>أم كلثوم</figcaption>
       </figure>
       <div className="home-story-copy">
@@ -209,7 +209,7 @@ function Home() {
     </article>
     <article className="home-story" aria-labelledby="home-film-title">
       <figure className="home-story-photo ph photo">
-        <img src={featuredFilmImage.u} alt={featuredFilmImage.alt} loading="lazy" />
+        <img src={featuredFilmImage.u} width={featuredFilmImage.w} height={featuredFilmImage.h} alt={featuredFilmImage.alt} loading="lazy" />
         <figcaption>{featuredFilm.ar} · {ar(featuredFilm.y)}</figcaption>
       </figure>
       <div className="home-story-copy">
@@ -221,7 +221,7 @@ function Home() {
     </article>
     <article className="home-story home-person-story" aria-labelledby="home-person-title">
       <figure className="home-story-photo ph photo">
-        <img src={featuredArtistImage.u} alt={featuredArtistImage.alt} loading="lazy" />
+        <img src={featuredArtistImage.u} width={featuredArtistImage.w} height={featuredArtistImage.h} alt={featuredArtistImage.alt} loading="lazy" />
         <figcaption>{featuredArtist.ar}</figcaption>
       </figure>
       <div className="home-story-copy">
@@ -497,7 +497,7 @@ function Song({ id }) {
     if (related.length < 5 && songPeers[n]) related.push(songPeers[n]);
   }
   return <section className="view"><Crumb section="#/works" title="الأعمال" current={s.ar} />
-    <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
+    <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} width={singerPhoto.w} height={singerPhoto.h} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
       <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
     <SpotifyEmbed record={s} title={s.ar} onPlayingChange={playing => {
       setPlayingSong(current => {
@@ -685,7 +685,7 @@ function Era({ id }) {
     <Crumb section="#/timeline" title="العصور" current={ar(y)} />
     <article className="era-article">
       {image
-        ? <figure className="era-hero ph photo"><img src={image.u} alt={image.alt} loading="lazy" /><figcaption>{image.c}</figcaption></figure>
+        ? <figure className="era-hero ph photo"><img src={image.u} width={image.w} height={image.h} alt={image.alt} loading="lazy" /><figcaption>{image.c}</figcaption></figure>
         : <figure className="era-hero era-placeholder" role="img" aria-label={`أرشيف بصري لعام ${ar(y)}`}><span>{ar(y)}</span></figure>}
       <div className="era-content">
         <p className="kicker">صفحة عصر · {ar(y)}</p>
