@@ -487,3 +487,11 @@
 - المؤلف: Essam Azouz
 - الترخيص: CC BY-SA ٤٫٠
 - السنة: ٢٠١٢
+## شويكار
+
+- الملف المحلي: `public/images/artist-shwikar.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Shwikar3.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/f/fe/Shwikar3.jpg
+- المؤلف: غير معروف، كما هو مسجل في كومنز
+- الترخيص: الملكية العامة في مصر
+- السنة: الستينيات

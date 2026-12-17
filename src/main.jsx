@@ -155,6 +155,7 @@ const IMG = {
   'artist:bayram': { u: '/images/artist-bayram.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'بيرم التونسي في صورة شخصية' },
   'artist:badie': { u: '/images/artist-badie.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'بديع خيري في صورة شخصية' },
   'artist:jahin': { u: '/images/artist-jahin.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz', alt: 'صلاح جاهين في صورة شخصية' },
+  'artist:shwikar': { u: '/images/artist-shwikar.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'شويكار في صورة شخصية' },
 };
 
 function LinkName({ name }) {
@@ -330,7 +331,7 @@ function Artists({ filter = 'all' }) {
     <p className="count" aria-live="polite">{ar(visible.length)} نتيجة</p><button className="clear" type="button" hidden={filter === 'all' && decade === 'all'} onClick={clear}>مسح التصفية</button>
   </header><ol className="index">{visible.map(a => a.w.length
     ? <li key={a.id} data-letter={nz(a.ar)[0]}><a href={`#/artist/${a.id}`}><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y}</span></a></li>
-    : <li key={a.id} data-letter={nz(a.ar)[0]}><span className="rowin"><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y} · بلا أعمال بعد</span></span></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
+    : <li key={a.id} data-letter={nz(a.ar)[0]}><a href={`#/artist/${a.id}`}><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y} · بلا أعمال بعد</span></a></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
 }
 
 function spotifyTrackId(record = {}, spotifyUrl = '') {
@@ -935,6 +936,8 @@ function Sources() {
     ['الضيف أحمد','https://commons.wikimedia.org/wiki/File:El_Deif_Ahmed.png','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['أبو بكر عزت','https://commons.wikimedia.org/wiki/File:Abu_Bakr_Izzat.jpg','ويكيميديا كومنز · الملكية العامة · مصور يعمل لصالح شركة الإنتاج'],
     ['سعيد صالح','https://commons.wikimedia.org/wiki/File:Sa%27eed_Saleh_(1973).jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['شويكار','https://commons.wikimedia.org/wiki/File:Shwikar3.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+
   ];
   return <section className="view about">
     <header className="head"><p className="kicker">المراجع والتراخيص</p><h1>قائمة المصادر</h1></header>
