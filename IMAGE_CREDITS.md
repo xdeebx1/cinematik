@@ -495,3 +495,579 @@
 - المؤلف: غير معروف، كما هو مسجل في كومنز
 - الترخيص: الملكية العامة في مصر
 - السنة: الستينيات
+
+## أبو بكر عزت
+
+- الملف المحلي: `public/images/artist-abubakr.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Abu_Bakr_Izzat.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/9/90/Abu_Bakr_Izzat.jpg
+- المؤلف: مصور يعمل لصالح شركة الإنتاج
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 2012
+
+## أحمد بدير
+
+- الملف المحلي: `public/images/artist-ahmedbadir.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ahmed_Bedir.png
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/0/09/Ahmed_Bedir.png
+- المؤلف: EL Osboa الأسبوع
+- الترخيص: CC BY ٣٫٠
+- التاريخ المذكور في صفحة الملف: 2022
+
+## أحمد رمزي
+
+- الملف المحلي: `public/images/artist-ahmedramzy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ahmed_Ramzy.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/5/5b/Ahmed_Ramzy.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+
+## أحمد زكي
+
+- الملف المحلي: `public/images/artist-ahmedzaki.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ahmed_Zaki_(1979).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/f/f2/Ahmed_Zaki_%281979%29.jpg
+- المؤلف: شركة الإنتاج
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1979
+
+## أنور وجدي
+
+- الملف المحلي: `public/images/artist-wagdi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Anwar_Wagdi.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/b/b7/Anwar_Wagdi.jpg
+- المؤلف: the Company films of film production and distribution
+- الترخيص: ملكية عامة
+
+## إسماعيل ياسين
+
+- الملف المحلي: `public/images/film-ismail.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ismail_Yassin.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/2/22/Ismail_Yassin.jpg
+- المؤلف: Some Photographer working for the production company
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1965
+
+## الضيف أحمد
+
+- الملف المحلي: `public/images/artist-eldeif.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:El_Deif_Ahmed.png
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/e/ea/El_Deif_Ahmed.png
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1970
+
+## الكرنك
+
+- الملف المحلي: `public/images/film-karnak.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:El-Karnak.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/0/03/El-Karnak.jpg
+- المؤلف: Sweety 1990
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1975
+
+## الوردة البيضاء
+
+- الملف المحلي: `public/images/film-wardaabyad.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:The_White_Rose_(1933).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/b/b4/The_White_Rose_%281933%29.jpg
+- المؤلف: Production company
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1933
+
+## بوسي
+
+- الملف المحلي: `public/images/artist-bousi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Poussi(2).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/a/a0/Poussi%282%29.jpg
+- المؤلف: ISLAM KOTB from Alexandria, Egypt
+- الترخيص: CC BY ٢٫٠
+- التاريخ المذكور في صفحة الملف: 2013
+
+## تحية كاريوكا
+
+- الملف المحلي: `public/images/artist-tahia.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Taheyya_Kariokka.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/9/9f/Taheyya_Kariokka.jpg
+- المؤلف: Not credited
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1941
+
+## حسين فهمي
+
+- الملف المحلي: `public/images/artist-husseinfahmy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Hussein_Fahmy.JPG
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/8/8f/Hussein_Fahmy.JPG
+- المؤلف: Raafat
+- الترخيص: CC BY-SA ٣٫٠
+- التاريخ المذكور في صفحة الملف: 2008
+
+## حلمي بكر
+
+- الملف المحلي: `public/images/artist-helmybaker.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Helmy_Bakr.png
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/d/d2/Helmy_Bakr.png
+- المؤلف: EL Osboa الأسبوع
+- الترخيص: CC BY ٣٫٠
+- التاريخ المذكور في صفحة الملف: 2022
+
+## رجاء عبده
+
+- الملف المحلي: `public/images/artist-ragaaabdo.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ragaa_Abdu.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/6/66/Ragaa_Abdu.jpg
+- المؤلف: Bebo106
+- الترخيص: CC0
+- التاريخ المذكور في صفحة الملف: 1940
+
+## رشدي أباظة
+
+- الملف المحلي: `public/images/artist-rushdy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Rushdy_Abaza.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/5/51/Rushdy_Abaza.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1964
+
+## زكي مراد
+
+- الملف المحلي: `public/images/artist-zakimurad.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:%D8%B2%D9%83%D9%8A_%D9%85%D8%B1%D8%A7%D8%AF_(%D9%85%D8%BA%D9%86%D9%8A).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/f/f8/%D8%B2%D9%83%D9%8A_%D9%85%D8%B1%D8%A7%D8%AF_%28%D9%85%D8%BA%D9%86%D9%8A%29.jpg
+- المؤلف: Mithaq.g
+- الترخيص: CC BY-SA ٤٫٠
+- التاريخ المذكور في صفحة الملف: 2018
+
+## زهرة العلا
+
+- الملف المحلي: `public/images/artist-zahraelola.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Zahrat_El-Ola.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/8/8f/Zahrat_El-Ola.jpg
+- المؤلف: Not credited
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1957
+
+## زوزو نبيل
+
+- الملف المحلي: `public/images/artist-zouzounabil.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Zozo_nabil.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/a/ae/Zozo_nabil.jpg
+- المؤلف: غير معروف، كما هو مسجل في كومنز
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1955
+
+## سامية جمال
+
+- الملف المحلي: `public/images/artist-samia.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Samia_Gamal.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/2/2c/Samia_Gamal.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1960
+
+## سعاد حسني
+
+- الملف المحلي: `public/images/film-zoza.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Suad_Husni.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/b/b5/Suad_Husni.jpg
+- المؤلف: Egyptian Production Film Company photographer (The Production Company Sout El Fen ... صوت الفن) IMDb
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1972
+
+## سعيد صالح
+
+- الملف المحلي: `public/images/artist-saidsaleh.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Sa%27eed_Saleh_(1973).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/a/a8/Sa%27eed_Saleh_%281973%29.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1973
+
+## سلامة
+
+- الملف المحلي: `public/images/film-salama.png`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Umm_kulthoum_as_Salamah.png
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/8/81/Umm_kulthoum_as_Salamah.png
+- المؤلف: Uum kulthoum
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1945
+
+## سمير غانم
+
+- الملف المحلي: `public/images/artist-samirghanem.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Samir_Ghanem.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/3/35/Samir_Ghanem.jpg
+- المؤلف: سباق المشاهدين
+- الترخيص: CC BY ٢٫٠
+- التاريخ المذكور في صفحة الملف: 2010
+
+## سهير البابلي
+
+- الملف المحلي: `public/images/artist-soheirbabli.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Soheir_El_Bably.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/4/44/Soheir_El_Bably.jpg
+- المؤلف: شركة الإنتاج
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1972
+
+## سهير رمزي
+
+- الملف المحلي: `public/images/artist-soheirramzy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Soheir_Ramzy_(1970s).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/b/be/Soheir_Ramzy_%281970s%29.jpg
+- المؤلف: Unknown
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1970
+
+## سيد درويش
+
+- الملف المحلي: `public/images/artist-sayeddarwish.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Sayed_Darwish_El_Bahr.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/7/77/Sayed_Darwish_El_Bahr.jpg
+- المؤلف: Unknown
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1922
+
+## شادية
+
+- الملف المحلي: `public/images/film-shadia.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Shadia_1957.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/e/ea/Shadia_1957.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1957
+
+## شمس البارودي
+
+- الملف المحلي: `public/images/artist-shams.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Shams_albaroudi.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/6/6b/Shams_albaroudi.jpg
+- المؤلف: The original uploader was Slmcom at Arabic Wikipedia.
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 2009
+
+## صباح
+
+- الملف المحلي: `public/images/artist-sabah.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Sabah_(1961).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/1/10/Sabah_%281961%29.jpg
+- المؤلف: Production company
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1961
+
+## صلاح ذو الفقار
+
+- الملف المحلي: `public/images/artist-zulfikar.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Salah_Zulfikar.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/2/20/Salah_Zulfikar.jpg
+- المؤلف: Sweety 1990
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1971
+
+## عادل إمام
+
+- الملف المحلي: `public/images/artist-adlelemam.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Adel_Imam_2009_cropped.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/d/d4/Adel_Imam_2009_cropped.jpg
+- المؤلف: Adel Imam 2009.jpg
+- الترخيص: CC BY ٢٫٠
+- التاريخ المذكور في صفحة الملف: 2009
+
+## عايدة الشاعر
+
+- الملف المحلي: `public/images/artist-aidaelshaer.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Aida_El-Shaer_(1965).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/8/84/Aida_El-Shaer_%281965%29.jpg
+- المؤلف: Unknown
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1965
+
+## عبد الرحمن الأبنودي
+
+- الملف المحلي: `public/images/artist-abdelrahmanelabnoudi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%AE%D8%A7%D9%84_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D9%88%D8%AF%D9%8A.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/1/1d/%D8%A7%D9%84%D8%AE%D8%A7%D9%84_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D9%88%D8%AF%D9%8A.jpg
+- المؤلف: Essam Azouz
+- الترخيص: CC BY-SA ٤٫٠
+- التاريخ المذكور في صفحة الملف: 2016
+
+## عبد السلام النابلسي
+
+- الملف المحلي: `public/images/artist-nabulsi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Abdessalam_el_Nabulsi.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/5/5f/Abdessalam_el_Nabulsi.jpg
+- المؤلف: Some production company photographer
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1953
+
+## عبد الفتاح القصري
+
+- الملف المحلي: `public/images/artist-kasri.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Abdel-Fatah.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/6/63/Abdel-Fatah.jpg
+- المؤلف: The original uploader was Ahmed elsebay at Arabic Wikipedia.
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 2008
+
+## عبد الله غيث
+
+- الملف المحلي: `public/images/artist-abdullahghaith.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Abdullah_Gaith-Egyptian_actor.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/d/d1/Abdullah_Gaith-Egyptian_actor.jpg
+- المؤلف: ALbayan
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1978
+
+## عفريتة هانم
+
+- الملف المحلي: `public/images/film-afrita.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Samiaetfarid.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/b/bf/Samiaetfarid.jpg
+- المؤلف: غير معروف، كما هو مسجل في كومنز
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1947
+
+## علية التونسية
+
+- الملف المحلي: `public/images/artist-alia.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ouleya.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/8/8a/Ouleya.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1980
+
+## عمر الشريف
+
+- الملف المحلي: `public/images/artist-omar.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Bridge_demonstratie_van_Omar_Sharif_in_RAI,_v.l.n.r._Van_Heusden_,_Omar_Sharif_,,_Bestanddeelnr_920-9137.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/3/3a/Bridge_demonstratie_van_Omar_Sharif_in_RAI%2C_v.l.n.r._Van_Heusden_%2C_Omar_Sharif_%2C%2C_Bestanddeelnr_920-9137.jpg
+- المؤلف: Ron Kroon / Anefo
+- الترخيص: CC0
+- التاريخ المذكور في صفحة الملف: 1967
+
+## غزل البنات
+
+- الملف المحلي: `public/images/film-ghazl.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:%D8%BA%D8%B2%D9%84_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%AA.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/3/3a/%D8%BA%D8%B2%D9%84_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%AA.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1949
+
+## فاتن حمامة
+
+- الملف المحلي: `public/images/film-faten.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Faten_Hamama.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/6/64/Faten_Hamama.jpg
+- المؤلف: faten hamama website
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1945
+
+## كامل الخلعي
+
+- الملف المحلي: `public/images/artist-kamelkhalai.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Kamil_el_Khulai.JPG
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/6/6f/Kamil_el_Khulai.JPG
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1938
+
+## كامل الشناوي
+
+- الملف المحلي: `public/images/artist-kamelshennawy2.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:%D9%83%D8%A7%D9%85%D9%84_%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/f/fa/%D9%83%D8%A7%D9%85%D9%84_%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A.jpg
+- المؤلف: Essam Azouz
+- الترخيص: CC BY-SA ٤٫٠
+- التاريخ المذكور في صفحة الملف: 2015
+- نوع الصورة: رسم توضيحي، وليس صورة فوتوغرافية
+
+## ليلى طاهر
+
+- الملف المحلي: `public/images/artist-lailataher.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Laila_Taher.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/a/af/Laila_Taher.jpg
+- المؤلف: Ashkroft Bombai
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1968
+
+## ليلى فوزي
+
+- الملف المحلي: `public/images/artist-lailafawzy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Layla_Fawzi_1950-s_(facecrop).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/5/5f/Layla_Fawzi_1950-s_%28facecrop%29.jpg
+- المؤلف: Armand
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1950
+
+## ماجدة الخطيب
+
+- الملف المحلي: `public/images/artist-magdakhatib.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Magda_El-Khatib.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/a/a4/Magda_El-Khatib.jpg
+- المؤلف: Not credited
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1969
+
+## محمد صبحي
+
+- الملف المحلي: `public/images/artist-mohamedsabry.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Mohamed_Sobhi.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/b/b0/Mohamed_Sobhi.jpg
+- المؤلف: daly3d abd
+- الترخيص: CC BY ٢٫٠
+- التاريخ المذكور في صفحة الملف: 2010
+
+## محمود الجندي
+
+- الملف المحلي: `public/images/artist-mahmoudelgendy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Mahmoud_El-Gendy.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/5/57/Mahmoud_El-Gendy.jpg
+- المؤلف: Wada7 France
+- الترخيص: CC BY ٣٫٠
+- التاريخ المذكور في صفحة الملف: 2022
+
+## محمود المليجي
+
+- الملف المحلي: `public/images/film-meligy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:%D9%8A%D9%88%D8%B3%D9%81_%D9%88%D9%87%D8%A8%D9%8A_%D9%88%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D9%85%D9%84%D9%8A%D8%AC%D9%8A.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/2/2e/%D9%8A%D9%88%D8%B3%D9%81_%D9%88%D9%87%D8%A8%D9%8A_%D9%88%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D9%85%D9%84%D9%8A%D8%AC%D9%8A.jpg
+- المؤلف: أحمد الجندي
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1944
+
+## محمود عبد العزيز
+
+- الملف المحلي: `public/images/artist-mahmoudabdelaziz.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Mahmoud_Abdel_Aziz_%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D8%B1_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/a/a5/Mahmoud_Abdel_Aziz_%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D8%B1_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.jpg
+- المؤلف: Essam Azouz
+- الترخيص: CC BY-SA ٤٫٠
+- التاريخ المذكور في صفحة الملف: 2017
+- نوع الصورة: بورتريه مرسوم (رسم رقمي)، وليس صورة فوتوغرافية
+
+## مديحة كامل
+
+- الملف المحلي: `public/images/artist-madihakamel.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Madiha_Kamel_1970s.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/6/65/Madiha_Kamel_1970s.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1970
+
+## ميرفت أمين
+
+- الملف المحلي: `public/images/artist-mervat.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Mervat_Amin_1980.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/e/e8/Mervat_Amin_1980.jpg
+- المؤلف: Not credited
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1980
+
+## نادية الجندي
+
+- الملف المحلي: `public/images/artist-nadiaelgendy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Nadia_Al-Gindi,_MTV_Lebanon_-_Mar_2,_2020.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/e/ee/Nadia_Al-Gindi%2C_MTV_Lebanon_-_Mar_2%2C_2020.jpg
+- المؤلف: MTV Lebanon
+- الترخيص: CC BY ٣٫٠
+- التاريخ المذكور في صفحة الملف: 2020
+
+## نادية لطفي
+
+- الملف المحلي: `public/images/artist-nadia.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Nadia_Lutfi_2.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/1/19/Nadia_Lutfi_2.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1970
+
+## ناهد شريف
+
+- الملف المحلي: `public/images/artist-nahed.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Nahed_Sherif_1973_(facecrop).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/d/d6/Nahed_Sherif_1973_%28facecrop%29.jpg
+- المؤلف: Production company
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1973
+
+## نبيلة عبيد
+
+- الملف المحلي: `public/images/artist-nabiela.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Nabila_Ebeid.png
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/7/7e/Nabila_Ebeid.png
+- المؤلف: وكالة أنباء الشرق الأوسط
+- الترخيص: CC BY ٣٫٠
+- التاريخ المذكور في صفحة الملف: 2015
+
+## نجلاء فتحي
+
+- الملف المحلي: `public/images/artist-naglaa.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Naglaa_Fathi_2.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/8/83/Naglaa_Fathi_2.jpg
+- المؤلف: Production company
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1972
+
+## نجيب الريحاني
+
+- الملف المحلي: `public/images/artist-rihani.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Naguib_el-Rihani.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/f/f7/Naguib_el-Rihani.jpg
+- المؤلف: Production company photographer
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1945
+
+## نور الشريف
+
+- الملف المحلي: `public/images/artist-nour.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/0/08/Nour_El-Sherif.jpg
+- المؤلف: Raafat
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 2008
+
+## نور الهدى
+
+- الملف المحلي: `public/images/artist-nouralhoda.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Nour_el_Houdda_(4).jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/e/eb/Nour_el_Houdda_%284%29.jpg
+- المؤلف: غير معروف
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1950
+
+## هادي الجيار
+
+- الملف المحلي: `public/images/artist-hady.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:%D9%87%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AC%D9%8A%D8%A7%D8%B1_-_%D9%85%D8%B3%D9%84%D8%B3%D9%84_%D8%B4%D8%B7%D8%B1%D9%86%D8%AC.png
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/9/99/%D9%87%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AC%D9%8A%D8%A7%D8%B1_-_%D9%85%D8%B3%D9%84%D8%B3%D9%84_%D8%B4%D8%B7%D8%B1%D9%86%D8%AC.png
+- المؤلف: Alhayah Series TV
+- الترخيص: CC BY ٣٫٠
+- التاريخ المذكور في صفحة الملف: 2016
+
+## هند رستم
+
+- الملف المحلي: `public/images/film-hind.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Hind_Rostom_1950s.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/e/e4/Hind_Rostom_1950s.jpg
+- المؤلف: Not credited
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1958
+
+## وداد
+
+- الملف المحلي: `public/images/film-wedad.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Umm_kulthoum_as_Wedad.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/7/7e/Umm_kulthoum_as_Wedad.jpg
+- المؤلف: Collective work (feature film Wedad, 1936); director Ahmed Badrakhan (d. 1969)
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 1936
+
+## يوسف وهبي
+
+- الملف المحلي: `public/images/artist-wahbi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Yousef_wahby.jpg
+- الصورة الأصلية: https://upload.wikimedia.org/wikipedia/commons/d/dd/Yousef_wahby.jpg
+- المؤلف: http://egyptiancastle.com/movies/celebrities/images/yousef_wahby1.jpg
+- الترخيص: ملكية عامة
+- التاريخ المذكور في صفحة الملف: 2009

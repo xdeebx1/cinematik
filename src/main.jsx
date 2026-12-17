@@ -163,9 +163,9 @@ function LinkName({ name }) {
   return a ? <a href={`#/artist/${a.id}`}>{name}</a> : name;
 }
 
-function Placeholder({ label, cls = '', itemKey }) {
+function Placeholder({ label, cls = '', itemKey, caption }) {
   const image = itemKey ? IMG[itemKey] : null;
-  if (image) return <figure className={`ph ${cls} photo`}><img src={image.u} alt={image.alt || label} loading="lazy" />{image.kind && <figcaption>{image.kind}</figcaption>}</figure>;
+  if (image) { const note = image.kind || caption; return <figure className={`ph ${cls} photo`}><img src={image.u} alt={image.alt || label} loading="lazy" />{note && <figcaption>{note}</figcaption>}</figure>; }
   return <figure className={`ph ${cls}`} role="img" aria-label={label}>
     <span>{cls === 'portrait' ? 'صورة أرشيفية' : 'صورة'}<br />تُستكمل من مصدر موثّق</span>
   </figure>;
@@ -531,7 +531,7 @@ function Film({ id }) {
   const related = F.filter(x => x !== f && (x.d === f.d || Math.abs(x.y - f.y) <= 3)).slice(0, 5).map(x => [`#/film/${x.id}`, x.ar]);
   const samePlay = P.find(p => p.ar === f.ar);
   return <section className="view"><Crumb section="#/works" title="الأعمال" current={f.ar} />
-    <article className="profile"><Placeholder label={`ملصق ${f.ar}`} cls="portrait" itemKey={`film:${f.id}`} /><div className="profile-text">
+    <article className="profile"><Placeholder label={`صورة ${f.ar}`} caption={IMG[`film:${f.id}`]?.alt} cls="portrait" itemKey={`film:${f.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · فيلم</p><h1>{f.ar}</h1><p className="latin">{f.en}</p><p className="pull">فيلم مصري من إخراج {f.d}.</p>
       <dl className="facts"><div><dt>إخراج</dt><dd><LinkName name={f.d} /></dd></div><div><dt>بطولة</dt><dd>{(f.c||'').split('،').filter(Boolean).map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</dd></div><div><dt>السنة</dt><dd>{ar(f.y)}</dd></div>{f.author && <div><dt>المؤلف أو المصدر الأدبي</dt><dd>{f.author}</dd></div>}</dl>
       {f.summary && <div className="sec"><h2>نبذة</h2><p>{f.summary}</p></div>}
