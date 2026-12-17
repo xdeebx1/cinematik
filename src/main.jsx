@@ -159,7 +159,7 @@ const IMG = {
 };
 
 function LinkName({ name }) {
-  const a = A.find(x => x.ar === name);
+  const a = A.find(x => x.ar === name || (x.aliases || []).includes(name));
   return a ? <a href={`#/artist/${a.id}`}>{name}</a> : name;
 }
 
