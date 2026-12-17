@@ -21,6 +21,11 @@ const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
 
 const IMG = {
+  'artist:helmybaker': { u: '/images/artist-helmybaker.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع', alt: 'حلمي بكر في صورة فوتوغرافية' },
+  'artist:sayeddarwish': { u: '/images/artist-sayeddarwish.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'سيد درويش في صورة فوتوغرافية' },
+  'artist:kamelkhalai': { u: '/images/artist-kamelkhalai.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'كامل الخلعي في صورة فوتوغرافية' },
+  'artist:abdelrahmanelabnoudi': { u: '/images/artist-abdelrahmanelabnoudi.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz', alt: 'عبد الرحمن الأبنودي في صورة فوتوغرافية' },
+  'artist:kamelshennawy2': { u: '/images/artist-kamelshennawy2.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz', alt: 'كامل الشناوي في صورة فوتوغرافية' },
   'artist:ragaaabdo': { u: '/images/artist-ragaaabdo.jpg', c: 'ويكيميديا كومنز · CC0 · Bebo106', alt: 'رجاء عبده في صورة فوتوغرافية' },
   'artist:zakimurad': { u: '/images/artist-zakimurad.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Mithaq.g', alt: 'زكي مراد في صورة فوتوغرافية' },
   'artist:aidaelshaer': { u: '/images/artist-aidaelshaer.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'عايدة الشاعر في صورة فوتوغرافية' },
@@ -804,6 +809,11 @@ function Sources() {
     unique.set(url, current);
   }));
   const imageRows = [
+    ['حلمي بكر','https://commons.wikimedia.org/wiki/File:Helmy_Bakr.png','ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع'],
+    ['سيد درويش','https://commons.wikimedia.org/wiki/File:Sayed_Darwish_El_Bahr.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['كامل الخلعي','https://commons.wikimedia.org/wiki/File:Kamil_el_Khulai.JPG','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['عبد الرحمن الأبنودي','https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%AE%D8%A7%D9%84_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D9%88%D8%AF%D9%8A.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz'],
+    ['كامل الشناوي','https://commons.wikimedia.org/wiki/File:%D9%83%D8%A7%D9%85%D9%84_%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz'],
     ['رجاء عبده','https://commons.wikimedia.org/wiki/File:Ragaa_Abdu.jpg','ويكيميديا كومنز · CC0 · Bebo106'],
     ['زكي مراد','https://commons.wikimedia.org/wiki/File:%D8%B2%D9%83%D9%8A_%D9%85%D8%B1%D8%A7%D8%AF_(%D9%85%D8%BA%D9%86%D9%8A).jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Mithaq.g'],
     ['عايدة الشاعر','https://commons.wikimedia.org/wiki/File:Aida_El-Shaer_(1965).jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
