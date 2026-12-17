@@ -258,4 +258,5 @@ kbd{font:inherit;border:1px solid var(--ink);padding:0 .4rem;display:inline-bloc
 .ph.photo.zoom{position:fixed;inset:0;z-index:40;border:0;outline:0;background:#000e;cursor:zoom-out}
 .ph.photo.zoom img{object-fit:contain;filter:none}
 @media print{.bar,.foot,.top,.pn,.share,.crumb,.ov,.menu{display:none!important}body{background:#fff}.ph{break-inside:avoid}}
+.small{font-size:.85rem;color:var(--ink-2);margin-top:var(--s3)}
 .res small{margin-inline-start:auto;font-size:.75rem;color:var(--brass);font-weight:600}
