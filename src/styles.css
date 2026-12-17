@@ -197,7 +197,7 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 .works{width:100%;border-collapse:collapse;font-size:.95rem}
 .works th{text-align:start;font-size:.75rem;color:var(--oxblood);font-weight:600}
 .works th,.works td{padding:.55rem .8rem .55rem 0;border-bottom:var(--line);text-align:start}
-.about p{max-width:40rem}
+.about p{max-width:40rem;overflow-wrap:anywhere}
 .sort{margin-top:var(--s2);font:inherit;font-size:.9rem;padding:.35rem .6rem;background:var(--paper);border:1px solid var(--ink);color:inherit}
 .top{position:fixed;inset-block-end:1rem;inset-inline-start:1rem;width:2.8rem;height:2.8rem;border:1px solid var(--ink);background:var(--paper);cursor:pointer;font-size:1.1rem;display:none;z-index:6;color:inherit}
 .top:hover{background:var(--ink);color:var(--paper)}
