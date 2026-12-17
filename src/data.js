@@ -2378,4 +2378,8 @@ const songSummaries={
 };
 const DEAD_AUDIO_HOSTS=["serv100.albumaty.com","serv2.albumaty.com","ls1.arabmelody.net","cdn1.esm3.com"];
 const liveAudio=s=>{ if(localAudio[s.id]) return localAudio[s.id].u; const u=s.audioUrl||""; if(!u) return ""; try{ return DEAD_AUDIO_HOSTS.includes(new URL(u).host)? "":u; }catch{ return ""; } };
-export const S=[...baseS,...addedSongs].map(s=>({ ...s, no:songOverrides[s.id]?.no||0, audioUrl:liveAudio(s), audioSecs:localAudio[s.id]?.d||0, spotifyUrl:s.spotifyUrl||"", previewUrl:s.previewUrl||"", sources:s.sources||[],verified:s.verified??false,notes:s.notes||"", ...(songOverrides[s.id]||{}), summary:songOverrides[s.id]?.summary||s.summary||songSummaries[s.id]||""}));
+export const S=[...baseS,...addedSongs].map(s=>{
+  const o=songOverrides[s.id]||{};
+  const merged={ ...s, no:o.no||0, spotifyUrl:s.spotifyUrl||"", previewUrl:s.previewUrl||"", sources:s.sources||[], verified:s.verified??false, notes:s.notes||"", ...o, summary:o.summary||s.summary||songSummaries[s.id]||"" };
+  return { ...merged, audioUrl:liveAudio(merged), audioSecs:localAudio[s.id]?.d||0 };
+});
