@@ -287,7 +287,7 @@ function Artists({ filter = 'all' }) {
     <p className="count" aria-live="polite">{ar(visible.length)} نتيجة</p><button className="clear" type="button" hidden={filter === 'all' && decade === 'all'} onClick={clear}>مسح التصفية</button>
   </header><ol className="index">{visible.map(a => a.w.length
     ? <li key={a.id} data-letter={nz(a.ar)[0]}><a href={`#/artist/${a.id}`}><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y}</span></a></li>
-    : <li key={a.id} data-letter={nz(a.ar)[0]}><span className="rowin"><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y} · بلا أعمال بعد</span></span></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
+    : <li key={a.id} data-letter={nz(a.ar)[0]}><a href={`#/artist/${a.id}`}><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y} · بلا أعمال بعد</span></a></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
 }
 
 function spotifyTrackId(record = {}, spotifyUrl = '') {
