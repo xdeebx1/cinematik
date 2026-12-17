@@ -560,13 +560,23 @@ function VinylPlayer({ record, title, photo, onPlayingChange }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(0.85);
+  const [duration, setDuration] = useState(record?.audioSecs || 0);
+  const [volume, setVolume] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem('cinematik:volume'));
+      return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.85;
+    } catch { return 0.85; }
+  });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const src = record?.audioUrl || '';
-  useEffect(() => { if (audioRef.current) audioRef.current.volume = volume; }, [volume]);
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+    try { localStorage.setItem('cinematik:volume', String(volume)); } catch {}
+  }, [volume]);
   if (!src) return <div className="vinyl-player"><p className="note">لا يتوفر تسجيل صوتي موثّق لأغنية «{title}» على الموقع حاليًا. البطاقة تُعرض للتوثيق فقط، دون مشغّل.</p></div>;
-  const pct = duration ? Math.min(100, (time / duration) * 100) : 0;
+  const total = duration || record?.audioSecs || 0;
+  const pct = total ? Math.min(100, (time / total) * 100) : 0;
   const toggle = async () => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -577,9 +587,9 @@ function VinylPlayer({ record, title, photo, onPlayingChange }) {
   };
   const setDurationFrom = event => {
     const d = event.currentTarget.duration;
-    setDuration(Number.isFinite(d) ? d : 0);
+    setDuration(Number.isFinite(d) && d > 0 ? d : (record?.audioSecs || 0));
   };
-  return <div className={`vinyl-player${playing ? ' is-playing' : ''}`}>
+  return <div className={`vinyl-player${playing ? ' is-playing' : ''}${loading ? ' is-loading' : ''}`}>
     <audio
       ref={audioRef}
       className="audio-source"
@@ -588,16 +598,19 @@ function VinylPlayer({ record, title, photo, onPlayingChange }) {
       onTimeUpdate={event => setTime(event.currentTarget.currentTime)}
       onLoadedMetadata={setDurationFrom}
       onDurationChange={setDurationFrom}
+      onWaiting={() => setLoading(true)}
+      onCanPlay={() => setLoading(false)}
+      onPlaying={() => setLoading(false)}
       onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
-      onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
-      onEnded={() => { setPlaying(false); setTime(0); onPlayingChange?.(false); }}
-      onError={() => setError('تعذر تحميل التسجيل. قد لا يكون الملف متاحًا الآن.')}
+      onPause={() => { setPlaying(false); setLoading(false); onPlayingChange?.(false); }}
+      onEnded={() => { setPlaying(false); setLoading(false); setTime(0); onPlayingChange?.(false); }}
+      onError={() => { setLoading(false); setError('تعذر تحميل التسجيل. قد لا يكون الملف متاحًا الآن.'); }}
     />
     <button className="vinyl-btn" type="button" aria-pressed={playing} aria-label={`${playing ? 'إيقاف مؤقت' : 'تشغيل'} ${title}`} onClick={toggle}>
       <span className={`vinyl${playing ? ' is-playing' : ''}`} aria-hidden="true">
         {photo && <img className="vinyl-portrait" src={photo.u} alt="" />}
       </span>
-      <span className="tonearm" aria-hidden="true" />
+      <span className="tonearm" aria-hidden="true"><span className="tonearm-arm" /></span>
     </button>
     <div className="vinyl-bar">
       <input
@@ -605,13 +618,13 @@ function VinylPlayer({ record, title, photo, onPlayingChange }) {
         type="range"
         dir="ltr"
         min="0"
-        max={duration || 0}
+        max={total || 0}
         step="0.1"
-        value={Math.min(time, duration)}
+        value={Math.min(time, total)}
         aria-label={`موضع التشغيل في ${title}`}
-        aria-valuetext={`${formatAudioTime(time)} من ${formatAudioTime(duration)}`}
-        disabled={!duration}
-        style={{ background: `linear-gradient(to right, var(--oxblood) ${pct}%, rgba(107,26,26,.32) ${pct}%)` }}
+        aria-valuetext={`${formatAudioTime(time)} من ${formatAudioTime(total)}`}
+        disabled={!total}
+        style={{ background: `linear-gradient(to right, var(--oxblood) ${pct}%, rgba(107,26,26,.18) ${pct}%)` }}
         onChange={event => {
           const t = Number(event.target.value);
           if (audioRef.current) audioRef.current.currentTime = t;
@@ -619,7 +632,12 @@ function VinylPlayer({ record, title, photo, onPlayingChange }) {
         }}
       />
       <div className="vinyl-meta">
-        <span className="vinyl-time" dir="ltr">{formatAudioTime(time)} / {formatAudioTime(duration)}</span>
+        <button className="vinyl-play" type="button" onClick={toggle} aria-label={`${playing ? 'إيقاف مؤقت' : 'تشغيل'} ${title}`} aria-pressed={playing}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            {playing ? <g><rect x="7" y="5.5" width="3.4" height="13" rx=".6" /><rect x="13.6" y="5.5" width="3.4" height="13" rx=".6" /></g> : <path d="M8.4 5.4v13.2L19 12z" />}
+          </svg>
+        </button>
+        <span className="vinyl-time" dir="ltr">{formatAudioTime(time)} <span className="vinyl-time-sep">/</span> {formatAudioTime(total)}</span>
         <label className="vinyl-vol">
           <span className="vinyl-vol-label">الصوت</span>
           <input type="range" dir="ltr" min="0" max="1" step="0.01" value={volume} aria-label="مستوى الصوت" onChange={event => setVolume(Number(event.target.value))} />

@@ -1,0 +1,28 @@
+// ملفات الصوت المستضافة على الموقع نفسه. مفتاح الخريطة هو معرّف الأغنية.
+// u: مسار الملف، d: المدة بالثواني (تُعرض قبل تحميل الملف).
+export const localAudio = {
+  "sig-soadmohamed-4": { u: "/audio/sig-soadmohamed-4.mp3", d: 151 },
+  "sig-laila-1": { u: "/audio/sig-laila-1.mp3", d: 158 },
+  "sig-shokoko-1": { u: "/audio/sig-shokoko-1.mp3", d: 185 },
+  "sig-aidaelshaer-3": { u: "/audio/sig-aidaelshaer-3.mp3", d: 205 },
+  "sig-aidaelshaer-4": { u: "/audio/sig-aidaelshaer-4.mp3", d: 218 },
+  "sig-mounira-6": { u: "/audio/sig-mounira-6.mp3", d: 227 },
+  "sig-karem-6": { u: "/audio/sig-karem-6.mp3", d: 229 },
+  "sig-aidaelshaer-2": { u: "/audio/sig-aidaelshaer-2.mp3", d: 230 },
+  "sig-aidaelshaer-1": { u: "/audio/sig-aidaelshaer-1.mp3", d: 230 },
+  "sig-imam-2": { u: "/audio/sig-imam-2.mp3", d: 237 },
+  "sig-farid-3": { u: "/audio/sig-farid-3.mp3", d: 241 },
+  "sig-moharam-2": { u: "/audio/sig-moharam-2.mp3", d: 253 },
+  "sig-soadmohamed-6": { u: "/audio/sig-soadmohamed-6.mp3", d: 257 },
+  "sig-laila-2": { u: "/audio/sig-laila-2.mp3", d: 271 },
+  "sig-najah-3": { u: "/audio/sig-najah-3.mp3", d: 277 },
+  "sig-imam-4": { u: "/audio/sig-imam-4.mp3", d: 283 },
+  "sig-fawzi-2": { u: "/audio/sig-fawzi-2.mp3", d: 298 },
+  "sig-imam-1": { u: "/audio/sig-imam-1.mp3", d: 304 },
+  "sig-soad-4": { u: "/audio/sig-soad-4.mp3", d: 307 },
+  "sig-aidaelshaer-6": { u: "/audio/sig-aidaelshaer-6.mp3", d: 314 },
+  "sig-karem-2": { u: "/audio/sig-karem-2.mp3", d: 329 },
+  "sig-karem-1": { u: "/audio/sig-karem-1.mp3", d: 332 },
+  "sig-shadia-2": { u: "/audio/sig-shadia-2.mp3", d: 334 },
+  "sig-mekawy-1": { u: "/audio/sig-mekawy-1.mp3", d: 336 },
+};
