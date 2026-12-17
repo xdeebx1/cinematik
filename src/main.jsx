@@ -67,6 +67,22 @@ const IMG = {
   'film:mummy': { u: '/images/film-mummy.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ملصق فيلم المومياء لعام ١٩٦٩' }
 };
 
+// Only http(s) URLs and site-relative paths become href/src values. Anything else
+// (javascript:, data:, vbscript:) is dropped instead of being handed to the DOM.
+const safeUrl = url => {
+  const value = String(url ?? '').trim();
+  if (!value) return '';
+  if (value.startsWith('/') && !value.startsWith('//')) return value;
+  return /^https?:\/\//i.test(value) ? value : '';
+};
+
+function SourceLink({ url }) {
+  const href = safeUrl(url);
+  return href
+    ? <a href={href} target="_blank" rel="noreferrer">{url}</a>
+    : <span>{url}</span>;
+}
+
 function LinkName({ name }) {
   const a = A.find(x => x.ar === name);
   return a ? <a href={`#/artist/${a.id}`}>{name}</a> : name;
@@ -254,8 +270,8 @@ function Artists({ filter = 'all' }) {
 }
 
 function spotifyTrackId(record = {}, spotifyUrl = '') {
-  if (record.spotifyTrackId) return String(record.spotifyTrackId).trim();
-  if (record.trackId) return String(record.trackId).trim();
+  const direct = String(record.spotifyTrackId || record.trackId || '').trim();
+  if (direct) return /^[A-Za-z0-9]+$/.test(direct) ? direct : '';
   const candidate = record.spotifyUrl || spotifyUrl;
   if (!candidate) return '';
   const match = String(candidate).match(/(?:open\.spotify\.com\/(?:embed\/)?track\/|spotify:track:)([A-Za-z0-9]+)/);
@@ -369,10 +385,11 @@ function AudioPlayer({ src, title, onPlayingChange }) {
 }
 
 function SpotifyEmbed({ record = {}, title = '', spotifyUrl = '', compact = false, onPlayingChange }) {
-  if (record.audioUrl) {
+  const audioSrc = safeUrl(record.audioUrl);
+  if (audioSrc) {
     return <div className="spotify-player">
       {!compact && <h2>استماع</h2>}
-      <AudioPlayer src={record.audioUrl} title={title} onPlayingChange={onPlayingChange} />
+      <AudioPlayer src={audioSrc} title={title} onPlayingChange={onPlayingChange} />
     </div>;
   }
   const trackId = spotifyTrackId(record, spotifyUrl);
@@ -443,7 +460,7 @@ function Artist({ id }) {
       </dl>
       {a.bio && <div className="sec"><h2>السيرة</h2>{a.bio.map((p,n) => <p key={n}>{p}</p>)}</div>}
       {a.family && <div className="sec"><h2>الأسرة</h2><p>{a.family}</p></div>}
-      {a.r.includes('act') && <div className="sec"><h2>المسيرة السينمائية</h2>{filmWorks.length ? <div className="tw"><table className="works"><thead><tr><th>السنة</th><th>الفيلم</th><th>الصفة</th></tr></thead><tbody>{filmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div> : <p className="note">لا توجد أفلام مفهرسة محليًا في هذا السجل حتى الآن.</p>}{a.filmographyUrl && <p><a href={a.filmographyUrl} target="_blank" rel="noreferrer">الفيلموجرافيا الكاملة للأفلام على السينما.كوم ↗</a></p>}</div>}
+      {a.r.includes('act') && <div className="sec"><h2>المسيرة السينمائية</h2>{filmWorks.length ? <div className="tw"><table className="works"><thead><tr><th>السنة</th><th>الفيلم</th><th>الصفة</th></tr></thead><tbody>{filmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div> : <p className="note">لا توجد أفلام مفهرسة محليًا في هذا السجل حتى الآن.</p>}{safeUrl(a.filmographyUrl) && <p><a href={safeUrl(a.filmographyUrl)} target="_blank" rel="noreferrer">الفيلموجرافيا الكاملة للأفلام على السينما.كوم ↗</a></p>}</div>}
       {nonFilmWorks.length > 0 && <div className="sec"><h2>{a.r.includes('act') ? 'أعمال أخرى' : 'أعماله'}</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th></tr></thead><tbody>{nonFilmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.kind}</td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
       {co.length > 0 && <div className="sec"><h2>شركاء في أعمال</h2><p>{co.map((b, n) => <React.Fragment key={b.id}>{n ? ' · ' : ''}<a href={`#/artist/${b.id}`}>{b.ar}</a></React.Fragment>)}</p></div>}
       {linkedSongs.length > 0 && <ArtistPreviews artist={a} songs={linkedSongs} />}
@@ -772,9 +789,9 @@ function Sources() {
   return <section className="view about">
     <header className="head"><p className="kicker">المراجع والتراخيص</p><h1>قائمة المصادر</h1></header>
     <h2>المراجع المستخدمة</h2>
-    {[...unique].map(([url, labels]) => <p key={url}><a href={url} target="_blank" rel="noreferrer">{url}</a><br /><span className="latin">{labels.join(' · ')}</span></p>)}
+    {[...unique].map(([url, labels]) => <p key={url}><SourceLink url={url} /><br /><span className="latin">{labels.join(' · ')}</span></p>)}
     <h2>اعتمادات الصور</h2>
-    {imageRows.map(([label, url, license]) => <p key={label}><b>{label}</b><br /><a href={url} target="_blank" rel="noreferrer">{url}</a><br />{license}</p>)}
+    {imageRows.map(([label, url, license]) => <p key={label}><b>{label}</b><br /><SourceLink url={url} /><br />{license}</p>)}
   </section>;
 }
 
