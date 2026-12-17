@@ -131,9 +131,9 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 .audio-icon{width:.8rem;height:.9rem;background:currentColor;clip-path:polygon(15% 5%,95% 50%,15% 95%)}
 .audio-icon[data-playing="true"]{clip-path:none;background:linear-gradient(to right,currentColor 0 34%,transparent 34% 66%,currentColor 66%)}
 .audio-timeline{min-width:0}
-.audio-seek{display:block;width:100%;margin:0;accent-color:var(--oxblood);cursor:pointer}
+.audio-seek{display:block;width:100%;margin:0;accent-color:var(--oxblood);cursor:pointer;direction:rtl}
 .audio-seek:disabled{cursor:default}
-.audio-times{display:flex;justify-content:space-between;color:var(--ink-2);font:500 .8rem/1.4 var(--f-latin)}
+.audio-times{display:flex;justify-content:space-between;color:var(--ink-2);font:500 .8rem/1.4 var(--f-latin);direction:rtl}
 .audio-error{margin-top:var(--s1);color:var(--oxblood);font-size:.875rem}
 
 /* ===== Timeline ===== */
