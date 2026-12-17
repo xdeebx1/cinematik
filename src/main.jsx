@@ -556,6 +556,42 @@ function Play({ id }) {
     </div></article><ShareAndTail related={related} items={P} i={i} type="play" /></section>;
 }
 
+function VinylPlayer({ record, title, photo, onPlayingChange }) {
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const src = record?.audioUrl || '';
+  useEffect(() => {
+    const onAnyPlay = event => {
+      const audio = audioRef.current;
+      if (audio && event.target !== audio && !audio.paused) audio.pause();
+    };
+    document.addEventListener('play', onAnyPlay, true);
+    return () => document.removeEventListener('play', onAnyPlay, true);
+  }, []);
+  const toggle = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) { try { await audio.play(); } catch {} } else { audio.pause(); }
+  };
+  return <div className={`vinyl-player${playing ? ' is-playing' : ''}`}>
+    {src && <audio
+      ref={audioRef}
+      className="audio-source"
+      preload="metadata"
+      src={src}
+      onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
+      onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
+      onEnded={() => { setPlaying(false); onPlayingChange?.(false); }}
+    />}
+    <button className="vinyl-btn" type="button" aria-pressed={playing} aria-label={`${playing ? 'إيقاف مؤقت' : 'تشغيل'} ${title}`} onClick={toggle} disabled={!src}>
+      <span className={`vinyl${playing ? ' is-playing' : ''}`} aria-hidden="true">
+        {photo && <img className="vinyl-portrait" src={photo.u} alt="" />}
+      </span>
+      <span className="tonearm" aria-hidden="true"><span className="tonearm-arm" /></span>
+    </button>
+  </div>;
+}
+
 function Song({ id }) {
   const [playingSong, setPlayingSong] = useState(null);
   const s = SM[id];
@@ -566,7 +602,12 @@ function Song({ id }) {
   const singerPhoto = singer ? IMG[`artist:${singer.id}`] : null;
   const related = [...S.filter(x => x !== s).map(x => [`#/song/${x.id}`, x.ar]), ...F.filter(x => s.y != null && Math.abs(x.y - s.y) <= 3).map(x => [`#/film/${x.id}`, x.ar])].slice(0, 5);
   return <section className="view"><Crumb section="#/works" title="الأعمال" current={s.ar} />
-    <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
+    <article className="song"><VinylPlayer record={s} title={s.ar} photo={singerPhoto} onPlayingChange={playing => {
+      setPlayingSong(current => {
+        if (playing) return id;
+        return current === id ? null : current;
+      });
+    }} /><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
       <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
     <SpotifyEmbed record={s} title={s.ar} onPlayingChange={playing => {
       setPlayingSong(current => {
