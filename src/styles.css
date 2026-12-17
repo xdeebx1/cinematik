@@ -218,6 +218,7 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 }
 @media (max-width:40rem){
   body{font-size:1rem}
+  #q{font-size:1.25rem}
   nav{width:100%;justify-content:space-between;font-size:.85rem}
   .strip{grid-template-columns:1fr 1fr}.strip a:nth-child(3){border:0}
   .home-era-grid{grid-template-columns:1fr}
