@@ -905,9 +905,13 @@ function App() {
   else if (route === 'search') view = <Search />;
   else view = <NotFound />;
   useEffect(() => {
-    const names = route === 'artist' ? own(AM, id)?.ar : route === 'film' ? own(FM, id)?.ar : route === 'song' ? own(SM, id)?.ar : route === 'timeline' && id ? ERA_PROFILES[Number(id)]?.title : null;
+    const year = Number(id);
+    const era = route === 'timeline' && /^\d{4}$/.test(String(id ?? '')) && year >= ERA_FIRST && year <= ERA_LAST ? ERA_PROFILES[year]?.title || `ذاكرة عام ${ar(year)}` : null;
+    const names = route === 'artist' ? own(AM, id)?.ar : route === 'film' ? own(FM, id)?.ar : route === 'song' ? own(SM, id)?.ar : era;
     const labels = { artists:'الوجوه', works:'الأعمال', timeline:'العصور', search:'بحث', about:'عن الأرشيف', sources:'المراجع والتراخيص', nf:'غير موجود' };
-    document.title = route === 'home' ? 'سينماتيك — أرشيف الغناء والسينما المصرية' : `${names || labels[route] || 'غير موجود'} — سينماتيك`;
+    // A rejected era year renders the not-found page, so its title must say so.
+    const missing = (route === 'timeline' && !era) || (['artist', 'film', 'song'].includes(route) && !names);
+    document.title = route === 'home' ? 'سينماتيك — أرشيف الغناء والسينما المصرية' : `${missing ? 'غير موجود' : names || labels[route] || 'غير موجود'} — سينماتيك`;
   }, [route, id]);
   return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /></>;
 }
