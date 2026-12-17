@@ -280,8 +280,12 @@ function AudioPlayer({ src, title, onPlayingChange }) {
       setError('');
       try {
         await audio.play();
-      } catch {
-        setError('تعذر تشغيل المقطع. يرجى التحقق من مصدر الصوت والمحاولة مجددًا.');
+      } catch (err) {
+        const name = err && err.name;
+        if (name === 'AbortError') return;
+        if (name === 'NotAllowedError') setError('لم يسمح المتصفح بتشغيل المقطع من تلقاء نفسه. اضغط زر التشغيل للبدء.');
+        else if (name === 'NotSupportedError') setError('صيغة هذا المقطع غير مدعومة في هذا المتصفح.');
+        else setError('تعذر بدء التشغيل. اضغط زر التشغيل للمحاولة مرة أخرى.');
       }
     } else {
       audio.pause();
@@ -306,7 +310,14 @@ function AudioPlayer({ src, title, onPlayingChange }) {
       onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
       onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
       onEnded={() => { setPlaying(false); setCurrentTime(0); onPlayingChange?.(false); }}
-      onError={() => setError('تعذر تحميل المقطع الصوتي. يرجى المحاولة لاحقًا.')}
+      onError={() => {
+        const code = audioRef.current?.error?.code;
+        setError(
+          code === 4 ? 'تعذر تحميل المقطع: المصدر غير متاح أو صيغته غير مدعومة في هذا المتصفح.' :
+          code === 3 ? 'تعذر فك ترميز المقطع الصوتي.' :
+          code === 2 ? 'تعذر الوصول إلى المصدر الصوتي. تحقق من اتصال الشبكة.' :
+          'تعذر تحميل المقطع الصوتي. يرجى المحاولة لاحقًا.');
+      }}
     />
     <div className="audio-player">
       <button
