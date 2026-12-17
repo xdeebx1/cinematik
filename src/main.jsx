@@ -437,7 +437,7 @@ function SpotifyEmbed({ record = {}, title = '', spotifyUrl = '', compact = fals
   }
   const trackId = spotifyTrackId(record, spotifyUrl);
   if (!trackId) {
-    return <p className="note">لا يوجد مسار Spotify مضاف لتشغيل «{title}» حاليًا.</p>;
+    return <p className="note">لا يتوفر تسجيل صوتي موثّق لأغنية «{title}» على الموقع حاليًا. البطاقة تُعرض للتوثيق فقط، دون مشغّل.</p>;
   }
   return <div className="spotify-player">
     {!compact && <h2>استماع على Spotify</h2>}
