@@ -247,7 +247,7 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 .share{margin-top:var(--s3)}
 .sh{font:inherit;font-size:.9rem;padding:.4rem 1.1rem;background:none;border:1px solid var(--ink);cursor:pointer;color:inherit}
 .sh:hover{background:var(--ink);color:var(--paper)}
-kbd{font:inherit;border:1px solid var(--ink);padding:0 .4rem}
+kbd{font:inherit;border:1px solid var(--ink);padding:0 .4rem;display:inline-block;min-width:1.4em;line-height:1.5;text-align:center;vertical-align:-.1em}
 .ov{position:fixed;inset:0;background:#14110f99;z-index:30;overflow:auto}
 .ovbox{max-width:38rem;margin:12vh auto 0;background:var(--paper);border:1px solid var(--ink);padding:var(--s3)}
 .ovbox input{width:100%;font:400 1.5rem var(--f-display);padding:.4rem 0;background:none;border:0;border-bottom:2px solid var(--ink);color:inherit}
