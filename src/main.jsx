@@ -266,12 +266,22 @@ function formatAudioTime(seconds) {
   return `${minutes}:${String(remainder).padStart(2, '0')}`;
 }
 
+// Every mounted player, so starting one stops the others (an artist page can hold several).
+const PLAYERS = new Set();
+
 function AudioPlayer({ src, title, onPlayingChange }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return undefined;
+    PLAYERS.add(audio);
+    return () => { PLAYERS.delete(audio); audio.pause(); };
+  }, []);
 
   const togglePlayback = async () => {
     const audio = audioRef.current;
@@ -307,7 +317,7 @@ function AudioPlayer({ src, title, onPlayingChange }) {
       onTimeUpdate={event => setCurrentTime(event.currentTarget.currentTime)}
       onLoadedMetadata={updateDuration}
       onDurationChange={updateDuration}
-      onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
+      onPlay={() => { PLAYERS.forEach(a => { if (a !== audioRef.current) a.pause(); }); setPlaying(true); onPlayingChange?.(true); }}
       onPause={() => { setPlaying(false); onPlayingChange?.(false); }}
       onEnded={() => { setPlaying(false); setCurrentTime(0); onPlayingChange?.(false); }}
       onError={() => {
