@@ -773,10 +773,13 @@ function NotFound() {
   return <section className="view"><header className="head"><p className="kicker">٤٠٤</p><h1>هذه البطاقة غير موجودة</h1></header><p>ربما تغيّر الرابط. ابدأ من <a href="#/artists">الوجوه</a> أو <a href="#/works">الأعمال</a>، أو اضغط <kbd>/</kbd> للبحث.</p></section>;
 }
 
+const bioText = bio => Array.isArray(bio) ? bio.join(' ') : (bio || '');
+// The index covers what the cards actually show: stage names, real names,
+// places, biographies, and the summary lines of films and songs.
 const allCards = [
-  ...A.map(a => [a.ar, a.en, `#/artist/${a.id}`, a.y, 'فنان']),
-  ...F.map(f => [f.ar, f.en, `#/film/${f.id}`, `${f.y} ${f.d} ${f.c}`, 'فيلم']),
-  ...S.map(s => [s.ar, s.en, `#/song/${s.id}`, [s.y, s.l, s.c, s.s].filter(Boolean).join(' '), 'أغنية'])
+  ...A.map(a => [a.ar, a.en, `#/artist/${a.id}`, [a.y, a.realName, a.nickname, a.birthPlace, a.deathPlace, bioText(a.bio), a.t].filter(Boolean).join(' '), 'فنان']),
+  ...F.map(f => [f.ar, f.en, `#/film/${f.id}`, [f.y, f.d, f.c, f.author, f.summary].filter(Boolean).join(' '), 'فيلم']),
+  ...S.map(s => [s.ar, s.en, `#/song/${s.id}`, [s.y, s.l, s.c, s.s, s.summary].filter(Boolean).join(' '), 'أغنية'])
 ];
 function searchCards(query) {
   const q = dg(nz(query.trim()));
