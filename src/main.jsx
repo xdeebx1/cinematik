@@ -795,10 +795,26 @@ function QuickSearch({ open, onClose }) {
 function App() {
   const [, setHash] = useState(location.hash);
   const [quick, setQuick] = useState(false);
+  const positions = useRef(new Map());
+  const here = useRef(location.hash);
+  const traversing = useRef(false);
   useEffect(() => {
-    const update = () => { setHash(location.hash); scrollTo(0, 0); setQuick(false); };
+    // popstate fires only when the visitor goes Back or Forward, never on a link click.
+    const onPop = () => { traversing.current = true; };
+    const update = () => {
+      const back = traversing.current;
+      traversing.current = false;
+      if (!back) positions.current.set(here.current, window.scrollY);
+      here.current = location.hash;
+      setHash(location.hash);
+      setQuick(false);
+      const target = back ? positions.current.get(location.hash) || 0 : 0;
+      // Wait for the new route to be committed before moving the page.
+      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: target, behavior: 'instant' })));
+    };
+    addEventListener('popstate', onPop);
     addEventListener('hashchange', update);
-    return () => removeEventListener('hashchange', update);
+    return () => { removeEventListener('popstate', onPop); removeEventListener('hashchange', update); };
   }, []);
   useEffect(() => {
     const onScroll = () => document.querySelector('.top')?.classList.toggle('show', scrollY > 600);
