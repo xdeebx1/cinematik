@@ -80,10 +80,18 @@ function Placeholder({ label, cls = '', itemKey }) {
   </figure>;
 }
 
+// Hash router. Accepts '#artist/umm', '#//artist/umm', '#/Artist/umm' and
+// '#/artist/umm?utm_source=x'. The route is case-insensitive; ids are kept as written.
+function parseRoute(hash = '') {
+  const raw = String(hash).replace(/^#+/, '').split('?')[0];
+  const parts = raw.split('/').filter(Boolean);
+  return { route: (parts[0] || 'home').toLowerCase(), id: parts[1] };
+}
+
 function Header({ openQuick }) {
   const [open, setOpen] = useState(false);
-  const route = (location.hash.replace('#/', '').split('/')[0] || 'home');
-  const mapped = { artist: 'artists', film: 'works', song: 'works' }[route] || route;
+  const { route } = parseRoute(location.hash);
+  const mapped = route === 'artist' ? 'artists' : route === 'film' || route === 'song' ? 'works' : route;
   useEffect(() => setOpen(false), [route]);
   return <header className="bar">
     <a className="mark" href="#/" aria-label="الرئيسية"><b>سينماتيك</b><i>Egyptian Golden Age</i></a>
@@ -804,9 +812,7 @@ function App() {
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
   }, [quick]);
-  const parts = location.hash.replace('#/', '').split('/');
-  const route = parts[0] || 'home';
-  const id = parts[1];
+  const { route, id } = parseRoute(location.hash);
   let view;
   if (route === 'home') view = <Home />;
   else if (route === 'artists') view = <Artists filter={id || 'all'} />;
