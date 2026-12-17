@@ -1,6 +1,7 @@
 // ملفات الصوت المستضافة على الموقع نفسه. مفتاح الخريطة هو معرّف الأغنية.
 // u: مسار الملف، d: المدة بالثواني (تُعرض قبل تحميل الملف).
 export const localAudio = {
+  "ya-mesafer-wahdak": { u: "/audio/ya-mesafer-wahdak.mp3", d: 665 },
   "sig-soadmohamed-4": { u: "/audio/sig-soadmohamed-4.mp3", d: 151 },
   "sig-laila-1": { u: "/audio/sig-laila-1.mp3", d: 158 },
   "sig-shokoko-1": { u: "/audio/sig-shokoko-1.mp3", d: 185 },

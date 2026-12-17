@@ -556,98 +556,6 @@ function Play({ id }) {
     </div></article><ShareAndTail related={related} items={P} i={i} type="play" /></section>;
 }
 
-function VinylPlayer({ record, title, photo, onPlayingChange }) {
-  const audioRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(record?.audioSecs || 0);
-  const [volume, setVolume] = useState(() => {
-    try {
-      const saved = Number(localStorage.getItem('cinematik:volume'));
-      return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 0.85;
-    } catch { return 0.85; }
-  });
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  const src = record?.audioUrl || '';
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = volume;
-    try { localStorage.setItem('cinematik:volume', String(volume)); } catch {}
-  }, [volume]);
-  if (!src) return <div className="vinyl-player"><p className="note">لا يتوفر تسجيل صوتي موثّق لأغنية «{title}» على الموقع حاليًا. البطاقة تُعرض للتوثيق فقط، دون مشغّل.</p></div>;
-  const total = duration || record?.audioSecs || 0;
-  const pct = total ? Math.min(100, (time / total) * 100) : 0;
-  const toggle = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      setError('');
-      try { await audio.play(); } catch { setError('تعذر تشغيل المقطع. تحقق من الاتصال أو المصدر وحاول مجددًا.'); }
-    } else { audio.pause(); }
-  };
-  const setDurationFrom = event => {
-    const d = event.currentTarget.duration;
-    setDuration(Number.isFinite(d) && d > 0 ? d : (record?.audioSecs || 0));
-  };
-  return <div className={`vinyl-player${playing ? ' is-playing' : ''}${loading ? ' is-loading' : ''}`}>
-    <audio
-      ref={audioRef}
-      className="audio-source"
-      preload="metadata"
-      src={src}
-      onTimeUpdate={event => setTime(event.currentTarget.currentTime)}
-      onLoadedMetadata={setDurationFrom}
-      onDurationChange={setDurationFrom}
-      onWaiting={() => setLoading(true)}
-      onCanPlay={() => setLoading(false)}
-      onPlaying={() => setLoading(false)}
-      onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
-      onPause={() => { setPlaying(false); setLoading(false); onPlayingChange?.(false); }}
-      onEnded={() => { setPlaying(false); setLoading(false); setTime(0); onPlayingChange?.(false); }}
-      onError={() => { setLoading(false); setError('تعذر تحميل التسجيل. قد لا يكون الملف متاحًا الآن.'); }}
-    />
-    <button className="vinyl-btn" type="button" aria-pressed={playing} aria-label={`${playing ? 'إيقاف مؤقت' : 'تشغيل'} ${title}`} onClick={toggle}>
-      <span className={`vinyl${playing ? ' is-playing' : ''}`} aria-hidden="true">
-        {photo && <img className="vinyl-portrait" src={photo.u} alt="" />}
-      </span>
-      <span className="tonearm" aria-hidden="true"><span className="tonearm-arm" /></span>
-    </button>
-    <div className="vinyl-bar">
-      <input
-        className="vinyl-progress"
-        type="range"
-        dir="ltr"
-        min="0"
-        max={total || 0}
-        step="0.1"
-        value={Math.min(time, total)}
-        aria-label={`موضع التشغيل في ${title}`}
-        aria-valuetext={`${formatAudioTime(time)} من ${formatAudioTime(total)}`}
-        disabled={!total}
-        style={{ background: `linear-gradient(to right, var(--oxblood) ${pct}%, rgba(107,26,26,.18) ${pct}%)` }}
-        onChange={event => {
-          const t = Number(event.target.value);
-          if (audioRef.current) audioRef.current.currentTime = t;
-          setTime(t);
-        }}
-      />
-      <div className="vinyl-meta">
-        <button className="vinyl-play" type="button" onClick={toggle} aria-label={`${playing ? 'إيقاف مؤقت' : 'تشغيل'} ${title}`} aria-pressed={playing}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            {playing ? <g><rect x="7" y="5.5" width="3.4" height="13" rx=".6" /><rect x="13.6" y="5.5" width="3.4" height="13" rx=".6" /></g> : <path d="M8.4 5.4v13.2L19 12z" />}
-          </svg>
-        </button>
-        <span className="vinyl-time" dir="ltr">{formatAudioTime(time)} <span className="vinyl-time-sep">/</span> {formatAudioTime(total)}</span>
-        <label className="vinyl-vol">
-          <span className="vinyl-vol-label">الصوت</span>
-          <input type="range" dir="ltr" min="0" max="1" step="0.01" value={volume} aria-label="مستوى الصوت" onChange={event => setVolume(Number(event.target.value))} />
-        </label>
-      </div>
-    </div>
-    {error && <p className="audio-error" role="status">{error}</p>}
-  </div>;
-}
-
 function Song({ id }) {
   const [playingSong, setPlayingSong] = useState(null);
   const s = SM[id];
@@ -658,13 +566,14 @@ function Song({ id }) {
   const singerPhoto = singer ? IMG[`artist:${singer.id}`] : null;
   const related = [...S.filter(x => x !== s).map(x => [`#/song/${x.id}`, x.ar]), ...F.filter(x => s.y != null && Math.abs(x.y - s.y) <= 3).map(x => [`#/film/${x.id}`, x.ar])].slice(0, 5);
   return <section className="view"><Crumb section="#/works" title="الأعمال" current={s.ar} />
-    <article className="song"><VinylPlayer record={s} title={s.ar} photo={singerPhoto} onPlayingChange={playing => {
+    <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
+      <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
+    <SpotifyEmbed record={s} title={s.ar} onPlayingChange={playing => {
       setPlayingSong(current => {
         if (playing) return id;
         return current === id ? null : current;
       });
-    }} /><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
-      <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
+    }} />
       {s.summary && <section className="sec"><h2>نبذة</h2><p>{s.summary}</p></section>}
       {s.lyrics && <section className="sec lyrics-section"><h2>كلمات الأغنية</h2><div className="lyrics-text" lang="ar" dir="rtl">{(Array.isArray(s.lyrics) ? s.lyrics : s.lyrics.split('\n')).filter(line => line.trim()).map((line, index) => <p key={index}>{line}</p>)}</div></section>}
     <ShareAndTail related={related} items={S} i={i} type="song" /></section>;
