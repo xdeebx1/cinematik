@@ -791,7 +791,11 @@ function searchCards(query) {
 function Search() {
   const [q, setQ] = useState('');
   const results = searchCards(q);
-  const random = () => { const all = allCards.map(i => i[2]); location.hash = all[Math.random() * all.length | 0]; };
+  const random = () => {
+    // Never pick the page the visitor is already on: the hash would not change.
+    const others = allCards.map(i => i[2]).filter(href => href !== location.hash);
+    location.hash = others[Math.floor(Math.random() * others.length)];
+  };
   return <section className="view"><header className="head"><p className="kicker">بحث في الفهرس</p><h1>ابحث</h1></header>
     <p><button className="btn" type="button" onClick={random}>بطاقة عشوائية</button></p><label className="sr" htmlFor="q">اسم أو عنوان</label>
     <input id="q" type="search" placeholder="اكتب اسمًا أو عنوانًا…" autoComplete="off" value={q} onChange={e => setQ(e.target.value)} />
