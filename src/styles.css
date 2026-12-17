@@ -184,7 +184,7 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 /* ===== Navigation & chrome ===== */
 .menu{display:none;font:inherit;background:none;border:1px solid var(--ink);padding:.3rem .9rem;cursor:pointer;color:inherit}
 .crumb{font-size:.85rem;color:var(--ink-2);margin-bottom:var(--s3)}
-.crumb a{text-decoration:none}.crumb span{margin-inline:.5rem;color:var(--brass)}
+.crumb a{text-decoration:none}.crumb span{margin-inline:.5rem;color:var(--brass);unicode-bidi:isolate;direction:ltr}
 .pn{display:flex;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s2);border-top:var(--line);font-size:.95rem}
 .pn a{text-decoration:none}
 .sec{margin-top:var(--s4)}.sec h2,.about h2{font:700 1.6rem var(--f-display);margin:var(--s3) 0 var(--s1)}
