@@ -428,8 +428,9 @@ function AudioPlayer({ src, title, onPlayingChange }) {
   </div>;
 }
 
-function SpotifyEmbed({ record = {}, title = '', spotifyUrl = '', compact = false, onPlayingChange }) {
-  if (record.audioUrl) {
+function SpotifyEmbed({ record = {}, title = '', spotifyUrl = '', compact = false, onPlayingChange, preferSpotify = false }) {
+  const preferredId = preferSpotify ? spotifyTrackId(record, spotifyUrl) : '';
+  if (record.audioUrl && !preferredId) {
     return <div className="spotify-player">
       {!compact && <h2>استماع</h2>}
       <AudioPlayer src={record.audioUrl} title={title} onPlayingChange={onPlayingChange} />
@@ -445,10 +446,10 @@ function SpotifyEmbed({ record = {}, title = '', spotifyUrl = '', compact = fals
       title={`تشغيل ${title} على Spotify`}
       src={`https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`}
       width="100%"
-      height={compact ? '152' : '352'}
+      height="352"
       frameBorder="0"
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy"
+      loading="eager"
       style={{ display: 'block', maxWidth: '100%', borderRadius: '12px' }}
     />
   </div>;
@@ -568,7 +569,7 @@ function Song({ id }) {
   return <section className="view"><Crumb section="#/works" title="الأعمال" current={s.ar} />
     <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
       <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
-    <SpotifyEmbed record={s} title={s.ar} onPlayingChange={playing => {
+    <SpotifyEmbed record={s} title={s.ar} preferSpotify onPlayingChange={playing => {
       setPlayingSong(current => {
         if (playing) return id;
         return current === id ? null : current;
