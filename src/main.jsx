@@ -21,6 +21,22 @@ const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
 
 const IMG = {
+  'artist:adlelemam': { u: '/images/artist-adlelemam.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg', alt: 'عادل إمام في صورة فوتوغرافية' },
+  'artist:nour': { u: '/images/artist-nour.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Raafat', alt: 'نور الشريف في صورة فوتوغرافية' },
+  'artist:bousi': { u: '/images/artist-bousi.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB', alt: 'بوسي في صورة فوتوغرافية' },
+  'artist:helmybaker': { u: '/images/artist-helmybaker.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع', alt: 'حلمي بكر في صورة فوتوغرافية' },
+  'artist:nabiela': { u: '/images/artist-nabiela.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · وكالة أنباء الشرق الأوسط', alt: 'نبيلة عبيد في صورة فوتوغرافية' },
+  'artist:mohamedsabry': { u: '/images/artist-mohamedsabry.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · daly3d abd', alt: 'محمد صبحي في صورة فوتوغرافية' },
+  'artist:abdelrahmanelabnoudi': { u: '/images/artist-abdelrahmanelabnoudi.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz', alt: 'عبد الرحمن الأبنودي في صورة فوتوغرافية' },
+  'artist:nadiaelgendy': { u: '/images/artist-nadiaelgendy.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · MTV Lebanon', alt: 'نادية الجندي في صورة فوتوغرافية' },
+  'artist:ahmedbadir': { u: '/images/artist-ahmedbadir.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع', alt: 'أحمد بدير في صورة فوتوغرافية' },
+  'artist:mahmoudelgendy': { u: '/images/artist-mahmoudelgendy.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · Wada7 France', alt: 'محمود الجندي في صورة فوتوغرافية' },
+  'artist:hady': { u: '/images/artist-hady.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · Alhayah Series TV', alt: 'هادي الجيار في صورة فوتوغرافية' },
+  'artist:husseinfahmy': { u: '/images/artist-husseinfahmy.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٣٫٠ · Raafat', alt: 'حسين فهمي في صورة فوتوغرافية' },
+  'artist:soheirbabli': { u: '/images/artist-soheirbabli.jpg', c: 'ويكيميديا كومنز · الملكية العامة · شركة الإنتاج', alt: 'سهير البابلي في صورة فوتوغرافية' },
+  'artist:samirghanem': { u: '/images/artist-samirghanem.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · سباق المشاهدين', alt: 'سمير غانم في صورة فوتوغرافية' },
+  'artist:mahmoudabdelaziz': { u: '/images/artist-mahmoudabdelaziz.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz · بورتريه مرسوم', alt: 'بورتريه مرسوم بريشة عصام عزوز، ليس صورة فوتوغرافية لـمحمود عبد العزيز', kind: 'بورتريه مرسوم بريشة عصام عزوز، ليس صورة فوتوغرافية' },
+  'artist:kamelshennawy2': { u: '/images/artist-kamelshennawy2.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz · رسم توضيحي', alt: 'رسم توضيحي، ليس صورة فوتوغرافية لـكامل الشناوي', kind: 'رسم توضيحي، ليس صورة فوتوغرافية' },
   'artist:sayeddarwish': { u: '/images/artist-sayeddarwish.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'سيد درويش في صورة فوتوغرافية' },
   'artist:kamelkhalai': { u: '/images/artist-kamelkhalai.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'كامل الخلعي في صورة فوتوغرافية' },
   'artist:ragaaabdo': { u: '/images/artist-ragaaabdo.jpg', c: 'ويكيميديا كومنز · CC0 · Bebo106', alt: 'رجاء عبده في صورة فوتوغرافية' },
@@ -148,7 +164,7 @@ function LinkName({ name }) {
 
 function Placeholder({ label, cls = '', itemKey }) {
   const image = itemKey ? IMG[itemKey] : null;
-  if (image) return <figure className={`ph ${cls} photo`}><img src={image.u} alt={image.alt || label} loading="lazy" /></figure>;
+  if (image) return <figure className={`ph ${cls} photo`}><img src={image.u} alt={image.alt || label} loading="lazy" />{image.kind && <figcaption>{image.kind}</figcaption>}</figure>;
   return <figure className={`ph ${cls}`} role="img" aria-label={label}>
     <span>{cls === 'portrait' ? 'صورة أرشيفية' : 'صورة'}<br />تُستكمل من مصدر موثّق</span>
   </figure>;
@@ -793,6 +809,22 @@ function Sources() {
     unique.set(url, current);
   }));
   const imageRows = [
+    ['عادل إمام','https://commons.wikimedia.org/wiki/File:Adel_Imam_2009_cropped.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg'],
+    ['نور الشريف','https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg','ويكيميديا كومنز · الملكية العامة · Raafat'],
+    ['بوسي','https://commons.wikimedia.org/wiki/File:Poussi(2).jpg','ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB'],
+    ['حلمي بكر','https://commons.wikimedia.org/wiki/File:Helmy_Bakr.png','ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع'],
+    ['نبيلة عبيد','https://commons.wikimedia.org/wiki/File:Nabila_Ebeid.png','ويكيميديا كومنز · CC BY ٣٫٠ · وكالة أنباء الشرق الأوسط'],
+    ['محمد صبحي','https://commons.wikimedia.org/wiki/File:Mohamed_Sobhi.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · daly3d abd'],
+    ['عبد الرحمن الأبنودي','https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%AE%D8%A7%D9%84_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D9%88%D8%AF%D9%8A.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz'],
+    ['نادية الجندي','https://commons.wikimedia.org/wiki/File:Nadia_Al-Gindi,_MTV_Lebanon_-_Mar_2,_2020.jpg','ويكيميديا كومنز · CC BY ٣٫٠ · MTV Lebanon'],
+    ['أحمد بدير','https://commons.wikimedia.org/wiki/File:Ahmed_Bedir.png','ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع'],
+    ['محمود الجندي','https://commons.wikimedia.org/wiki/File:Mahmoud_El-Gendy.jpg','ويكيميديا كومنز · CC BY ٣٫٠ · Wada7 France'],
+    ['هادي الجيار','https://commons.wikimedia.org/wiki/File:%D9%87%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AC%D9%8A%D8%A7%D8%B1_-_%D9%85%D8%B3%D9%84%D8%B3%D9%84_%D8%B4%D8%B7%D8%B1%D9%86%D8%AC.png','ويكيميديا كومنز · CC BY ٣٫٠ · Alhayah Series TV'],
+    ['حسين فهمي','https://commons.wikimedia.org/wiki/File:Hussein_Fahmy.JPG','ويكيميديا كومنز · CC BY-SA ٣٫٠ · Raafat'],
+    ['سهير البابلي','https://commons.wikimedia.org/wiki/File:Soheir_El_Bably.jpg','ويكيميديا كومنز · الملكية العامة · شركة الإنتاج'],
+    ['سمير غانم','https://commons.wikimedia.org/wiki/File:Samir_Ghanem.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · سباق المشاهدين'],
+    ['محمود عبد العزيز','https://commons.wikimedia.org/wiki/File:Mahmoud_Abdel_Aziz_%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D8%B1_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz · بورتريه مرسوم'],
+    ['كامل الشناوي','https://commons.wikimedia.org/wiki/File:%D9%83%D8%A7%D9%85%D9%84_%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz · رسم توضيحي'],
     ['سيد درويش','https://commons.wikimedia.org/wiki/File:Sayed_Darwish_El_Bahr.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['كامل الخلعي','https://commons.wikimedia.org/wiki/File:Kamil_el_Khulai.JPG','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['رجاء عبده','https://commons.wikimedia.org/wiki/File:Ragaa_Abdu.jpg','ويكيميديا كومنز · CC0 · Bebo106'],
