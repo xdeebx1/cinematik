@@ -227,9 +227,11 @@ function Artists({ filter = 'all' }) {
     if (sort === 'b') items.sort((a, b) => bd(a.y) - bd(b.y));
     return items;
   }, [sort]);
-  const visible = rows.filter(a => (filter === 'all' || (filter === 'back' ? a.r.includes('dir') || a.r.includes('comp') || a.r.includes('lyr') : a.r.includes(filter))) &&
-    (decade === 'all' || Math.floor(Number(bd(a.y)) / 10) * 10 === Number(decade)));
-  const letters = [...new Set(A.map(a => nz(a.ar)[0]))].sort((a, b) => a.localeCompare(b, 'ar'));
+  const matches = a => (filter === 'all' || (filter === 'back' ? a.r.includes('dir') || a.r.includes('comp') || a.r.includes('lyr') : a.r.includes(filter))) &&
+    (decade === 'all' || Math.floor(Number(bd(a.y)) / 10) * 10 === Number(decade));
+  const visible = rows.filter(matches);
+  // Letters come from the filtered rows, so no letter is a dead end.
+  const letters = [...new Set(A.filter(matches).map(a => nz(a.ar)[0]))].sort((a, b) => a.localeCompare(b, 'ar'));
   const clear = () => { setDecade('all'); location.hash = '#/artists'; setSort('i'); };
   return <section className="view"><header className="head"><p className="kicker">الفهرس العام</p><h1>الوجوه</h1>
     <div className="filters" role="group" aria-label="تصفية">
