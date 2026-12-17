@@ -21,6 +21,11 @@ const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
 
 const IMG = {
+  'artist:ragaaabdo': { u: '/images/artist-ragaaabdo.jpg', c: 'ويكيميديا كومنز · CC0 · Bebo106', alt: 'رجاء عبده في صورة فوتوغرافية' },
+  'artist:zakimurad': { u: '/images/artist-zakimurad.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Mithaq.g', alt: 'زكي مراد في صورة فوتوغرافية' },
+  'artist:aidaelshaer': { u: '/images/artist-aidaelshaer.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'عايدة الشاعر في صورة فوتوغرافية' },
+  'artist:alia': { u: '/images/artist-alia.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'علية التونسية في صورة فوتوغرافية' },
+  'artist:nouralhoda': { u: '/images/artist-nouralhoda.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'نور الهدى في صورة فوتوغرافية' },
   'artist:ahmedbadir': { u: '/images/artist-ahmedbadir.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع', alt: 'أحمد بدير في صورة فوتوغرافية' },
   'artist:zahraelola': { u: '/images/artist-zahraelola.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'زهرة العلا في صورة فوتوغرافية' },
   'artist:zouzounabil': { u: '/images/artist-zouzounabil.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'زوزو نبيل في صورة فوتوغرافية' },
@@ -799,6 +804,11 @@ function Sources() {
     unique.set(url, current);
   }));
   const imageRows = [
+    ['رجاء عبده','https://commons.wikimedia.org/wiki/File:Ragaa_Abdu.jpg','ويكيميديا كومنز · CC0 · Bebo106'],
+    ['زكي مراد','https://commons.wikimedia.org/wiki/File:%D8%B2%D9%83%D9%8A_%D9%85%D8%B1%D8%A7%D8%AF_(%D9%85%D8%BA%D9%86%D9%8A).jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Mithaq.g'],
+    ['عايدة الشاعر','https://commons.wikimedia.org/wiki/File:Aida_El-Shaer_(1965).jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['علية التونسية','https://commons.wikimedia.org/wiki/File:Ouleya.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['نور الهدى','https://commons.wikimedia.org/wiki/File:Nour_el_Houdda_(4).jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['أحمد بدير','https://commons.wikimedia.org/wiki/File:Ahmed_Bedir.png','ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع'],
     ['زهرة العلا','https://commons.wikimedia.org/wiki/File:Zahrat_El-Ola.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['زوزو نبيل','https://commons.wikimedia.org/wiki/File:Zozo_nabil.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
