@@ -592,8 +592,13 @@ function EraParagraphs({ value }) {
   );
 }
 
+const ERA_FIRST = 1927, ERA_LAST = 1977;
+
 function Era({ id }) {
-  const y = Number(id);
+  const raw = String(id ?? '');
+  const y = Number(raw);
+  // Only years inside the archive's own range have an era page; anything else is a 404.
+  if (!/^\d{4}$/.test(raw) || y < ERA_FIRST || y > ERA_LAST) return <NotFound />;
   const profile = ERA_PROFILES[y] || {
     title: `ذاكرة عام ${ar(y)}`,
     summary: `يتميّز عام ${ar(y)} بموضعه ضمن مسار السينما والموسيقى المصرية، وتظهر فيه الأعمال المرتبطة بعقله الفني ووجوهه المشاركة.`,
