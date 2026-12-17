@@ -851,14 +851,18 @@ function App() {
   const [quick, setQuick] = useState(false);
   const positions = useRef(new Map());
   const here = useRef(location.hash);
-  const traversing = useRef(false);
+  const depth = useRef(0);
   useEffect(() => {
-    // popstate fires only when the visitor goes Back or Forward, never on a link click.
-    const onPop = () => { traversing.current = true; };
+    // Each history entry records its depth, so a hashchange can tell Back from a
+    // new navigation without relying on popstate (Chrome fires it on hash links too).
+    history.replaceState({ ...(history.state || {}), depth: 0 }, '');
     const update = () => {
-      const back = traversing.current;
-      traversing.current = false;
+      const state = history.state || {};
+      const known = typeof state.depth === 'number';
+      const back = known && state.depth < depth.current;
       if (!back) positions.current.set(here.current, window.scrollY);
+      depth.current = known ? state.depth : depth.current + 1;
+      if (!known) history.replaceState({ ...state, depth: depth.current }, '');
       here.current = location.hash;
       setHash(location.hash);
       setQuick(false);
@@ -866,9 +870,8 @@ function App() {
       // Wait for the new route to be committed before moving the page.
       requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: target, behavior: 'instant' })));
     };
-    addEventListener('popstate', onPop);
     addEventListener('hashchange', update);
-    return () => { removeEventListener('popstate', onPop); removeEventListener('hashchange', update); };
+    return () => removeEventListener('hashchange', update);
   }, []);
   useEffect(() => {
     const onScroll = () => document.querySelector('.top')?.classList.toggle('show', scrollY > 600);
