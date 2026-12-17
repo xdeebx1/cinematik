@@ -100,6 +100,7 @@ main{max-width:var(--max);margin-inline:auto;padding:var(--s4) clamp(1rem,4vw,3r
 .latin{font-size:1.6rem;color:var(--ink-2);margin-bottom:var(--s3)}
 .pull{font:400 1.7rem/1.7 var(--f-display);border-inline-start:4px solid var(--oxblood);padding-inline-start:var(--s3);margin-block:var(--s3)}
 .facts{display:flex;flex-wrap:wrap;gap:var(--s3);margin-block:var(--s3);padding-block:var(--s2);border-block:var(--line)}
+.facts>div{min-width:8rem}
 dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight:400}
 .related{margin-top:var(--s3);font-size:.95rem}
 
