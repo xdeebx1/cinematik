@@ -17,6 +17,8 @@ const AM = Object.fromEntries(A.map(x => [x.id, x]));
 const FM = Object.fromEntries(F.map(x => [x.id, x]));
 const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
+// Only own keys of a record map resolve; a hash like #/artist/__proto__ must 404, not crash.
+const own = (map, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : undefined;
 
 const IMG = {
   'artist:umm': { u: '/images/artist-umm.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أم كلثوم في صورة فوتوغرافية بجوار الأهرامات' },
@@ -380,7 +382,7 @@ function ArtistPreviews({ artist, songs }) {
 }
 
 function Artist({ id }) {
-  const a = AM[id];
+  const a = own(AM, id);
   if (!a) return <NotFound />;
   const i = A.indexOf(a);
   const works = a.w.map(x => {
@@ -418,7 +420,7 @@ function Artist({ id }) {
 }
 
 function Film({ id }) {
-  const f = FM[id];
+  const f = own(FM, id);
   if (!f) return <NotFound />;
   const i = F.indexOf(f);
   const related = F.filter(x => x !== f && (x.d === f.d || Math.abs(x.y - f.y) <= 3)).slice(0, 5).map(x => [`#/film/${x.id}`, x.ar]);
@@ -432,7 +434,7 @@ function Film({ id }) {
 
 function Song({ id }) {
   const [playingSong, setPlayingSong] = useState(null);
-  const s = SM[id];
+  const s = own(SM, id);
   if (!s) return <NotFound />;
   const i = S.indexOf(s);
   const isPlaying = playingSong === id;
@@ -819,7 +821,7 @@ function App() {
   else if (route === 'search') view = <Search />;
   else view = <NotFound />;
   useEffect(() => {
-    const names = route === 'artist' ? AM[id]?.ar : route === 'film' ? FM[id]?.ar : route === 'song' ? SM[id]?.ar : route === 'timeline' && id ? ERA_PROFILES[Number(id)]?.title : null;
+    const names = route === 'artist' ? own(AM, id)?.ar : route === 'film' ? own(FM, id)?.ar : route === 'song' ? own(SM, id)?.ar : route === 'timeline' && id ? ERA_PROFILES[Number(id)]?.title : null;
     const labels = { artists:'الوجوه', works:'الأعمال', timeline:'العصور', search:'بحث', about:'عن الأرشيف', sources:'المراجع والتراخيص', nf:'غير موجود' };
     document.title = route === 'home' ? 'سينماتيك — أرشيف الغناء والسينما المصرية' : `${names || labels[route] || 'غير موجود'} — سينماتيك`;
   }, [route, id]);
