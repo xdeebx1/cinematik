@@ -21,6 +21,15 @@ const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
 
 const IMG = {
+  'artist:ahmedbadir': { u: '/images/artist-ahmedbadir.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع', alt: 'أحمد بدير في صورة فوتوغرافية' },
+  'artist:zahraelola': { u: '/images/artist-zahraelola.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'زهرة العلا في صورة فوتوغرافية' },
+  'artist:zouzounabil': { u: '/images/artist-zouzounabil.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'زوزو نبيل في صورة فوتوغرافية' },
+  'artist:nabulsi': { u: '/images/artist-nabulsi.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Some production company photographer', alt: 'عبد السلام النابلسي في صورة فوتوغرافية' },
+  'artist:kasri': { u: '/images/artist-kasri.jpg', c: 'ويكيميديا كومنز · الملكية العامة · رافع الملف على ويكيبيديا العربية: Ahmed elsebay', alt: 'عبد الفتاح القصري في صورة فوتوغرافية' },
+  'artist:abdullahghaith': { u: '/images/artist-abdullahghaith.jpg', c: 'ويكيميديا كومنز · الملكية العامة · ALbayan', alt: 'عبد الله غيث في صورة فوتوغرافية' },
+  'artist:lailafawzy': { u: '/images/artist-lailafawzy.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Armand', alt: 'ليلى فوزي في صورة فوتوغرافية' },
+  'artist:magdakhatib': { u: '/images/artist-magdakhatib.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'ماجدة الخطيب في صورة فوتوغرافية' },
+  'artist:mohamedsabry': { u: '/images/artist-mohamedsabry.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · daly3d abd', alt: 'محمد صبحي في صورة فوتوغرافية' },
   'artist:adlelemam': { u: '/images/artist-adlelemam.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg', alt: 'عادل إمام في صورة فوتوغرافية' },
   'artist:nour': { u: '/images/artist-nour.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Raafat', alt: 'نور الشريف في صورة فوتوغرافية' },
   'artist:husseinfahmy': { u: '/images/artist-husseinfahmy.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٣٫٠ · Raafat', alt: 'حسين فهمي في صورة فوتوغرافية' },
@@ -790,6 +799,15 @@ function Sources() {
     unique.set(url, current);
   }));
   const imageRows = [
+    ['أحمد بدير','https://commons.wikimedia.org/wiki/File:Ahmed_Bedir.png','ويكيميديا كومنز · CC BY ٣٫٠ · EL Osboa الأسبوع'],
+    ['زهرة العلا','https://commons.wikimedia.org/wiki/File:Zahrat_El-Ola.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['زوزو نبيل','https://commons.wikimedia.org/wiki/File:Zozo_nabil.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['عبد السلام النابلسي','https://commons.wikimedia.org/wiki/File:Abdessalam_el_Nabulsi.jpg','ويكيميديا كومنز · الملكية العامة · Some production company photographer'],
+    ['عبد الفتاح القصري','https://commons.wikimedia.org/wiki/File:Abdel-Fatah.jpg','ويكيميديا كومنز · الملكية العامة · رافع الملف على ويكيبيديا العربية: Ahmed elsebay'],
+    ['عبد الله غيث','https://commons.wikimedia.org/wiki/File:Abdullah_Gaith-Egyptian_actor.jpg','ويكيميديا كومنز · الملكية العامة · ALbayan'],
+    ['ليلى فوزي','https://commons.wikimedia.org/wiki/File:Layla_Fawzi_1950-s_(facecrop).jpg','ويكيميديا كومنز · الملكية العامة · Armand'],
+    ['ماجدة الخطيب','https://commons.wikimedia.org/wiki/File:Magda_El-Khatib.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['محمد صبحي','https://commons.wikimedia.org/wiki/File:Mohamed_Sobhi.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · daly3d abd'],
     ['أم كلثوم','https://commons.wikimedia.org/wiki/File:Umm_Kulthum_1969.jpg','ويكيميديا كومنز · الملكية العامة المصرية'],
     ['عبد الحليم حافظ','https://commons.wikimedia.org/wiki/File:Abdel_Halim_Hafez.jpg','ويكيميديا كومنز · الملكية العامة المصرية'],
     ['صباح','https://commons.wikimedia.org/wiki/File:Sabah_(1961).jpg','ويكيميديا كومنز · الملكية العامة المصرية'],
