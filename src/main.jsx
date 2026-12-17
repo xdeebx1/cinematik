@@ -471,7 +471,14 @@ function Song({ id }) {
   const isPlaying = playingSong === id;
   const singer = A.find(artist => artist.ar === s.s);
   const singerPhoto = singer ? IMG[`artist:${singer.id}`] : null;
-  const related = [...S.filter(x => x !== s).map(x => [`#/song/${x.id}`, x.ar]), ...F.filter(x => s.y != null && Math.abs(x.y - s.y) <= 3).map(x => [`#/film/${x.id}`, x.ar])].slice(0, 5);
+  const songPeers = S.filter(x => x !== s).map(x => [`#/song/${x.id}`, x.ar]);
+  const filmPeers = F.filter(x => s.y != null && Math.abs(x.y - s.y) <= 3).map(x => [`#/film/${x.id}`, x.ar]);
+  // Interleave the two kinds so the films of the same years are reachable.
+  const related = [];
+  for (let n = 0; related.length < 5 && (n < songPeers.length || n < filmPeers.length); n++) {
+    if (filmPeers[n]) related.push(filmPeers[n]);
+    if (related.length < 5 && songPeers[n]) related.push(songPeers[n]);
+  }
   return <section className="view"><Crumb section="#/works" title="الأعمال" current={s.ar} />
     <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
       <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
