@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { A, F as FILMS, S as SONGS } from './data';
+import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
 import './styles.css';
 
 const byYear = (a, b) => (a.y == null ? Infinity : a.y) - (b.y == null ? Infinity : b.y);
 const yearLabel = year => year == null ? 'غير محددة' : ar(year);
 const F = [...FILMS].sort(byYear);
 const S = [...SONGS].sort(byYear);
+const P = [...PLAYS].sort(byYear);
 const K = { sing: 'الغناء', act: 'التمثيل', dir: 'الإخراج', comp: 'التلحين', lyr: 'كتابة الكلمات' };
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const no = i => ar(String(i + 1).padStart(3, '0'));
@@ -15,10 +16,34 @@ const dg = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const bd = y => (y.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/\d+/) || [0])[0];
 const AM = Object.fromEntries(A.map(x => [x.id, x]));
 const FM = Object.fromEntries(F.map(x => [x.id, x]));
+const PM = Object.fromEntries(P.map(x => [x.id, x]));
 const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
 
 const IMG = {
+  'artist:adlelemam': { u: '/images/artist-adlelemam.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg', alt: 'عادل إمام في صورة فوتوغرافية' },
+  'artist:nour': { u: '/images/artist-nour.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Raafat', alt: 'نور الشريف في صورة فوتوغرافية' },
+  'artist:husseinfahmy': { u: '/images/artist-husseinfahmy.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٣٫٠ · Raafat', alt: 'حسين فهمي في صورة فوتوغرافية' },
+  'artist:ahmedzaki': { u: '/images/artist-ahmedzaki.jpg', c: 'ويكيميديا كومنز · الملكية العامة · شركة الإنتاج', alt: 'أحمد زكي في صورة فوتوغرافية' },
+  'artist:mahmoudabdelaziz': { u: '/images/artist-mahmoudabdelaziz.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz', alt: 'محمود عبد العزيز في صورة فوتوغرافية' },
+  'artist:ahmedramzy': { u: '/images/artist-ahmedramzy.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'أحمد رمزي في صورة فوتوغرافية' },
+  'artist:shams': { u: '/images/artist-shams.jpg', c: 'ويكيميديا كومنز · الملكية العامة · رافع الملف على ويكيبيديا العربية: Slmcom', alt: 'شمس البارودي في صورة فوتوغرافية' },
+  'artist:mervat': { u: '/images/artist-mervat.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'ميرفت أمين في صورة فوتوغرافية' },
+  'artist:naglaa': { u: '/images/artist-naglaa.jpg', c: 'ويكيميديا كومنز · الملكية العامة · شركة الإنتاج', alt: 'نجلاء فتحي في صورة فوتوغرافية' },
+  'artist:nabiela': { u: '/images/artist-nabiela.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · وكالة أنباء الشرق الأوسط', alt: 'نبيلة عبيد في صورة فوتوغرافية' },
+  'artist:nadiaelgendy': { u: '/images/artist-nadiaelgendy.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · MTV Lebanon', alt: 'نادية الجندي في صورة فوتوغرافية' },
+  'artist:madihakamel': { u: '/images/artist-madihakamel.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'مديحة كامل في صورة فوتوغرافية' },
+  'artist:nahed': { u: '/images/artist-nahed.jpg', c: 'ويكيميديا كومنز · الملكية العامة · شركة الإنتاج', alt: 'ناهد شريف في صورة فوتوغرافية' },
+  'artist:soheirramzy': { u: '/images/artist-soheirramzy.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'سهير رمزي في صورة فوتوغرافية' },
+  'artist:bousi': { u: '/images/artist-bousi.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB', alt: 'بوسي في صورة فوتوغرافية' },
+  'artist:lailataher': { u: '/images/artist-lailataher.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Ashkroft Bombai', alt: 'ليلى طاهر في صورة فوتوغرافية' },
+  'artist:samirghanem': { u: '/images/artist-samirghanem.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · سباق المشاهدين', alt: 'سمير غانم في صورة فوتوغرافية' },
+  'artist:eldeif': { u: '/images/artist-eldeif.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'الضيف أحمد في صورة فوتوغرافية' },
+  'artist:soheirbabli': { u: '/images/artist-soheirbabli.jpg', c: 'ويكيميديا كومنز · الملكية العامة · شركة الإنتاج', alt: 'سهير البابلي في صورة فوتوغرافية' },
+  'artist:abubakr': { u: '/images/artist-abubakr.jpg', c: 'ويكيميديا كومنز · الملكية العامة · مصور يعمل لصالح شركة الإنتاج', alt: 'أبو بكر عزت في صورة فوتوغرافية' },
+  'artist:saidsaleh': { u: '/images/artist-saidsaleh.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'سعيد صالح في صورة فوتوغرافية' },
+  'artist:hady': { u: '/images/artist-hady.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · Alhayah Series TV', alt: 'هادي الجيار في صورة فوتوغرافية' },
+  'artist:mahmoudelgendy': { u: '/images/artist-mahmoudelgendy.jpg', c: 'ويكيميديا كومنز · CC BY ٣٫٠ · Wada7 France', alt: 'محمود الجندي في صورة فوتوغرافية' },
   'artist:umm': { u: '/images/artist-umm.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أم كلثوم في صورة فوتوغرافية بجوار الأهرامات' },
   'artist:halim': { u: '/images/artist-halim.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ في صورة فوتوغرافية' },
   'artist:wahab': { u: '/images/film-wardaabyad.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمد عبد الوهاب في ملصق فيلم الوردة البيضاء (1933)' },
@@ -199,7 +224,7 @@ function Home() {
       <a href="#/film/doaa"><small>فيلم</small><b>دعاء الكروان</b><i>١٩٥٩</i></a>
       <a href="#/song/enta"><small>أغنية</small><b>أنت عمري</b><i>١٩٦٤</i></a>
     </div>
-    <p className="counts">في الفهرس الآن: {ar(A.length)} اسمًا · {ar(F.length)} فيلمًا · {ar(S.length)} أغانٍ</p>
+    <p className="counts">في الفهرس الآن: {ar(A.length)} اسمًا · {ar(F.length)} فيلمًا · {ar(S.length)} أغانٍ · {ar(P.length)} مسرحية</p>
     <section className="home-eras" aria-labelledby="home-eras-title">
       <header className="home-eras-head">
         <p className="kicker">من الأرشيف</p>
@@ -432,7 +457,14 @@ function Artist({ id }) {
   if (!a) return <NotFound />;
   const i = A.indexOf(a);
   const works = a.w.map(x => {
-    const film = x[0] === 'f';
+    const kind = x[0];
+    if (kind === 'p') {
+      const o = PM[x.slice(2)];
+      if (!o) return null;
+      const role = [o.d === a.ar && 'إخراج', (o.c || '').includes(a.ar) && 'تمثيل'].filter(Boolean).join(' و') || '—';
+      return { y: o.y, href: `#/play/${o.id}`, title: o.ar, kind: 'مسرحية', role };
+    }
+    const film = kind === 'f';
     const o = (film ? FM : SM)[x.slice(2)];
     if (!o) return null;
     let role = '—';
@@ -444,7 +476,8 @@ function Artist({ id }) {
   const related = AR.filter(b => b !== a && b.r[0] === a.r[0] && !co.includes(b)).slice(0, 5).map(b => [`#/artist/${b.id}`, b.ar]);
   const linkedSongs = works.filter(w => w.kind === 'أغنية');
   const filmWorks = works.filter(w => w.kind === 'فيلم');
-  const nonFilmWorks = works.filter(w => w.kind !== 'فيلم');
+  const playWorks = works.filter(w => w.kind === 'مسرحية');
+  const nonFilmWorks = works.filter(w => w.kind !== 'فيلم' && w.kind !== 'مسرحية');
   return <section className="view"><Crumb section="#/artists" title="الوجوه" current={a.ar} />
     <article className="profile"><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · {a.r.map(x => K[x]).join(' · ')}</p><h1>{a.ar}</h1><p className="latin">{a.en}</p><p className="pull">{a.t}</p>
@@ -459,6 +492,7 @@ function Artist({ id }) {
       {a.bio && <div className="sec"><h2>السيرة</h2>{a.bio.map((p,n) => <p key={n}>{p}</p>)}</div>}
       {a.family && <div className="sec"><h2>الأسرة</h2><p>{a.family}</p></div>}
       {a.r.includes('act') && <div className="sec"><h2>المسيرة السينمائية</h2>{filmWorks.length ? <div className="tw"><table className="works"><thead><tr><th>السنة</th><th>الفيلم</th><th>الصفة</th></tr></thead><tbody>{filmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div> : <p className="note">لا توجد أفلام مفهرسة محليًا في هذا السجل حتى الآن.</p>}{a.filmographyUrl && <p><a href={a.filmographyUrl} target="_blank" rel="noreferrer">الفيلموجرافيا الكاملة للأفلام على السينما.كوم ↗</a></p>}</div>}
+      {playWorks.length > 0 && <div className="sec"><h2>المسرح</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>المسرحية</th><th>الصفة</th></tr></thead><tbody>{playWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
       {nonFilmWorks.length > 0 && <div className="sec"><h2>{a.r.includes('act') ? 'أعمال أخرى' : 'أعماله'}</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th></tr></thead><tbody>{nonFilmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.kind}</td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
       {co.length > 0 && <div className="sec"><h2>شركاء في أعمال</h2><p>{co.map((b, n) => <React.Fragment key={b.id}>{n ? ' · ' : ''}<a href={`#/artist/${b.id}`}>{b.ar}</a></React.Fragment>)}</p></div>}
       {linkedSongs.length > 0 && <ArtistPreviews artist={a} songs={linkedSongs} />}
@@ -470,12 +504,31 @@ function Film({ id }) {
   if (!f) return <NotFound />;
   const i = F.indexOf(f);
   const related = F.filter(x => x !== f && (x.d === f.d || Math.abs(x.y - f.y) <= 3)).slice(0, 5).map(x => [`#/film/${x.id}`, x.ar]);
+  const samePlay = P.find(p => p.ar === f.ar);
   return <section className="view"><Crumb section="#/works" title="الأعمال" current={f.ar} />
     <article className="profile"><Placeholder label={`ملصق ${f.ar}`} cls="portrait" itemKey={`film:${f.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · فيلم</p><h1>{f.ar}</h1><p className="latin">{f.en}</p><p className="pull">فيلم مصري من إخراج {f.d}.</p>
       <dl className="facts"><div><dt>إخراج</dt><dd><LinkName name={f.d} /></dd></div><div><dt>بطولة</dt><dd>{(f.c||'').split('،').filter(Boolean).map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</dd></div><div><dt>السنة</dt><dd>{ar(f.y)}</dd></div>{f.author && <div><dt>المؤلف أو المصدر الأدبي</dt><dd>{f.author}</dd></div>}</dl>
       {f.summary && <div className="sec"><h2>نبذة</h2><p>{f.summary}</p></div>}
+      {samePlay && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك مسرحية بالعنوان نفسه: <a href={`#/play/${samePlay.id}`}>«{samePlay.ar}» ({ar(samePlay.y)})</a>، من إخراج <LinkName name={samePlay.d} />.</p></div>}
     </div></article><ShareAndTail related={related} items={F} i={i} type="film" /></section>;
+}
+
+function Play({ id }) {
+  const p = PM[id];
+  if (!p) return <NotFound />;
+  const i = P.indexOf(p);
+  const sameFilm = F.find(f => f.ar === p.ar);
+  const related = [...P.filter(x => x !== p).map(x => [`#/play/${x.id}`, x.ar]), ...F.filter(f => Math.abs(f.y - p.y) <= 4).map(f => [`#/film/${f.id}`, f.ar])].slice(0, 5);
+  const cast = (p.c || '').split('،').filter(Boolean);
+  return <section className="view"><Crumb section="#/works" title="الأعمال" current={p.ar} />
+    <article className="profile"><Placeholder label={`صورة ${p.ar}`} cls="portrait" itemKey={`play:${p.id}`} /><div className="profile-text">
+      <p className="kicker">مسرحية · {ar(p.y)}</p><h1>{p.ar}</h1><p className="latin">{p.en}</p><p className="pull">مسرحية مصرية من إخراج {p.d}.</p>
+      <dl className="facts">{p.d && <div><dt>إخراج</dt><dd><LinkName name={p.d} /></dd></div>}{p.au && <div><dt>تأليف</dt><dd>{p.au}</dd></div>}{p.music && <div><dt>الموسيقى</dt><dd><LinkName name={p.music} /></dd></div>}<div><dt>سنة العرض</dt><dd>{ar(p.y)}</dd></div></dl>
+      {p.summary && <div className="sec"><h2>نبذة</h2><p>{p.summary}</p></div>}
+      {cast.length > 0 && <div className="sec"><h2>من طاقمها</h2><p>{cast.map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</p></div>}
+      {sameFilm && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك فيلم بالعنوان نفسه: <a href={`#/film/${sameFilm.id}`}>«{sameFilm.ar}» ({ar(sameFilm.y)})</a>، وهو عمل مستقل بطاقم مختلف وليس تصويرًا لهذه المسرحية.</p></div>}
+    </div></article><ShareAndTail related={related} items={P} i={i} type="play" /></section>;
 }
 
 function Song({ id }) {
@@ -503,24 +556,25 @@ function Song({ id }) {
 
 function Works({ filter = 'all' }) {
   const [decade, setDecade] = useState('all');
-  const works = [...F.map(o => ({ type: 'film', o })), ...S.map(o => ({ type: 'song', o }))].sort((a, b) => byYear(a.o, b.o));
+  const works = [...F.map(o => ({ type: 'film', o })), ...P.map(o => ({ type: 'play', o })), ...S.map(o => ({ type: 'song', o }))].sort((a, b) => byYear(a.o, b.o));
   const visible = works.filter(w => (filter === 'all' || w.type === filter) && (decade === 'all' || (w.o.y != null && Math.floor(w.o.y / 10) * 10 === Number(decade))));
   return <section className="view"><header className="head"><p className="kicker">السينما والموسيقى</p><h1>الأعمال</h1>
-    <div className="filters" role="group" aria-label="تصفية">{[['all','الكل'],['film','الأفلام'],['song','الأغاني']].map(([v,l]) => <button key={v} type="button" className={filter === v ? 'on' : ''} onClick={() => location.hash = `#/works/${v}`}>{l}</button>)}</div>
+    <div className="filters" role="group" aria-label="تصفية">{[['all','الكل'],['film','الأفلام'],['play','المسرحيات'],['song','الأغاني']].map(([v,l]) => <button key={v} type="button" className={filter === v ? 'on' : ''} onClick={() => location.hash = `#/works/${v}`}>{l}</button>)}</div>
     <div className="filters" role="group" aria-label="العقد">{[['all','كل العقود'],['1930','الثلاثينيات'],['1940','الأربعينيات'],['1950','الخمسينيات'],['1960','الستينيات'],['1970','السبعينيات']].map(([v,l]) => <button key={v} type="button" className={decade === v ? 'on' : ''} onClick={() => setDecade(v)}>{l}</button>)}</div>
     <p className="count">{ar(visible.length)} نتيجة</p><button className="clear" type="button" hidden={filter === 'all' && decade === 'all'} onClick={() => { setDecade('all'); location.hash = '#/works'; }}>مسح التصفية</button>
-  </header><ol className="index">{visible.map((w, i) => <li key={`${w.type}-${w.o.id}`}><a href={`#/${w.type}/${w.o.id}`}><span className="no">{no(i)}</span><b>{w.o.ar}</b><i>{w.o.en}</i><span className="yr">{w.type === 'film' ? 'فيلم · ' : 'أغنية · '}{yearLabel(w.o.y)}</span></a></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
+  </header><ol className="index">{visible.map((w, i) => <li key={`${w.type}-${w.o.id}`}><a href={`#/${w.type}/${w.o.id}`}><span className="no">{no(i)}</span><b>{w.o.ar}</b><i>{w.o.en}</i><span className="yr">{w.type === 'film' ? 'فيلم · ' : w.type === 'play' ? 'مسرحية · ' : 'أغنية · '}{yearLabel(w.o.y)}</span></a></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
 }
 
 function Timeline() {
   const ev = { 1927: ['صدور فيلم «ليلى»، من أوائل الأفلام الروائية الطويلة المصرية.'], 1934: ['بدء الإذاعة المصرية الرسمية.'], 1935: ['تأسيس استوديو مصر.'], 1952: ['ثورة يوليو وتحوّل المشهد الفني والإعلامي.'], 1975: [<><a href="#/artist/umm">رحيل أم كلثوم</a>.</>], 1977: [<><a href="#/artist/halim">رحيل عبد الحليم حافظ</a>.</>] };
   F.forEach(f => { ev[f.y] ||= []; ev[f.y].push(<>فيلم <a href={`#/film/${f.id}`}>«{f.ar}»</a> · إخراج <LinkName name={f.d} /></>); });
+  P.forEach(p => { ev[p.y] ||= []; ev[p.y].push(<>مسرحية <a href={`#/play/${p.id}`}>«{p.ar}»</a> · إخراج <LinkName name={p.d} /></>); });
   S.filter(s => s.y != null).forEach(s => { ev[s.y] ||= []; ev[s.y].push(<>أغنية <a href={`#/song/${s.id}`}>«{s.ar}»</a> · غناء <LinkName name={s.s} /></>); });
   const decades = [[1930,'الثلاثينيات'],[1940,'الأربعينيات'],[1950,'الخمسينيات'],[1960,'الستينيات'],[1970,'السبعينيات']];
   return <section className="view"><header className="head"><p className="kicker">نصف قرن</p><h1>العصور</h1></header>
     <ol className="tl">{Object.keys(ev).sort((a,b) => a-b).map(y => <li key={y}><time><a href={`#/timeline/${y}`}>{ar(y)}</a></time><div>{ev[y].map((t,n) => <p key={n}>{t}</p>)}</div></li>)}</ol>
     <section className="decades"><h2>تصفّح بالعقود</h2><div id="dec">{decades.map(([start,title]) => {
-      const items = [...F.map(f => [f.y, `#/film/${f.id}`, f.ar]), ...S.map(s => [s.y, `#/song/${s.id}`, s.ar])].filter(x => x[0] >= start && x[0] < start + 10).sort((a,b) => a[0]-b[0]);
+      const items = [...F.map(f => [f.y, `#/film/${f.id}`, f.ar]), ...P.map(p => [p.y, `#/play/${p.id}`, p.ar]), ...S.map(s => [s.y, `#/song/${s.id}`, s.ar])].filter(x => x[0] >= start && x[0] < start + 10).sort((a,b) => a[0]-b[0]);
       return <div className="dec" key={title}><h3>{title}</h3><ul>{items.map(x => <li key={x[1]}><small>{ar(x[0])}</small><a href={x[1]}>{x[2]}</a></li>)}</ul></div>;
     })}</div></section></section>;
 }
@@ -726,7 +780,8 @@ function Sources() {
   const sourceRows = [
     ...A.filter(a => a.sources?.length).map(a => [a.ar, a.sources]),
     ...F.filter(f => f.sources?.length).map(f => [f.ar, f.sources]),
-    ...S.filter(s => s.sources?.length).map(s => [s.ar, s.sources])
+    ...S.filter(s => s.sources?.length).map(s => [s.ar, s.sources]),
+    ...P.filter(p => p.sources?.length).map(p => [p.ar, p.sources])
   ];
   const unique = new Map();
   sourceRows.forEach(([label, sources]) => sources.forEach(url => {
@@ -819,6 +874,29 @@ function Sources() {
     ['بيرم التونسي','https://commons.wikimedia.org/wiki/File:%D8%A8%D9%8A%D8%B1%D9%85_%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['بديع خيري','https://commons.wikimedia.org/wiki/File:Badia_Khairi_1.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['صلاح جاهين','https://commons.wikimedia.org/wiki/File:%D8%B5%D9%84%D8%A7%D8%AD_%D8%AC%D8%A7%D9%87%D9%8A%D9%86.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz'],
+    ['عادل إمام','https://commons.wikimedia.org/wiki/File:Adel_Imam_2009_cropped.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg'],
+    ['نور الشريف','https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg','ويكيميديا كومنز · الملكية العامة · Raafat'],
+    ['حسين فهمي','https://commons.wikimedia.org/wiki/File:Hussein_Fahmy.JPG','ويكيميديا كومنز · CC BY-SA ٣٫٠ · Raafat'],
+    ['أحمد زكي','https://commons.wikimedia.org/wiki/File:Ahmed_Zaki_(1979).jpg','ويكيميديا كومنز · الملكية العامة · شركة الإنتاج'],
+    ['محمود عبد العزيز','https://commons.wikimedia.org/wiki/File:Mahmoud_Abdel_Aziz_%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D8%B1_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz'],
+    ['أحمد رمزي','https://commons.wikimedia.org/wiki/File:Ahmed_Ramzy.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['شمس البارودي','https://commons.wikimedia.org/wiki/File:Shams_albaroudi.jpg','ويكيميديا كومنز · الملكية العامة · رافع الملف على ويكيبيديا العربية: Slmcom'],
+    ['ميرفت أمين','https://commons.wikimedia.org/wiki/File:Mervat_Amin_1980.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['نجلاء فتحي','https://commons.wikimedia.org/wiki/File:Naglaa_Fathi_2.jpg','ويكيميديا كومنز · الملكية العامة · شركة الإنتاج'],
+    ['نبيلة عبيد','https://commons.wikimedia.org/wiki/File:Nabila_Ebeid.png','ويكيميديا كومنز · CC BY ٣٫٠ · وكالة أنباء الشرق الأوسط'],
+    ['نادية الجندي','https://commons.wikimedia.org/wiki/File:Nadia_Al-Gindi,_MTV_Lebanon_-_Mar_2,_2020.jpg','ويكيميديا كومنز · CC BY ٣٫٠ · MTV Lebanon'],
+    ['مديحة كامل','https://commons.wikimedia.org/wiki/File:Madiha_Kamel_1970s.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['ناهد شريف','https://commons.wikimedia.org/wiki/File:Nahed_Sherif_1973_(facecrop).jpg','ويكيميديا كومنز · الملكية العامة · شركة الإنتاج'],
+    ['سهير رمزي','https://commons.wikimedia.org/wiki/File:Soheir_Ramzy_(1970s).jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['بوسي','https://commons.wikimedia.org/wiki/File:Poussi(2).jpg','ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB'],
+    ['ليلى طاهر','https://commons.wikimedia.org/wiki/File:Laila_Taher.jpg','ويكيميديا كومنز · الملكية العامة · Ashkroft Bombai'],
+    ['سمير غانم','https://commons.wikimedia.org/wiki/File:Samir_Ghanem.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · سباق المشاهدين'],
+    ['الضيف أحمد','https://commons.wikimedia.org/wiki/File:El_Deif_Ahmed.png','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['سهير البابلي','https://commons.wikimedia.org/wiki/File:Soheir_El_Bably.jpg','ويكيميديا كومنز · الملكية العامة · شركة الإنتاج'],
+    ['أبو بكر عزت','https://commons.wikimedia.org/wiki/File:Abu_Bakr_Izzat.jpg','ويكيميديا كومنز · الملكية العامة · مصور يعمل لصالح شركة الإنتاج'],
+    ['سعيد صالح','https://commons.wikimedia.org/wiki/File:Sa%27eed_Saleh_(1973).jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
+    ['هادي الجيار','https://commons.wikimedia.org/wiki/File:%D9%87%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%AC%D9%8A%D8%A7%D8%B1_-_%D9%85%D8%B3%D9%84%D8%B3%D9%84_%D8%B4%D8%B7%D8%B1%D9%86%D8%AC.png','ويكيميديا كومنز · CC BY ٣٫٠ · Alhayah Series TV'],
+    ['محمود الجندي','https://commons.wikimedia.org/wiki/File:Mahmoud_El-Gendy.jpg','ويكيميديا كومنز · CC BY ٣٫٠ · Wada7 France'],
   ];
   return <section className="view about">
     <header className="head"><p className="kicker">المراجع والتراخيص</p><h1>قائمة المصادر</h1></header>
@@ -836,6 +914,7 @@ function NotFound() {
 const allCards = [
   ...A.map(a => [a.ar, a.en, `#/artist/${a.id}`, a.y, 'فنان']),
   ...F.map(f => [f.ar, f.en, `#/film/${f.id}`, `${f.y} ${f.d} ${f.c}`, 'فيلم']),
+  ...P.map(p => [p.ar, p.en, `#/play/${p.id}`, [p.y, p.d, p.au, p.c].filter(Boolean).join(' '), 'مسرحية']),
   ...S.map(s => [s.ar, s.en, `#/song/${s.id}`, [s.y, s.l, s.c, s.s].filter(Boolean).join(' '), 'أغنية'])
 ];
 function searchCards(query) {
@@ -907,6 +986,7 @@ function App() {
   else if (route === 'artist') view = <Artist id={id} />;
   else if (route === 'works') view = <Works filter={id || 'all'} />;
   else if (route === 'film') view = <Film id={id} />;
+  else if (route === 'play') view = <Play id={id} />;
   else if (route === 'song') view = <Song id={id} />;
   else if (route === 'timeline' && id) view = <Era id={id} />;
   else if (route === 'timeline') view = <Timeline />;
@@ -915,7 +995,7 @@ function App() {
   else if (route === 'search') view = <Search />;
   else view = <NotFound />;
   useEffect(() => {
-    const names = route === 'artist' ? AM[id]?.ar : route === 'film' ? FM[id]?.ar : route === 'song' ? SM[id]?.ar : route === 'timeline' && id ? ERA_PROFILES[Number(id)]?.title : null;
+    const names = route === 'artist' ? AM[id]?.ar : route === 'film' ? FM[id]?.ar : route === 'play' ? PM[id]?.ar : route === 'song' ? SM[id]?.ar : route === 'timeline' && id ? ERA_PROFILES[Number(id)]?.title : null;
     const labels = { artists:'الوجوه', works:'الأعمال', timeline:'العصور', search:'بحث', about:'عن الأرشيف', sources:'المراجع والتراخيص', nf:'غير موجود' };
     document.title = route === 'home' ? 'سينماتيك — أرشيف الغناء والسينما المصرية' : `${names || labels[route] || 'غير موجود'} — سينماتيك`;
   }, [route, id]);
