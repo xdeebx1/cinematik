@@ -111,6 +111,7 @@ const IMG = {
   'artist:bayram': { u: '/images/artist-bayram.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'بيرم التونسي في صورة شخصية' },
   'artist:badie': { u: '/images/artist-badie.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'بديع خيري في صورة شخصية' },
   'artist:jahin': { u: '/images/artist-jahin.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz', alt: 'صلاح جاهين في صورة شخصية' },
+  'artist:shwikar': { u: '/images/artist-shwikar.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'شويكار في صورة شخصية' },
 };
 
 function LinkName({ name }) {
@@ -819,6 +820,7 @@ function Sources() {
     ['بيرم التونسي','https://commons.wikimedia.org/wiki/File:%D8%A8%D9%8A%D8%B1%D9%85_%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['بديع خيري','https://commons.wikimedia.org/wiki/File:Badia_Khairi_1.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
     ['صلاح جاهين','https://commons.wikimedia.org/wiki/File:%D8%B5%D9%84%D8%A7%D8%AD_%D8%AC%D8%A7%D9%87%D9%8A%D9%86.jpg','ويكيميديا كومنز · CC BY-SA ٤٫٠ · Essam Azouz'],
+    ['شويكار','https://commons.wikimedia.org/wiki/File:Shwikar3.jpg','ويكيميديا كومنز · الملكية العامة · غير معروف'],
   ];
   return <section className="view about">
     <header className="head"><p className="kicker">المراجع والتراخيص</p><h1>قائمة المصادر</h1></header>
