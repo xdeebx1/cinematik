@@ -1261,7 +1261,7 @@ function NotFound() {
 }
 
 const allCards = [
-  ...A.map(a => [a.ar, a.en, `/artist/${a.id}`, a.y, 'فنان']),
+  ...A.map(a => [a.ar, a.en, `/artist/${a.id}`, a.y, 'فنان', (a.aliases || []).join(' ')]),
   ...F.map(f => [f.ar, f.en, `/film/${f.id}`, `${f.y} ${f.d} ${f.c}`, 'فيلم']),
   ...P.map(p => [p.ar, p.en, `/play/${p.id}`, [p.y, p.d, p.au, p.c].filter(Boolean).join(' '), 'مسرحية']),
   ...S.map(s => [s.ar, s.en, `/song/${s.id}`, [s.y, s.l, s.c, s.s].filter(Boolean).join(' '), 'أغنية'])
@@ -1269,7 +1269,7 @@ const allCards = [
 function searchCards(query) {
   const q = dg(nz(query.trim()));
   if (!q) return [];
-  return allCards.filter(i => dg(nz(`${i[0]} ${i[1]} ${i[3]}`)).includes(q));
+  return allCards.filter(i => dg(nz(`${i[0]} ${i[1]} ${i[3]} ${i[5] || ''}`)).includes(q));
 }
 function Search() {
   const [q, setQ] = useState('');
