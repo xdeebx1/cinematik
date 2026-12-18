@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+await p.goto('http://localhost:4190/hakawati',{waitUntil:'networkidle2'});
+const i=await p.$('input,textarea'); await i.type('مين لحّن الأطلال؟'); await p.keyboard.press('Enter');
+await new Promise(r=>setTimeout(r,6000));
+console.log(JSON.stringify(await p.evaluate(()=>{const r=e=>{const b=e.getBoundingClientRect();return {x:Math.round(b.x),right:Math.round(b.right),w:Math.round(b.width)}};
+ const th=document.querySelector('.hk-thread'), me=document.querySelector('.hk-row.me'), bub=document.querySelector('.hk-row.me .hk-bubble');
+ return {thread:r(th), row:me&&r(me), bubble:bub&&r(bub), threadPad:th?getComputedStyle(th).padding:null, rowPad:me?getComputedStyle(me).padding:null};})));
+await b.close();
