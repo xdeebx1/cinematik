@@ -3,7 +3,22 @@
    الاستدعاء مجاني ضمن حصة Gemini، ولو المفتاح ناقص أو الحصة خلصت يرجع 503
    والواجهة تكمّل بالرد المحلي من الأرشيف. */
 
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-2.5-flash', 'gemini-1.5-flash-latest'].filter(Boolean);
+let MODEL_CACHE = null;
+
+async function pickModel(key) {
+  if (MODEL_CACHE) return MODEL_CACHE;
+  const pref = process.env.GEMINI_MODEL;
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}&pageSize=200`);
+  if (!r.ok) return pref ? [pref] : [];
+  const data = await r.json();
+  const usable = (data?.models || [])
+    .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+    .map(m => String(m.name || '').replace(/^models\//, ''));
+  const rank = n => (/2\.5.*flash/i.test(n) ? 0 : /2\.0.*flash/i.test(n) ? 1 : /flash/i.test(n) ? 2 : /pro/i.test(n) ? 3 : 4);
+  usable.sort((a, b) => rank(a) - rank(b));
+  MODEL_CACHE = [pref, ...usable].filter(Boolean);
+  return MODEL_CACHE;
+}
 const ENDPOINT = q => `https://generativelanguage.googleapis.com/v1beta/models/${q}:generateContent`;
 
 const SYSTEM = `أنت «حكواتي»، مساعد أرشيف موقع «سينماتيك» (أرشيف الغناء والسينما المصرية).
@@ -36,8 +51,10 @@ async function handler(req, res) {
 
   const userText = `بيانات الأرشيف (JSON):\n${archiveText}\n\n${historyText ? `سياق الحوار السابق:\n${historyText}\n\n` : ''}سؤال الزائر: ${q}`;
 
+  const models = await pickModel(key);
+  if (!models.length) return bad(res, 503, 'no_model');
   let lastStatus = 502;
-  for (const model of MODELS) {
+  for (const model of models) {
     try {
       const r = await fetch(`${ENDPOINT(model)}?key=${encodeURIComponent(key)}`, {
         method: 'POST',
