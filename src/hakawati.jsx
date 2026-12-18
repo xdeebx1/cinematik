@@ -70,12 +70,15 @@ function fmtList(items, max = 8) {
   return s;
 }
 
-function answerFor(q, ctx) {
+function answerFor(q, ctx, getImage) {
   const nq = norm(q);
   if (!nq) return { text: 'اكتب سؤالك وأنا أحكي لك من الأرشيف.' };
 
   /* تحية */
-  if (/^(اهلا|اهلن|مرحبا|السلام|هاي|ازيك|صباح|مساء|hello|hi)\b/.test(nq) || has(nq, 'ازيك', 'عامل ايه')) {
+  const firstTok = nq.split(' ')[0];
+  const GREET = new Set(['اهلا','اهلن','اهلين','مرحبا','مرحبتين','السلام','سلام','هاي','هلا','ازيك','ازيكم','صباح','مساء','hello','hi','هاي']);
+  const isGreeting = GREET.has(firstTok) || nq === 'السلام عليكم' || nq.startsWith('السلام عليكم') || nq.startsWith('صباح الخير') || nq.startsWith('مساء الخير');
+  if (isGreeting && nq.split(' ').length <= 4) {
     return { text: `أهلًا بك. أنا ${BOT_NAME}، أحكي لك من أرشيف سينماتيك: ${ar(stats.artists)} فنان، ${ar(stats.films)} فيلم، ${ar(stats.songs)} أغنية. اسأل عن أي اسم أو عمل.` };
   }
   if (has(nq, 'بتعمل ايه', 'تقدر تعمل', 'ساعدني', 'مساعدة', 'انت مين', 'مين انت')) {
@@ -125,11 +128,19 @@ function answerFor(q, ctx) {
       const srcs = a.sources || [];
       return { text: `${a.ar}: ${ar(srcs.length)} مصدرًا موثقًا في الأرشيف${srcs.length ? `، منها ${srcs.slice(0, 2).map(s => s.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]).join(' و')}` : ''}. القائمة كاملة في صفحة المصادر.`, chip: { label: 'صفحة المصادر', href: '/sources' } };
     }
+    const wantsPhoto = has(nq, 'صورة', 'صوره', 'صور', 'شكل', 'وريني', 'ورني', 'photo', 'image');
+    if (wantsPhoto) {
+      const img = getImage ? getImage('artist:' + a.id) : null;
+      return img
+        ? { text: `${a.ar}${a.y ? ` (${a.y})` : ''}`, image: { src: img.u, alt: img.alt || `صورة ${a.ar}`, caption: a.ar } }
+        : { text: `مفيش صورة لـ${a.ar} في الأرشيف لحد الآن.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+    }
     /* السيرة */
     const bio = (Array.isArray(a.bio) ? a.bio : [a.bio]).filter(Boolean);
     const first = bio[0] || a.t || '';
     const more = bio.length > 1 ? ` و${ar(bio.length - 1)} فقرة أخرى في بطاقته` : '';
-    return { text: `${a.ar}${a.y ? ` (${a.y})` : ''}: ${first}${more}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+    const bioImg = getImage ? getImage('artist:' + a.id) : null;
+    return { text: `${a.ar}${a.y ? ` (${a.y})` : ''}: ${first}${more}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` }, image: bioImg ? { src: bioImg.u, alt: bioImg.alt || `صورة ${a.ar}`, caption: a.ar } : null };
   }
 
   /* مدينة الميلاد */
@@ -168,13 +179,40 @@ function answerFor(q, ctx) {
   return { text: 'مش لاقي ده في الأرشيف. جرّب اسم فنان أو عنوان عمل، مثل «عباس البليدي» أو «الأطلال».' };
 }
 
+
+/* حزمة الوقائع اللي تتبعت للموديل: كلها من الأرشيف نفسه. */
+function archiveFor(q, ctx) {
+  const id = findArtist(q) || ctx.artist;
+  const out = { artists: [], works: [], note: '' };
+  const pushArtist = a => {
+    if (!a || out.artists.find(x => x.id === a.id)) return;
+    out.artists.push({
+      id: a.id, الاسم: a.ar, english: a.en || '', السنوات: a.y || '',
+      مكان_الميلاد: a.birthPlace || '', مكان_الوفاة: a.deathPlace || '',
+      نبذة: a.t || '', سيرة: (Array.isArray(a.bio) ? a.bio.join(' ') : (a.bio || '')).slice(0, 1200),
+      أفلام: (a.w || []).filter(k => k.startsWith('f:')).map(k => FM[k.slice(2)]).filter(Boolean).map(f => `${f.title || f.ar}${f.year ? ` (${ar(f.year)})` : ''}`),
+      أغاني: (a.w || []).filter(k => k.startsWith('s:')).map(k => SM[k.slice(2)]).filter(Boolean).map(x => x.title || x.ar),
+      عدد_المصادر: (a.sources || []).length,
+      له_صورة: true,
+    });
+  };
+  if (id) pushArtist(AM[id]);
+  const hits = searchAll(q);
+  (hits.artists || []).slice(0, 3).forEach(pushArtist);
+  (hits.works || []).slice(0, 5).forEach(w => out.works.push({ العمل: w.title, السنة: w.year || '', النوع: w.kind || '', المشاركون: (w.people || []).map(p => AM[p.id]?.ar).filter(Boolean).slice(0, 8) }));
+  if (!out.artists.length && !out.works.length) out.note = 'لا يوجد في الأرشيف سجل مطابق لهذا السؤال.';
+  return out;
+}
+
 const SUGGESTIONS = [
   'حكاية عباس البليدي في سطرين',
   'إيه أفلامه في الخمسينيات؟',
   'أشهر أغنية له، وأسمعها',
 ];
 
-export default function Hakawati() {
+export default function Hakawati({ getImage }) {
+  const IMGREF = useRef(getImage);
+  IMGREF.current = getImage;
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState('');
@@ -195,14 +233,25 @@ export default function Hakawati() {
     setMsgs(m => m.map(x => (x.typing ? { ...x, typing: false } : x)));
   };
 
-  const ask = text => {
+  const ask = async text => {
     const q = String(text || '').trim();
     if (!q || streaming) return;
-    const answer = answerFor(q, ctx.current);
+    const local = answerFor(q, ctx.current, IMGREF.current);
+    let answer = local;
     const botId = 'b' + Date.now();
-    setMsgs(m => [...m, { id: 'u' + Date.now(), who: 'me', text: q }, { id: botId, who: 'bot', text: '', full: answer.text, chip: answer.chip, narration: answer.narration, typing: true }]);
+    setMsgs(m => [...m, { id: 'u' + Date.now(), who: 'me', text: q }, { id: botId, who: 'bot', text: '', full: '', chip: local.chip, narration: local.narration, image: local.image, typing: true }]);
     setInput('');
     setStreaming(true);
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 9000);
+      const r = await fetch('/api/chat', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal,
+        body: JSON.stringify({ q, archive: archiveFor(q, ctx.current), history: msgs.slice(-4).map(m => ({ role: m.who === 'me' ? 'user' : 'bot', text: m.text })) }),
+      });
+      clearTimeout(t);
+      if (r.ok) { const d = await r.json(); if (d && d.text) { const outside = /مش من الأرشيف|ليس من الأرشيف/.test(d.text); answer = { ...local, text: d.text, chip: outside ? null : local.chip, image: local.image }; } }
+    } catch (e) { /* المفتاح ناقص أو الشبكة وقعت: نكمّل بالرد المحلي */ }
     let i = 0;
     timer.current = setInterval(() => {
       i = Math.min(answer.text.length, i + 2);
@@ -263,6 +312,12 @@ export default function Hakawati() {
               {m.who === 'bot' && <div className="hk-who">{BOT_NAME}<span>· من الأرشيف</span></div>}
               {m.text}
               {m.typing && <span className="hk-caret">▌</span>}
+              {!m.typing && m.image && (
+                <figure className="hk-fig">
+                  <img src={m.image.src} alt={m.image.alt} loading="lazy" />
+                  <figcaption>{m.image.caption}</figcaption>
+                </figure>
+              )}
               {!m.typing && m.chip && (
                 <div className="hk-chip">
                   <span>◆</span>

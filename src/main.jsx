@@ -1518,7 +1518,7 @@ function App() {
     if (!ldEl) { ldEl = document.createElement('script'); ldEl.type = 'application/ld+json'; ldEl.id = 'page-ld'; document.head.appendChild(ldEl); }
     ldEl.textContent = JSON.stringify(ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: SITE + path, inLanguage: 'ar' });
   }, [route, id]);
-  return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /><Hakawati /></>;
+  return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /><Hakawati getImage={k => IMG[k]} /></>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
