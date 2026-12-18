@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
+const p=await b.newPage(); await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+await p.goto('http://localhost:4180/song/ahwak',{waitUntil:'networkidle2',timeout:45000});
+const r=await p.evaluate(async()=>{const a=document.querySelector('audio');
+ const pre=a.getAttribute('preload'); a.preload='metadata'; a.load();
+ await new Promise(res=>{const t=setTimeout(res,12000); a.addEventListener('loadedmetadata',()=>{clearTimeout(t);res();},{once:true}); a.addEventListener('error',()=>{clearTimeout(t);res();},{once:true});});
+ return {preload:pre,src:a.currentSrc,dur:a.duration,ready:a.readyState,err:a.error?a.error.code:null};});
+console.log(JSON.stringify(r));
+await p.screenshot({path:'/tmp/ahwak.png'});
+await b.close();
