@@ -76,6 +76,7 @@ const pages = [
   ['/sources', 'sources'],
   ['/search', 'search'],
   ['/faces', 'faces'],
+  ['/hakawati', 'hakawati'],
 ];
 for (const a of A) pages.push([`/artist/${a.id}`, 'artist', a.id]);
 for (const f of F) pages.push([`/film/${f.id}`, 'film', f.id]);

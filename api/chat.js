@@ -3,7 +3,7 @@
    الاستدعاء مجاني ضمن حصة Gemini، ولو المفتاح ناقص أو الحصة خلصت يرجع 503
    والواجهة تكمّل بالرد المحلي من الأرشيف. */
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-2.5-flash', 'gemini-1.5-flash-latest'].filter(Boolean);
 const ENDPOINT = q => `https://generativelanguage.googleapis.com/v1beta/models/${q}:generateContent`;
 
 const SYSTEM = `أنت «حكواتي»، مساعد أرشيف موقع «سينماتيك» (أرشيف الغناء والسينما المصرية).
@@ -36,28 +36,27 @@ async function handler(req, res) {
 
   const userText = `بيانات الأرشيف (JSON):\n${archiveText}\n\n${historyText ? `سياق الحوار السابق:\n${historyText}\n\n` : ''}سؤال الزائر: ${q}`;
 
-  try {
-    const r = await fetch(`${ENDPOINT(MODEL)}?key=${encodeURIComponent(key)}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: 'user', parts: [{ text: userText }] }],
-        generationConfig: { temperature: 0.25, maxOutputTokens: 320, topP: 0.9 },
-        safetySettings: [],
-      }),
-    });
-    if (!r.ok) {
-      const t = await r.text();
-      return bad(res, r.status === 429 ? 429 : 502, `upstream_${r.status}`);
-    }
-    const data = await r.json();
-    const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-    if (!text) return bad(res, 502, 'empty_answer');
-    return res.status(200).json({ text });
-  } catch (e) {
-    return bad(res, 502, 'fetch_failed');
+  let lastStatus = 502;
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(`${ENDPOINT(model)}?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: SYSTEM }] },
+          contents: [{ role: 'user', parts: [{ text: userText }] }],
+          generationConfig: { temperature: 0.25, maxOutputTokens: 320, topP: 0.9 },
+        }),
+      });
+      if (r.status === 404) { lastStatus = 404; continue; }
+      if (!r.ok) { lastStatus = r.status === 429 ? 429 : 502; continue; }
+      const data = await r.json();
+      const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      if (text) return res.status(200).json({ text, model });
+      lastStatus = 502;
+    } catch (e) { lastStatus = 502; }
   }
+  return bad(res, lastStatus, 'upstream_failed');
 }
 
 module.exports = handler;
