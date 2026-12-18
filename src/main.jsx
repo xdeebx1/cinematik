@@ -267,13 +267,13 @@ function Placeholder({ label, cls = '', itemKey, caption }) {
 function Header({ openQuick }) {
   const [open, setOpen] = useState(false);
   const route = (location.hash.replace('#/', '').split('/')[0] || 'home');
-  const mapped = { artist: 'artists', film: 'works', song: 'works' }[route] || route;
+  const mapped = { artist: 'faces', film: 'works', song: 'works' }[route] || route;
   useEffect(() => setOpen(false), [route]);
   return <header className="bar">
     <a className="mark" href="#/" aria-label="الرئيسية"><b>سينماتيك</b><i>Egyptian Golden Age</i></a>
     <button className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(v => !v)}>القائمة</button>
     <nav id="nav" className={open ? 'open' : ''} aria-label="التصفح الرئيسي">
-      <a href="#/artists" aria-current={mapped === 'artists' ? 'page' : undefined}>الوجوه</a>
+      <a href="#/faces" aria-current={mapped === 'faces' || mapped === 'artists' ? 'page' : undefined}>الوجوه</a>
       <a href="#/works" aria-current={mapped === 'works' ? 'page' : undefined}>الأعمال</a>
       <a href="#/timeline" aria-current={mapped === 'timeline' ? 'page' : undefined}>العصور</a>
       <a id="sb" href="#/search" aria-current={mapped === 'search' ? 'page' : undefined} onClick={e => { e.preventDefault(); openQuick(); }}>بحث</a>
