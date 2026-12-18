@@ -21,6 +21,14 @@ const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
 
 const IMG = {
+  'artist:baligh': { u: '/images/artist-baligh.jpg', c: "ويكيميديا كومنز · الملكية العامة · See the source at ar.wikipedia.org, http://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Baligh_hamdy.jpg", alt: "بليغ حمدي في صورة فوتوغرافية" },
+  'artist:qabbani': { u: '/images/artist-qabbani.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "نزار قباني في صورة فوتوغرافية" },
+  'artist:sunbati': { u: '/images/artist-sunbati.jpg', c: "ويكيميديا كومنز · الملكية العامة · none", alt: "رياض السنباطي في صورة فوتوغرافية" },
+  'artist:abuseif': { u: '/images/artist-abuseif.jpg', c: "ويكيميديا كومنز · الملكية العامة · elCinema", alt: "صلاح أبو سيف في صورة فوتوغرافية" },
+  'artist:chahine': { u: '/images/artist-chahine.jpg', c: "ويكيميديا كومنز · الملكية العامة · First Published in Al - Ahram Daily News Paper when he launched his film (The 6th Day) - (اليوم السادس)", alt: "يوسف شاهين في صورة فوتوغرافية" },
+  'artist:ahmedabdelkader': { u: '/images/artist-ahmedabdelkader.jpg', c: "ويكيميديا كومنز · CC BY-SA ٤٫٠ · ورثة أحمد عبد القادر \"Ahmed Abdel Kader Family\"", alt: "أحمد عبد القادر في صورة فوتوغرافية" },
+  'artist:samira': { u: '/images/artist-samira.jpg', c: "ويكيميديا كومنز · الملكية العامة · AI App؛ Masry1973", alt: "سميرة أحمد في صورة فوتوغرافية" },
+  'artist:estefan': { u: '/images/artist-estefan.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "إستيفان روستي في صورة فوتوغرافية" },
   'artist:adlelemam': { u: '/images/artist-adlelemam.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg', alt: 'عادل إمام في صورة فوتوغرافية' },
   'artist:nour': { u: '/images/artist-nour.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Raafat', alt: 'نور الشريف في صورة فوتوغرافية' },
   'artist:bousi': { u: '/images/artist-bousi.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB', alt: 'بوسي في صورة فوتوغرافية' },
@@ -815,6 +823,14 @@ function Sources() {
     unique.set(url, current);
   }));
   const imageRows = [
+    ["بليغ حمدي","https://commons.wikimedia.org/wiki/File:Baligh_hamdy.jpg","ويكيميديا كومنز · الملكية العامة · See the source at ar.wikipedia.org, http://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Baligh_hamdy.jpg"],
+    ["نزار قباني","https://commons.wikimedia.org/wiki/File:Nizar_qabbani_01.jpg","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
+    ["رياض السنباطي","https://commons.wikimedia.org/wiki/File:Riad_Sunbati.jpg","ويكيميديا كومنز · الملكية العامة · none"],
+    ["صلاح أبو سيف","https://commons.wikimedia.org/wiki/File:Salah_Abu_Seif.jpg","ويكيميديا كومنز · الملكية العامة · elCinema"],
+    ["يوسف شاهين","https://commons.wikimedia.org/wiki/File:Youssef_Chahine_in_Cairo_1986.jpg","ويكيميديا كومنز · الملكية العامة · First Published in Al - Ahram Daily News Paper when he launched his film (The 6th Day) - (اليوم السادس)"],
+    ["أحمد عبد القادر","https://commons.wikimedia.org/wiki/File:Ahmed_Abdel_Kader_Portrait_1.jpg","ويكيميديا كومنز · CC BY-SA ٤٫٠ · ورثة أحمد عبد القادر \"Ahmed Abdel Kader Family\""],
+    ["سميرة أحمد","https://commons.wikimedia.org/wiki/File:Samira_Ahmed_(Enhanced_Version).png","ويكيميديا كومنز · الملكية العامة · AI App؛ Masry1973"],
+    ["إستيفان روستي","https://commons.wikimedia.org/wiki/File:Stephan_Rosti.JPG","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
     ['عادل إمام','https://commons.wikimedia.org/wiki/File:Adel_Imam_2009_cropped.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg'],
     ['نور الشريف','https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg','ويكيميديا كومنز · الملكية العامة · Raafat'],
     ['بوسي','https://commons.wikimedia.org/wiki/File:Poussi(2).jpg','ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB'],
