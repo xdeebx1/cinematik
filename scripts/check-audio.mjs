@@ -16,12 +16,12 @@ function listFiles(dir) {
   return fs.readdirSync(dir).filter(n => n.endsWith('.mp3')).map(n => n.slice(0, -4));
 }
 for (const kind of ['narration', 'songs']) {
-  const onDisk = new Set(listFiles(path.join(ROOT, 'public', 'audio', kind)));
+  const onDisk = new Set(listFiles(path.join(ROOT, 'audio-src', kind)));
   const inManifest = new Set(Object.keys(manifest[kind] || {}));
   for (const id of inManifest) if (!onDisk.has(id)) errors.push(`${kind}: البيان يذكر ${id} والملف مش موجود`);
   for (const id of onDisk) if (!inManifest.has(id)) errors.push(`${kind}: الملف ${id} موجود ومش في البيان`);
   for (const [id, v] of Object.entries(manifest[kind] || {})) {
-    const p = path.join(ROOT, 'public', v.file.replace(/^\//, ''));
+    const p = path.join(ROOT, v.file);
     if (!fs.existsSync(p)) errors.push(`${kind}: مسار البيان مش موجود ${v.file}`);
   }
 }

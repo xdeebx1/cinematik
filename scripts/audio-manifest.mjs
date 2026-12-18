@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const AUDIO = path.join(ROOT, 'public', 'audio');
+const AUDIO = path.join(ROOT, 'audio-src');
 const OUT = path.join(ROOT, 'public', 'audio-manifest.json');
 const DUR = path.join(ROOT, 'scripts', 'audio-durations.json');
 
@@ -18,7 +18,7 @@ function scan(dir) {
     const id = name.slice(0, -4);
     const st = fs.statSync(path.join(dir, name));
     if (st.size < 20000) continue;
-    out[id] = { file: `/audio/${path.basename(dir)}/${name}`, bytes: st.size };
+    out[id] = { file: `audio-src/${path.basename(dir)}/${name}`, bytes: st.size };
     const d = durations[id];
     if (d) out[id].duration = d;
   }
