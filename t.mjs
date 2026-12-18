@@ -1,0 +1,23 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message.slice(0,120)));
+await p.goto('http://localhost:4180/artist/halim',{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,800));
+await p.click('.hk-launch'); await new Promise(r=>setTimeout(r,500));
+await p.screenshot({path:'/downloads/hk-empty.png'});
+const q=async t=>{
+  await p.type('.hk-input', t);
+  await p.keyboard.press('Enter');
+  await new Promise(r=>setTimeout(r,900));
+  const mid=await p.evaluate(()=>({streaming:!!document.querySelector('.hk-stop'), text:[...document.querySelectorAll('.hk-row.bot .hk-bubble')].pop()?.innerText.slice(0,120)}));
+  await new Promise(r=>setTimeout(r,2600));
+  const fin=await p.evaluate(()=>({streaming:!!document.querySelector('.hk-stop'), text:[...document.querySelectorAll('.hk-row.bot .hk-bubble')].pop()?.innerText.slice(0,200)}));
+  return {mid,fin};
+};
+console.log('Q1', JSON.stringify(await q('حكاية عباس البليدي في سطرين')));
+await p.screenshot({path:'/downloads/hk-answer.png'});
+console.log('Q2', JSON.stringify(await q('أغاني عبد الحليم')));
+console.log('Q3', JSON.stringify(await q('مين اتولد في المنصورة؟')));
+console.log('errs', errs.slice(0,3));
+await b.close();

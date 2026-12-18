@@ -1,0 +1,307 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
+import { worksOf, searchAll, stats, birthYear } from './relations';
+import { narrationAudio } from './audio';
+import './hakawati.css';
+
+/* اسم البوت في مكان واحد: تغييره هنا يكفي. */
+export const BOT_NAME = 'حكواتي';
+export const BOT_SUB = 'مساعد أرشيف سينماتيك';
+
+/* ---------- تطبيع عربي ---------- */
+const norm = s => String(s == null ? '' : s).toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+  .replace(/\s+/g, ' ').trim();
+
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const ar = n => String(n).replace(/\d/g, d => AR_DIGITS[d]);
+
+/* ---------- فهرس الأسماء ---------- */
+const NAMES = [];
+for (const a of A) {
+  const keys = [a.ar, a.en, ...(a.aliases || [])].filter(Boolean);
+  for (const k of keys) {
+    const n = norm(k);
+    if (n.length >= 3) NAMES.push({ id: a.id, n });
+  }
+}
+const AM = Object.fromEntries(A.map(a => [a.id, a]));
+const FM = Object.fromEntries(FILMS.map(f => [f.id, f]));
+const SM = Object.fromEntries(SONGS.map(s => [s.id, s]));
+
+const textOf = a => {
+  const parts = [a.t, ...(Array.isArray(a.bio) ? a.bio : [a.bio])].filter(Boolean);
+  return parts.join('\n');
+};
+
+/* ---------- نوايا ---------- */
+const has = (q, ...words) => words.some(w => q.includes(norm(w)));
+
+function findArtist(q) {
+  const nq = norm(q);
+  let best = null;
+  for (const { id, n } of NAMES) {
+    if (nq.includes(n)) {
+      if (!best || n.length > best.len) best = { id, len: n.length };
+    }
+  }
+  if (best) return best.id;
+  // كلمة واحدة من الاسم (مثلاً «حليم»)
+  const words = nq.split(' ').filter(w => w.length >= 3);
+  for (const w of words) {
+    const hit = NAMES.find(x => x.n.split(' ').includes(w));
+    if (hit) return hit.id;
+  }
+  return null;
+}
+
+function workList(id, kinds) {
+  const ws = worksOf(id) || [];
+  return ws.filter(w => !kinds || kinds.includes(w.kind));
+}
+
+function fmtList(items, max = 8) {
+  const shown = items.slice(0, max);
+  let s = shown.join('، ');
+  if (items.length > max) s += `، وغيرها ${ar(items.length - max)}`;
+  return s;
+}
+
+function answerFor(q, ctx) {
+  const nq = norm(q);
+  if (!nq) return { text: 'اكتب سؤالك وأنا أحكي لك من الأرشيف.' };
+
+  /* تحية */
+  if (/^(اهلا|اهلن|مرحبا|السلام|هاي|ازيك|صباح|مساء|hello|hi)\b/.test(nq) || has(nq, 'ازيك', 'عامل ايه')) {
+    return { text: `أهلًا بك. أنا ${BOT_NAME}، أحكي لك من أرشيف سينماتيك: ${ar(stats.artists)} فنان، ${ar(stats.films)} فيلم، ${ar(stats.songs)} أغنية. اسأل عن أي اسم أو عمل.` };
+  }
+  if (has(nq, 'بتعمل ايه', 'تقدر تعمل', 'ساعدني', 'مساعدة', 'انت مين', 'مين انت')) {
+    return { text: `أنا ${BOT_NAME}. أجيب من أرشيف الموقع نفسه: سيرة أي فنان، أعماله وأفلامه وأغانيه، من شاركه العمل، سنوات ميلاده ووفاته، والتعليق الصوتي لو موجود. اسأل مثلًا: «حكاية عباس البليدي» أو «أغاني عبد الحليم».` };
+  }
+
+  /* أعداد */
+  if (has(nq, 'كام فنان', 'عدد الفنانين', 'كام شخصيه', 'كام شخصية')) {
+    return { text: `في الأرشيف ${ar(stats.artists)} فنانًا، و${ar(stats.films)} فيلمًا، و${ar(stats.songs)} أغنية.` };
+  }
+  if (has(nq, 'كام اغنية', 'عدد الاغاني', 'كام اغنية')) {
+    return { text: `في الأرشيف ${ar(stats.songs)} أغنية موثقة.` };
+  }
+
+  /* فنان */
+  const id = findArtist(q) || (has(nq, 'هو', 'هي', 'بتاعه', 'بتاعها', 'اغانيه', 'اغانيها', 'افلامه', 'افلامها') ? ctx.artist : null);
+  if (id) {
+    const a = AM[id];
+    ctx.artist = id;
+    const siteSongs = (a.w || []).filter(k => k.startsWith('s:')).map(k => SM[k.slice(2)]).filter(Boolean);
+    const siteFilms = (a.w || []).filter(k => k.startsWith('f:')).map(k => FM[k.slice(2)]).filter(Boolean);
+    const ws = workList(id);
+    const songs = siteSongs.length ? siteSongs.map(x => ({ title: x.title || x.ar, year: x.year })) : ws.filter(w => w.kind === 'أغنية');
+    const films = siteFilms.length ? siteFilms.map(x => ({ title: x.title || x.ar, year: x.year })) : ws.filter(w => w.kind === 'فيلم');
+
+    if (has(nq, 'اغاني', 'اغنية', 'غنى', 'غنّى', 'سمعني', 'اطلب')) {
+      if (songs.length) return { text: `${a.ar}: عندنا ${ar(songs.length)} أغنية في الأرشيف، منها ${fmtList(songs.map(s => s.title))}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+      return { text: `مفيش أغاني مسجّلة لـ${a.ar} في الأرشيف.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+    }
+    if (has(nq, 'افلام', 'فيلم', 'اشتغل', 'اعمال', 'مسرح')) {
+      if (films.length) return { text: `${a.ar}: ${ar(films.length)} عملًا سينمائيًا في الأرشيف، منها ${fmtList(films.map(f => `${f.title}${f.year ? ` (${ar(f.year)})` : ''}`))}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+      if (ws.length) return { text: `${a.ar}: ${ar(ws.length)} عملًا موثقًا في الأرشيف، منها ${fmtList(ws.map(w => w.title))}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+      return { text: `مفيش أعمال مفصّلة لـ${a.ar} في الأرشيف لحد الآن.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+    }
+    if (has(nq, 'اتولد', 'مولود', 'الميلاد', 'فين اتولد', 'مكان الميلاد')) {
+      const by = birthYear(a);
+      return { text: `${a.ar}: ${a.birthPlace ? `اتولد في ${a.birthPlace}` : 'مكان الميلاد مش موثق عندنا'}${by ? `، سنة ${ar(by)}` : ''}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+    }
+    if (has(nq, 'مات', 'توفي', 'توفى', 'الوفاة', 'امتى رحل')) {
+      return { text: `${a.ar}: سنواته المسجلة في الأرشيف ${a.y || 'غير محددة'}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+    }
+    if (has(nq, 'تعليق صوتي', 'صوت', 'اسمع', 'سمعني', 'راوي', 'ناراشن')) {
+      const nar = narrationAudio[a.id];
+      return { text: nar ? `عندنا تعليق صوتي لسيرة ${a.ar}، تسمعه من بطاقته.` : `مفيش تعليق صوتي لـ${a.ar} لحد الآن.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` }, narration: nar ? { id: a.id, title: `سيرة ${a.ar}`, url: nar.u } : null };
+    }
+    if (has(nq, 'مصادر', 'مصدر', 'دليل')) {
+      const srcs = a.sources || [];
+      return { text: `${a.ar}: ${ar(srcs.length)} مصدرًا موثقًا في الأرشيف${srcs.length ? `، منها ${srcs.slice(0, 2).map(s => s.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]).join(' و')}` : ''}. القائمة كاملة في صفحة المصادر.`, chip: { label: 'صفحة المصادر', href: '/sources' } };
+    }
+    /* السيرة */
+    const bio = (Array.isArray(a.bio) ? a.bio : [a.bio]).filter(Boolean);
+    const first = bio[0] || a.t || '';
+    const more = bio.length > 1 ? ` و${ar(bio.length - 1)} فقرة أخرى في بطاقته` : '';
+    return { text: `${a.ar}${a.y ? ` (${a.y})` : ''}: ${first}${more}.`, chip: { label: `بطاقة ${a.ar}`, href: `/artist/${a.id}` } };
+  }
+
+  /* مدينة الميلاد */
+  const placeHit = (nq.match(/(?:اتولد|مولود|الميلاد|من)\s+(?:في\s+)?(.{3,})/) || [])[1];
+  if (placeHit) {
+    const city = norm(placeHit).split(' ')[0];
+    const inCity = A.filter(a => a.birthPlace && norm(a.birthPlace).includes(city)).slice(0, 6);
+    if (inCity.length) return { text: `اتولدوا في ${placeHit.trim()}: ${fmtList(inCity.map(a => a.ar), 6)}.` };
+  }
+
+  /* عمل: فيلم أو أغنية */
+  const byTitle = [...FILMS.map(f => ({ ...f, _k: 'film' })), ...SONGS.map(s => ({ ...s, _k: 'song' }))]
+    .find(w => { const t = norm(w.title || w.ar || ''); return t.length >= 3 && (nq.includes(t) || t.includes(nq)); });
+  if (byTitle) {
+    const who = (byTitle.people || []).map(p => AM[p.id]?.ar).filter(Boolean);
+    return { text: `${byTitle._k === 'film' ? 'فيلم' : 'أغنية'} «${byTitle.title || byTitle.ar}»${byTitle.year ? ` سنة ${ar(byTitle.year)}` : ''}${who.length ? `، ومن أبطاله ${fmtList(who, 5)}` : ''}.` };
+  }
+
+  /* بحث نصي في كل النصوص */
+  const hit = searchAll(q);
+  if (hit.artists.length) {
+    return { text: `لقيت ${ar(hit.artists.length)} اسمًا قريبًا من سؤالك: ${fmtList(hit.artists.slice(0, 6).map(a => a.ar))}. قول لي الاسم اللي تقصده وأنا أحكي لك عنه.` };
+  }
+  if (hit.works.length) {
+    return { text: `لقيت ${ar(hit.works.length)} عملًا: ${fmtList(hit.works.slice(0, 6).map(w => `${w.title}${w.year ? ` (${ar(w.year)})` : ''}`))}.` };
+  }
+
+  /* بحث نصي مباشر في السير */
+  const words = nq.split(' ').filter(w => w.length >= 4);
+  if (words.length) {
+    const found = A.filter(a => { const t = norm(textOf(a)); return words.every(w => t.includes(w)); }).slice(0, 3);
+    if (found.length) {
+      return { text: `الكلام ده ورد في سيرة ${fmtList(found.map(a => a.ar), 3)}.`, chip: { label: `بطاقة ${found[0].ar}`, href: `/artist/${found[0].id}` } };
+    }
+  }
+  return { text: 'مش لاقي ده في الأرشيف. جرّب اسم فنان أو عنوان عمل، مثل «عباس البليدي» أو «الأطلال».' };
+}
+
+const SUGGESTIONS = [
+  'حكاية عباس البليدي في سطرين',
+  'إيه أفلامه في الخمسينيات؟',
+  'أشهر أغنية له، وأسمعها',
+];
+
+export default function Hakawati() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState([]);
+  const [input, setInput] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  const ctx = useRef({ artist: null });
+  const timer = useRef(null);
+  const bodyRef = useRef(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => () => clearInterval(timer.current), []);
+  useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight; }, [msgs, streaming]);
+  useEffect(() => { if (open && inputRef.current) inputRef.current.focus(); }, [open]);
+
+  const stop = () => {
+    clearInterval(timer.current);
+    timer.current = null;
+    setStreaming(false);
+    setMsgs(m => m.map(x => (x.typing ? { ...x, typing: false } : x)));
+  };
+
+  const ask = text => {
+    const q = String(text || '').trim();
+    if (!q || streaming) return;
+    const answer = answerFor(q, ctx.current);
+    const botId = 'b' + Date.now();
+    setMsgs(m => [...m, { id: 'u' + Date.now(), who: 'me', text: q }, { id: botId, who: 'bot', text: '', full: answer.text, chip: answer.chip, narration: answer.narration, typing: true }]);
+    setInput('');
+    setStreaming(true);
+    let i = 0;
+    timer.current = setInterval(() => {
+      i = Math.min(answer.text.length, i + 2);
+      const part = answer.text.slice(0, i);
+      setMsgs(m => m.map(x => (x.id === botId ? { ...x, text: part } : x)));
+      if (i >= answer.text.length) {
+        clearInterval(timer.current); timer.current = null;
+        setStreaming(false);
+        setMsgs(m => m.map(x => (x.id === botId ? { ...x, typing: false } : x)));
+      }
+    }, 18);
+  };
+
+  const onKey = e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input); }
+    if (e.key === 'Escape') setOpen(false);
+  };
+
+  const playNarration = url => {
+    const el = new Audio(url);
+    el.play().catch(() => {});
+  };
+
+  if (!open) {
+    return (
+      <button className="hk-launch" onClick={() => setOpen(true)} aria-label={`افتح ${BOT_NAME}`}>
+        <img src="/hakawati-mark.png" alt="" />
+      </button>
+    );
+  }
+
+  return (
+    <section className="hk" role="dialog" aria-label={`${BOT_NAME} — ${BOT_SUB}`}>
+      <header className="hk-head">
+        <span className="hk-badge"><img src="/hakawati-mark.png" alt="" /></span>
+        <span>
+          <span className="hk-title">{BOT_NAME}</span>
+          <span className="hk-sub" style={{ display: 'block' }}>{BOT_SUB}</span>
+        </span>
+        <button className="hk-close" onClick={() => setOpen(false)} aria-label="إغلاق">×</button>
+      </header>
+
+      <div className="hk-body" ref={bodyRef}>
+        {msgs.length === 0 && (
+          <div className="hk-empty">
+            <span className="hk-big"><img src="/hakawati-mark.png" alt="" /></span>
+            <h3>أهلًا، أنا {BOT_NAME}.</h3>
+            <p>أحكي لك من أرشيف سينماتيك: فنان، فيلم، أغنية، أو حكاية من الزمن الجميل. اسأل وأنا أروي.</p>
+            {SUGGESTIONS.map(s => (
+              <button key={s} className="hk-sug" onClick={() => ask(s)}>{s}<i>↖</i></button>
+            ))}
+          </div>
+        )}
+        {msgs.map(m => (
+          <div key={m.id} className={`hk-row ${m.who}`}>
+            {m.who === 'bot' && <span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span>}
+            <div className="hk-bubble">
+              {m.who === 'bot' && <div className="hk-who">{BOT_NAME}<span>· من الأرشيف</span></div>}
+              {m.text}
+              {m.typing && <span className="hk-caret">▌</span>}
+              {!m.typing && m.chip && (
+                <div className="hk-chip">
+                  <span>◆</span>
+                  <a href={`#${m.chip.href}`} onClick={() => setOpen(false)}>{m.chip.label}</a>
+                </div>
+              )}
+              {!m.typing && m.narration && (
+                <div className="hk-player">
+                  <button onClick={() => playNarration(m.narration.url)} aria-label={`تشغيل ${m.narration.title}`}>▶</button>
+                  <span>{m.narration.title} · تعليق صوتي</span>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+        {streaming && (
+          <div className="hk-row bot">
+            <span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span>
+            <div className="hk-bubble"><span className="hk-dots"><i /><i /><i /></span></div>
+          </div>
+        )}
+      </div>
+
+      <div className="hk-foot">
+        <textarea
+          ref={inputRef}
+          className="hk-input"
+          rows={1}
+          placeholder="اسأل عن فنان أو فيلم أو أغنية…"
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={onKey}
+          aria-label="سؤالك"
+        />
+        {streaming
+          ? <button className="hk-stop" onClick={stop} aria-label="إيقاف">■</button>
+          : <button className="hk-send" onClick={() => ask(input)} aria-label="إرسال">↑</button>}
+      </div>
+      <div className="hk-note">الأجوبة من أرشيف سينماتيك · {ar(stats.artists)} فنان · {ar(stats.songs)} تسجيل</div>
+    </section>
+  );
+}

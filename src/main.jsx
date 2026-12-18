@@ -4,6 +4,7 @@ import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
 import { metaFor, SITE as SITE_URL } from './seo';
 import { currentPath, parse, navigate, installLinkHandler } from './router';
 import { narrationAudio } from './audio';
+import Hakawati from './hakawati';
 import './styles.css';
 import { collaboratorsOf, worksOf, workMeta, searchAll, decadeBuckets, decadeOf, workTypesOf, birthYear, ensureRegistry, stats } from './relations';
 
@@ -1517,7 +1518,7 @@ function App() {
     if (!ldEl) { ldEl = document.createElement('script'); ldEl.type = 'application/ld+json'; ldEl.id = 'page-ld'; document.head.appendChild(ldEl); }
     ldEl.textContent = JSON.stringify(ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: SITE + path, inLanguage: 'ar' });
   }, [route, id]);
-  return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /></>;
+  return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /><Hakawati /></>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
