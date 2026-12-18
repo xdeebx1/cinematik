@@ -1071,3 +1071,228 @@
 - المؤلف: http://egyptiancastle.com/movies/celebrities/images/yousef_wahby1.jpg
 - الترخيص: ملكية عامة
 - التاريخ المذكور في صفحة الملف: 2009
+
+## بليغ حمدي
+
+- الملف المحلي: `public/images/artist-baligh.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Baligh_hamdy.jpg
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Baligh_hamdy.jpg
+- المؤلف: See the source at ar.wikipedia.org, http://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Baligh_hamdy.jpg
+- الترخيص: الملكية العامة
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## نزار قباني
+
+- الملف المحلي: `public/images/artist-qabbani.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Nizar_qabbani_01.jpg
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Nizar_qabbani_01.jpg
+- المؤلف: Unknown authorUnknown author
+- الترخيص: الملكية العامة
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## رياض السنباطي
+
+- الملف المحلي: `public/images/artist-sunbati.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Riad_Sunbati.jpg
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Riad_Sunbati.jpg
+- المؤلف: none
+- الترخيص: الملكية العامة
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## صلاح أبو سيف
+
+- الملف المحلي: `public/images/artist-abuseif.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Salah_Abu_Seif.jpg
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Salah_Abu_Seif.jpg
+- المؤلف: elCinema
+- الترخيص: الملكية العامة
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## يوسف شاهين
+
+- الملف المحلي: `public/images/artist-chahine.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Youssef_Chahine_in_Cairo_1986.jpg
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Youssef_Chahine_in_Cairo_1986.jpg
+- المؤلف: First Published in Al - Ahram Daily News Paper when he launched his film (The 6th Day) - (اليوم السادس)
+- الترخيص: الملكية العامة
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## أحمد عبد القادر
+
+- الملف المحلي: `public/images/artist-ahmedabdelkader.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ahmed_Abdel_Kader_Portrait_1.jpg
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Ahmed_Abdel_Kader_Portrait_1.jpg
+- المؤلف: ورثة أحمد عبد القادر "Ahmed Abdel Kader Family"
+- الترخيص: CC BY-SA ٤٫٠
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## سميرة أحمد
+
+- الملف المحلي: `public/images/artist-samira.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Samira_Ahmed_(Enhanced_Version).png
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Samira_Ahmed_%28Enhanced_Version%29.png
+- المؤلف: AI App؛ Masry1973
+- الترخيص: الملكية العامة
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## إستيفان روستي
+
+- الملف المحلي: `public/images/artist-estefan.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Stephan_Rosti.JPG
+- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Stephan_Rosti.JPG
+- المؤلف: Unknown authorUnknown author
+- الترخيص: الملكية العامة
+- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
+
+## شادي عبد السلام
+
+- الملف المحلي: `public/images/artist-shadi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Shadi_Abdel_Salam.jpg
+- المؤلف: Unknown authorUnknown author
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## إبراهيم ناجي
+
+- الملف المحلي: `public/images/artist-naji.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ibrahim_Nagi-_Al-Alam,_V1,_Page_76.jpg
+- المؤلف: Khayr al-Din al-Zirikli
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## محمد كريم
+
+- الملف المحلي: `public/images/artist-karim.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Mohamed-Karim-Choice-2.jpg
+- المؤلف: unknown Author
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## حسن الإمام
+
+- الملف المحلي: `public/images/artist-hassan.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Hassan_el-Imam_2.jpg
+- المؤلف: Unknown authorUnknown author
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## عز الدين ذو الفقار
+
+- الملف المحلي: `public/images/artist-ezz.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ezelddin.jpg
+- المؤلف: The original uploader was Barbarosa at Arabic Wikipedia.
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## نيازي مصطفى
+
+- الملف المحلي: `public/images/artist-niazi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:%D9%86%D9%8A%D8%A7%D8%B2%D9%8A_%D9%85%D8%B5%D8%B7%D9%81%D9%89.jpg
+- المؤلف: Unknown authorUnknown author
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## محمد عوض
+
+- الملف المحلي: `public/images/artist-mohamedawad.jpg`
+- ملف المصدر: https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Mohamed_Awad.jpg
+- المؤلف: غير معروف
+- الترخيص: الملكية العامة
+- الجهة: ويكيبيديا العربية
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## توفيق الدقن
+
+- الملف المحلي: `public/images/artist-tawfik.jpg`
+- ملف المصدر: https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Tewfik_El_Dekn.jpg
+- المؤلف: غير معروف
+- الترخيص: الملكية العامة
+- الجهة: ويكيبيديا العربية
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## زكي طليمات
+
+- الملف المحلي: `public/images/artist-zakitalimat.jpg`
+- ملف المصدر: https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:ZakiTulaimat.jpg
+- المؤلف: غير معروف
+- الترخيص: الملكية العامة
+- الجهة: ويكيبيديا العربية
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## صلاح منصور
+
+- الملف المحلي: `public/images/artist-salahmansour.jpg`
+- ملف المصدر: https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Salah_Mansour.jpg
+- المؤلف: غير معروف
+- الترخيص: الملكية العامة
+- الجهة: ويكيبيديا العربية
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## ماري منيب
+
+- الملف المحلي: `public/images/artist-marimounib.jpg`
+- ملف المصدر: https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Mary_Mounib_2.jpg
+- المؤلف: غير معروف
+- الترخيص: الملكية العامة
+- الجهة: ويكيبيديا العربية
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## وداد حمدي
+
+- الملف المحلي: `public/images/artist-widahamdi.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Wadad_Hamdi.jpg
+- المؤلف: Unknown authorUnknown author
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: راجعت الصورة بصريًا؛ بورتريه لشخص واحد.
+
+## محمد عبد الوهاب
+
+- الملف المحلي: `public/images/artist-wahab.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Abdel_wahab.jpg
+- المؤلف: Unknown - probably dead the photo was first published in Egypt and taken by a government photographer working for the local press
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: استُبدلت صورة سابقة لم تكن بورتريه شخصيًا (لقطة/ملصق) بهذه الصورة، بعد مراجعتها بصريًا.
+
+## إسماعيل ياسين
+
+- الملف المحلي: `public/images/artist-ismail.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Ismail_Yassin.jpg
+- المؤلف: Some Photographer working for the production company
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: استُبدلت صورة سابقة لم تكن بورتريه شخصيًا (لقطة/ملصق) بهذه الصورة، بعد مراجعتها بصريًا.
+
+## سعاد حسني
+
+- الملف المحلي: `public/images/artist-soad.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Actress_Soad_Hosni.jpg
+- المؤلف: Unknown authorUnknown author
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: استُبدلت صورة سابقة لم تكن بورتريه شخصيًا (لقطة/ملصق) بهذه الصورة، بعد مراجعتها بصريًا.
+
+## هند رستم
+
+- الملف المحلي: `public/images/artist-hind.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Hind_Rostom_1959.jpg
+- المؤلف: Not credited
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: استُبدلت صورة سابقة لم تكن بورتريه شخصيًا (لقطة/ملصق) بهذه الصورة، بعد مراجعتها بصريًا.
+
+## محمود المليجي
+
+- الملف المحلي: `public/images/artist-meligy.jpg`
+- ملف المصدر: https://commons.wikimedia.org/wiki/File:Mahmoud_Elmeligy.jpg
+- المؤلف: Egyptian Production Film Company photographer (The Production Company Gebreel Telhamy Films... أفلام جبرائيل تلحمي)
+- الترخيص: الملكية العامة
+- الجهة: ويكيميديا كومنز
+- ملاحظة: استُبدلت صورة سابقة لم تكن بورتريه شخصيًا (لقطة/ملصق) بهذه الصورة، بعد مراجعتها بصريًا.

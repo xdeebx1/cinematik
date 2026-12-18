@@ -21,6 +21,26 @@ const SM = Object.fromEntries(S.map(x => [x.id, x]));
 const AR = A.filter(x => x.w.length);
 
 const IMG = {
+  'artist:shadi': { u: '/images/artist-shadi.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "شادي عبد السلام في صورة فوتوغرافية" },
+  'artist:naji': { u: '/images/artist-naji.jpg', c: "ويكيميديا كومنز · الملكية العامة · Khayr al-Din al-Zirikli", alt: "إبراهيم ناجي في صورة فوتوغرافية" },
+  'artist:karim': { u: '/images/artist-karim.jpg', c: "ويكيميديا كومنز · الملكية العامة · unknown Author", alt: "محمد كريم في صورة فوتوغرافية" },
+  'artist:hassan': { u: '/images/artist-hassan.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "حسن الإمام في صورة فوتوغرافية" },
+  'artist:ezz': { u: '/images/artist-ezz.jpg', c: "ويكيميديا كومنز · الملكية العامة · The original uploader was Barbarosa at Arabic Wikipedia.", alt: "عز الدين ذو الفقار في صورة فوتوغرافية" },
+  'artist:niazi': { u: '/images/artist-niazi.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "نيازي مصطفى في صورة فوتوغرافية" },
+  'artist:mohamedawad': { u: '/images/artist-mohamedawad.jpg', c: "ويكيبيديا العربية · الملكية العامة · غير معروف", alt: "محمد عوض في صورة فوتوغرافية" },
+  'artist:tawfik': { u: '/images/artist-tawfik.jpg', c: "ويكيبيديا العربية · الملكية العامة · غير معروف", alt: "توفيق الدقن في صورة فوتوغرافية" },
+  'artist:zakitalimat': { u: '/images/artist-zakitalimat.jpg', c: "ويكيبيديا العربية · الملكية العامة · غير معروف", alt: "زكي طليمات في صورة فوتوغرافية" },
+  'artist:salahmansour': { u: '/images/artist-salahmansour.jpg', c: "ويكيبيديا العربية · الملكية العامة · غير معروف", alt: "صلاح منصور في صورة فوتوغرافية" },
+  'artist:marimounib': { u: '/images/artist-marimounib.jpg', c: "ويكيبيديا العربية · الملكية العامة · غير معروف", alt: "ماري منيب في صورة فوتوغرافية" },
+  'artist:widahamdi': { u: '/images/artist-widahamdi.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "وداد حمدي في صورة فوتوغرافية" },
+  'artist:baligh': { u: '/images/artist-baligh.jpg', c: "ويكيميديا كومنز · الملكية العامة · See the source at ar.wikipedia.org, http://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Baligh_hamdy.jpg", alt: "بليغ حمدي في صورة فوتوغرافية" },
+  'artist:qabbani': { u: '/images/artist-qabbani.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "نزار قباني في صورة فوتوغرافية" },
+  'artist:sunbati': { u: '/images/artist-sunbati.jpg', c: "ويكيميديا كومنز · الملكية العامة · none", alt: "رياض السنباطي في صورة فوتوغرافية" },
+  'artist:abuseif': { u: '/images/artist-abuseif.jpg', c: "ويكيميديا كومنز · الملكية العامة · elCinema", alt: "صلاح أبو سيف في صورة فوتوغرافية" },
+  'artist:chahine': { u: '/images/artist-chahine.jpg', c: "ويكيميديا كومنز · الملكية العامة · First Published in Al - Ahram Daily News Paper when he launched his film (The 6th Day) - (اليوم السادس)", alt: "يوسف شاهين في صورة فوتوغرافية" },
+  'artist:ahmedabdelkader': { u: '/images/artist-ahmedabdelkader.jpg', c: "ويكيميديا كومنز · CC BY-SA ٤٫٠ · ورثة أحمد عبد القادر \"Ahmed Abdel Kader Family\"", alt: "أحمد عبد القادر في صورة فوتوغرافية" },
+  'artist:samira': { u: '/images/artist-samira.jpg', c: "ويكيميديا كومنز · الملكية العامة · AI App؛ Masry1973", alt: "سميرة أحمد في صورة فوتوغرافية" },
+  'artist:estefan': { u: '/images/artist-estefan.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "إستيفان روستي في صورة فوتوغرافية" },
   'artist:adlelemam': { u: '/images/artist-adlelemam.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg', alt: 'عادل إمام في صورة فوتوغرافية' },
   'artist:nour': { u: '/images/artist-nour.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Raafat', alt: 'نور الشريف في صورة فوتوغرافية' },
   'artist:bousi': { u: '/images/artist-bousi.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB', alt: 'بوسي في صورة فوتوغرافية' },
@@ -65,7 +85,7 @@ const IMG = {
   'artist:saidsaleh': { u: '/images/artist-saidsaleh.jpg', c: 'ويكيميديا كومنز · الملكية العامة · غير معروف', alt: 'سعيد صالح في صورة فوتوغرافية' },
   'artist:umm': { u: '/images/artist-umm.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أم كلثوم في صورة فوتوغرافية بجوار الأهرامات' },
   'artist:halim': { u: '/images/artist-halim.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'عبد الحليم حافظ في صورة فوتوغرافية' },
-  'artist:wahab': { u: '/images/film-wardaabyad.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمد عبد الوهاب في ملصق فيلم الوردة البيضاء (1933)' },
+  'artist:wahab': { u: '/images/artist-wahab.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown - probably dead the photo was first published in Egypt and taken by a government photographer working for the local press", alt: "محمد عبد الوهاب في صورة فوتوغرافية" },
   'artist:farid': { u: '/images/artist-farid.jpg', c: 'ويكيميديا كومنز · CC BY-SA ٣٫٠', alt: 'فريد الأطرش ممثلاً ومطرباً يحمل العود' },
   'artist:asmahan': { u: '/images/artist-asmahan.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أسمهان في صورة شخصية بالأبيض والأسود' },
   'artist:laila': { u: '/images/artist-laila.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'ليلى مراد في صورة شخصية بالأبيض والأسود في الأربعينيات' },
@@ -76,15 +96,15 @@ const IMG = {
   'artist:faten': { u: '/images/film-faten.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'فاتن حمامة في صورة فوتوغرافية' },
   'artist:shadia': { u: '/images/film-shadia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'شادية في صورة فوتوغرافية من عام 1957' },
   'artist:omar': { u: '/images/artist-omar.jpg', c: 'ويكيميديا كومنز · CC0', alt: 'عمر الشريف في بطولة بريدج بأمستردام عام 1967' },
-  'artist:ismail': { u: '/images/film-ismail.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'إسماعيل ياسين في صورة فوتوغرافية' },
-  'artist:soad': { u: '/images/film-zoza.jpg', c: 'ويكيميديا كومنز · الملكية العامة', alt: 'سعاد حسني في صورة فوتوغرافية' },
-  'artist:hind': { u: '/images/film-hind.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'هند رستم في صورة فوتوغرافية من خمسينيات القرن العشرين' },
+  'artist:ismail': { u: '/images/artist-ismail.jpg', c: "ويكيميديا كومنز · الملكية العامة · Some Photographer working for the production company", alt: "إسماعيل ياسين في صورة فوتوغرافية" },
+  'artist:soad': { u: '/images/artist-soad.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "سعاد حسني في صورة فوتوغرافية" },
+  'artist:hind': { u: '/images/artist-hind.jpg', c: "ويكيميديا كومنز · الملكية العامة · Not credited", alt: "هند رستم في صورة فوتوغرافية" },
   'artist:nadia': { u: '/images/artist-nadia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'نادية لطفي في صورة فوتوغرافية' },
   'artist:tahia': { u: '/images/artist-tahia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'تحية كاريوكا في صورة فوتوغرافية' },
   'artist:samia': { u: '/images/artist-samia.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'سامية جمال في صورة فوتوغرافية' },
   'artist:rihani': { u: '/images/artist-rihani.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'نجيب الريحاني في صورة فوتوغرافية' },
   'artist:wahbi': { u: '/images/artist-wahbi.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'يوسف وهبي في صورة فوتوغرافية' },
-  'artist:meligy': { u: '/images/film-meligy.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'محمود المليجي في لقطة من فيلم سيف الجلاد (1944)' },
+  'artist:meligy': { u: '/images/artist-meligy.jpg', c: "ويكيميديا كومنز · الملكية العامة · Egyptian Production Film Company photographer (The Production Company Gebreel Telhamy Films... أفلام جبرائيل تلحمي)", alt: "محمود المليجي في صورة فوتوغرافية" },
   'artist:rushdy': { u: '/images/artist-rushdy.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'رشدي أباظة في صورة فوتوغرافية' },
   'artist:zulfikar': { u: '/images/artist-zulfikar.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'صلاح ذو الفقار في صورة فوتوغرافية' },
   'artist:wagdi': { u: '/images/artist-wagdi.jpg', c: 'ويكيميديا كومنز · الملكية العامة المصرية', alt: 'أنور وجدي في صورة فوتوغرافية' },
@@ -159,7 +179,7 @@ const IMG = {
 };
 
 function LinkName({ name }) {
-  const a = A.find(x => x.ar === name);
+  const a = A.find(x => x.ar === name || (x.aliases || []).includes(name));
   return a ? <a href={`#/artist/${a.id}`}>{name}</a> : name;
 }
 
@@ -815,6 +835,26 @@ function Sources() {
     unique.set(url, current);
   }));
   const imageRows = [
+    ["شادي عبد السلام","https://commons.wikimedia.org/wiki/File:Shadi_Abdel_Salam.jpg","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
+    ["إبراهيم ناجي","https://commons.wikimedia.org/wiki/File:Ibrahim_Nagi-_Al-Alam,_V1,_Page_76.jpg","ويكيميديا كومنز · الملكية العامة · Khayr al-Din al-Zirikli"],
+    ["محمد كريم","https://commons.wikimedia.org/wiki/File:Mohamed-Karim-Choice-2.jpg","ويكيميديا كومنز · الملكية العامة · unknown Author"],
+    ["حسن الإمام","https://commons.wikimedia.org/wiki/File:Hassan_el-Imam_2.jpg","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
+    ["عز الدين ذو الفقار","https://commons.wikimedia.org/wiki/File:Ezelddin.jpg","ويكيميديا كومنز · الملكية العامة · The original uploader was Barbarosa at Arabic Wikipedia."],
+    ["نيازي مصطفى","https://commons.wikimedia.org/wiki/File:%D9%86%D9%8A%D8%A7%D8%B2%D9%8A_%D9%85%D8%B5%D8%B7%D9%81%D9%89.jpg","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
+    ["محمد عوض","https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Mohamed_Awad.jpg","ويكيبيديا العربية · الملكية العامة · غير معروف"],
+    ["توفيق الدقن","https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Tewfik_El_Dekn.jpg","ويكيبيديا العربية · الملكية العامة · غير معروف"],
+    ["زكي طليمات","https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:ZakiTulaimat.jpg","ويكيبيديا العربية · الملكية العامة · غير معروف"],
+    ["صلاح منصور","https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Salah_Mansour.jpg","ويكيبيديا العربية · الملكية العامة · غير معروف"],
+    ["ماري منيب","https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Mary_Mounib_2.jpg","ويكيبيديا العربية · الملكية العامة · غير معروف"],
+    ["وداد حمدي","https://commons.wikimedia.org/wiki/File:Wadad_Hamdi.jpg","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
+    ["بليغ حمدي","https://commons.wikimedia.org/wiki/File:Baligh_hamdy.jpg","ويكيميديا كومنز · الملكية العامة · See the source at ar.wikipedia.org, http://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:Baligh_hamdy.jpg"],
+    ["نزار قباني","https://commons.wikimedia.org/wiki/File:Nizar_qabbani_01.jpg","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
+    ["رياض السنباطي","https://commons.wikimedia.org/wiki/File:Riad_Sunbati.jpg","ويكيميديا كومنز · الملكية العامة · none"],
+    ["صلاح أبو سيف","https://commons.wikimedia.org/wiki/File:Salah_Abu_Seif.jpg","ويكيميديا كومنز · الملكية العامة · elCinema"],
+    ["يوسف شاهين","https://commons.wikimedia.org/wiki/File:Youssef_Chahine_in_Cairo_1986.jpg","ويكيميديا كومنز · الملكية العامة · First Published in Al - Ahram Daily News Paper when he launched his film (The 6th Day) - (اليوم السادس)"],
+    ["أحمد عبد القادر","https://commons.wikimedia.org/wiki/File:Ahmed_Abdel_Kader_Portrait_1.jpg","ويكيميديا كومنز · CC BY-SA ٤٫٠ · ورثة أحمد عبد القادر \"Ahmed Abdel Kader Family\""],
+    ["سميرة أحمد","https://commons.wikimedia.org/wiki/File:Samira_Ahmed_(Enhanced_Version).png","ويكيميديا كومنز · الملكية العامة · AI App؛ Masry1973"],
+    ["إستيفان روستي","https://commons.wikimedia.org/wiki/File:Stephan_Rosti.JPG","ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author"],
     ['عادل إمام','https://commons.wikimedia.org/wiki/File:Adel_Imam_2009_cropped.jpg','ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg'],
     ['نور الشريف','https://commons.wikimedia.org/wiki/File:Nour_El-Sherif.jpg','ويكيميديا كومنز · الملكية العامة · Raafat'],
     ['بوسي','https://commons.wikimedia.org/wiki/File:Poussi(2).jpg','ويكيميديا كومنز · CC BY ٢٫٠ · ISLAM KOTB'],
