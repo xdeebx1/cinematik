@@ -355,3 +355,5 @@ export function HakawatiPage({ getImage }) {
     </section>
   );
 }
+
+/* build trigger: تفعيل مفتاح Gemini في بيئة المعاينة */
