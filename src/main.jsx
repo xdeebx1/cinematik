@@ -226,6 +226,7 @@ const IMG = {
   'artist:habrouk': { u: '/images/artist-habrouk.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "إسماعيل الحبروك في صورة فوتوغرافية" },
   'artist:salahabdelsabour': { u: '/images/artist-salahabdelsabour.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "صلاح عبد الصبور في صورة فوتوغرافية" },
   'artist:abdelfattahmostafa': { u: '/images/artist-abdelfattahmostafa.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "عبد الفتاح مصطفى في صورة فوتوغرافية" },
+  'artist:abdelwahabmohamed': { u: '/images/artist-abdelwahabmohamed.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "عبد الوهاب محمد في صورة فوتوغرافية" },
   'artist:georges': { u: '/images/artist-georges.jpg', c: "ويكيبيديا العربية · استعمال عادل · غير معروف", alt: "جورج سيدهم في صورة فوتوغرافية" },
   'artist:hamdyghaith': { u: '/images/artist-hamdyghaith.jpg', c: "ويكيبيديا العربية · استعمال عادل · مصطفى العقاد", alt: "حمدي غيث في صورة فوتوغرافية" },
   'artist:hanymotawa': { u: '/images/artist-hanymotawa.jpg', c: "ويكيبيديا العربية · استعمال عادل · بوابة القاهرة", alt: "هاني مطاوع في صورة فوتوغرافية" },
