@@ -1092,7 +1092,10 @@ function Search() {
     <p className="lede">بحث واحد على {ar(stats.artists)} اسمًا، وعلى الأعمال المفصّلة وعلى {ar(stats.registryWorks)} عملًا في سجل الأعمال.</p>
     <p><button className="btn" type="button" onClick={random}>بطاقة عشوائية</button></p></header>
     <label className="sr" htmlFor="q">اسم أو عنوان</label>
-    <input id="q" type="search" placeholder="اكتب اسمًا أو عنوانًا…" autoComplete="off" value={q} onChange={e => setQ(e.target.value)} />
+    <div className="searchbar">
+      <input id="q" type="search" placeholder="اكتب اسمًا أو عنوانًا…" autoComplete="off" value={q} onChange={e => setQ(e.target.value)} />
+      {q && <button className="searchclear" type="button" aria-label="مسح البحث" onClick={() => setQ('')}>✕</button>}
+    </div>
     {show && r.total === 0 && <p className="empty">لا نتائج</p>}
     {r.artists.length > 0 && <div className="resgroup"><h2>فنانون <span>{ar(r.artists.length)}</span></h2>
       <ul className="res">{r.artists.map(a => <li key={a.id}><a href={`#/artist/${a.id}`}><b>{a.ar}</b><i>{a.en}</i><small>{a.r.map(x => K[x]).join(' · ')} · {a.y}</small></a></li>)}</ul></div>}

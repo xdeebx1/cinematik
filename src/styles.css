@@ -298,3 +298,8 @@ kbd{font:inherit;border:1px solid var(--ink);padding:0 .4rem}
   .faces i{font-size:.65rem}
 }
 #q::-webkit-search-cancel-button,#oq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.searchbar{display:flex;align-items:baseline;gap:var(--s2);border-bottom:2px solid var(--ink)}
+.searchbar:focus-within{border-color:var(--oxblood)}
+.searchbar input#q{border-bottom:0;flex:1;min-width:0}
+.searchclear{font:inherit;font-size:1.15rem;line-height:1;background:none;border:0;color:var(--oxblood);cursor:pointer;padding:0 .3rem}
+.searchclear:hover{color:var(--ink)}
