@@ -819,9 +819,9 @@ function Artist({ id }) {
   const filmWorks = works.filter(w => w.kind === 'فيلم');
   const playWorks = works.filter(w => w.kind === 'مسرحية');
   const nonFilmWorks = works.filter(w => w.kind !== 'فيلم' && w.kind !== 'مسرحية');
-  const hasWorks = filmWorks.length > 0 || playWorks.length > 0 || nonFilmWorks.length > 0 || moreWorks.length > 0 || a.r.includes('act');
   const curated = new Set(works.map(w => nz(w.title)));
   const moreWorks = (wIndex || []).filter(w => w.cr.some(c => c[0] === a.id) && !curated.has(nz(w.ar))).sort((x, y) => (x.y == null ? 9999 : x.y) - (y.y == null ? 9999 : y.y));
+  const hasWorks = filmWorks.length > 0 || playWorks.length > 0 || nonFilmWorks.length > 0 || moreWorks.length > 0 || a.r.includes('act');
   return <section className="view"><Crumb section="/artists" title="الوجوه" current={a.ar} />
     <article className={narrationAudio[a.id] ? 'profile has-card' : 'profile'}><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · {a.r.map(x => K[x]).join(' · ')}</p><h1>{a.ar}</h1><p className="latin">{a.en}</p><p className="pull">{a.t}</p>
