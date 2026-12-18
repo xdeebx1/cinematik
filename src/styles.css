@@ -260,6 +260,7 @@ kbd{font:inherit;border:1px solid var(--ink);padding:0 .4rem}
 @media print{.bar,.foot,.top,.pn,.share,.crumb,.ov,.menu{display:none!important}body{background:#fff}.ph{break-inside:avoid}}
 .res small{margin-inline-start:auto;font-size:.75rem;color:var(--brass);font-weight:600}
 
+
 /* ===== الفهرس الأبجدي والشبكة والخريطة ===== */
 .letter-group{margin-top:var(--s4)}
 .letter-group h2{font:700 2rem var(--f-display);display:flex;align-items:baseline;gap:.6rem;border-bottom:2px solid var(--ink);padding-bottom:.3rem}
@@ -303,3 +304,13 @@ kbd{font:inherit;border:1px solid var(--ink);padding:0 .4rem}
 .searchbar input#q{border-bottom:0;flex:1;min-width:0}
 .searchclear{font:inherit;font-size:1.15rem;line-height:1;background:none;border:0;color:var(--oxblood);cursor:pointer;padding:0 .3rem}
 .searchclear:hover{color:var(--ink)}
+
+/* ===== Portrait gold frame =====
+   A dignified hairline frame for artist portraits: a fine light gold rule
+   hugging the picture, a breath of mat, then a deeper gold rule. Drawn with
+   shadows so the image keeps its exact width, height and place. */
+.portrait-gold img,.faces img{
+  box-shadow:0 0 0 1px #d3a95c, 0 0 0 5px var(--paper-2), 0 0 0 6px #7d5a1e;
+}
+.faces img{outline:0;box-shadow:0 0 0 1px #d3a95c, 0 0 0 5px var(--paper-2), 0 0 0 6px #7d5a1e}
+

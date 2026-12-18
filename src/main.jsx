@@ -254,9 +254,11 @@ function LinkName({ name }) {
   return a ? <a href={`#/artist/${a.id}`}>{name}</a> : name;
 }
 
+const ARTIST_IMG_URLS=new Set(Object.entries(IMG).filter(([k])=>k.startsWith('artist:')).map(([,v])=>v.u));
+
 function Placeholder({ label, cls = '', itemKey, caption }) {
   const image = itemKey ? IMG[itemKey] : null;
-  if (image) { const note = image.kind || caption; return <figure className={`ph ${cls} photo`}><img src={image.u} alt={image.alt || label} loading="lazy" />{note && <figcaption>{note}</figcaption>}</figure>; }
+  if (image) { const note = image.kind || caption; const gold = ARTIST_IMG_URLS.has(image.u); return <figure className={`ph ${cls} photo${gold ? ' portrait-gold' : ''}`}><img src={image.u} alt={image.alt || label} loading="lazy" />{note && <figcaption>{note}</figcaption>}</figure>; }
   return <figure className={`ph ${cls}`} role="img" aria-label={label}>
     <span>{cls === 'portrait' ? 'صورة أرشيفية' : 'صورة'}<br />تُستكمل من مصدر موثّق</span>
   </figure>;
