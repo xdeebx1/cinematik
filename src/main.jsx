@@ -239,6 +239,7 @@ const IMG = {
   'artist:nouraldemerdash': { u: '/images/artist-nouraldemerdash.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "نور الدمرداش في صورة فوتوغرافية" },
   'artist:omarhariri': { u: '/images/artist-omarhariri.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "عمر الحريري في صورة فوتوغرافية" },
   'artist:samirasfouri': { u: '/images/artist-samirasfouri.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "سمير العصفوري في صورة فوتوغرافية" },
+  'artist:fritzkramp': { u: '/images/artist-fritzkramp.jpg', c: "صورة مقدَّمة من صاحب الموقع · بلا ترخيص مُعلن", alt: "فريتز كرامب في صورة فوتوغرافية" },
   'artist:georges': { u: '/images/artist-georges.jpg', c: "ويكيبيديا العربية · استعمال عادل · غير معروف", alt: "جورج سيدهم في صورة فوتوغرافية" },
   'artist:hamdyghaith': { u: '/images/artist-hamdyghaith.jpg', c: "ويكيبيديا العربية · استعمال عادل · مصطفى العقاد", alt: "حمدي غيث في صورة فوتوغرافية" },
   'artist:hanymotawa': { u: '/images/artist-hanymotawa.jpg', c: "ويكيبيديا العربية · استعمال عادل · بوابة القاهرة", alt: "هاني مطاوع في صورة فوتوغرافية" },
