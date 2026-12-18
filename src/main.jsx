@@ -39,6 +39,7 @@ const IMG = {
   'artist:abuseif': { u: '/images/artist-abuseif.jpg', c: "ويكيميديا كومنز · الملكية العامة · elCinema", alt: "صلاح أبو سيف في صورة فوتوغرافية" },
   'artist:chahine': { u: '/images/artist-chahine.jpg', c: "ويكيميديا كومنز · الملكية العامة · First Published in Al - Ahram Daily News Paper when he launched his film (The 6th Day) - (اليوم السادس)", alt: "يوسف شاهين في صورة فوتوغرافية" },
   'artist:ahmedabdelkader': { u: '/images/artist-ahmedabdelkader.jpg', c: "ويكيميديا كومنز · CC BY-SA ٤٫٠ · ورثة أحمد عبد القادر \"Ahmed Abdel Kader Family\"", alt: "أحمد عبد القادر في صورة فوتوغرافية" },
+  'artist:samira': { u: '/images/artist-samira.jpg', c: "ويكيميديا كومنز · CC BY ٣٫٠ · Masry1973", alt: "سميرة أحمد في لقطة من مسلسل «يا ورد مين يشتريك»" },
   'artist:estefan': { u: '/images/artist-estefan.jpg', c: "ويكيميديا كومنز · الملكية العامة · Unknown authorUnknown author", alt: "إستيفان روستي في صورة فوتوغرافية" },
   'artist:adlelemam': { u: '/images/artist-adlelemam.jpg', c: 'ويكيميديا كومنز · CC BY ٢٫٠ · Adel Imam 2009.jpg', alt: 'عادل إمام في صورة فوتوغرافية' },
   'artist:nour': { u: '/images/artist-nour.jpg', c: 'ويكيميديا كومنز · الملكية العامة · Raafat', alt: 'نور الشريف في صورة فوتوغرافية' },
