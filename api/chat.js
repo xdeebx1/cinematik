@@ -87,6 +87,7 @@ async function handler(req, res) {
   const history = Array.isArray(body?.history) ? body.history.slice(-4) : [];
   if (!q) return bad(res, 400, 'empty');
 
+  const historyText = history.map(h => `${h.role === 'user' ? 'الزائر' : 'حكواتي'}: ${String(h.text).slice(0, 300)}`).join('\n');
   const idx = await loadIndex();
   const rec = retrieve(idx, `${q} ${history.map(h => h.text).join(' ')}`);
   const hasRecords = rec.artists.length > 0 || rec.works.length > 0;
