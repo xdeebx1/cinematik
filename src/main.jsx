@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
 import { metaFor, SITE as SITE_URL } from './seo';
 import { currentPath, parse, navigate, installLinkHandler } from './router';
+import { narrationAudio } from './audio';
 import './styles.css';
 import { collaboratorsOf, worksOf, workMeta, searchAll, decadeBuckets, decadeOf, workTypesOf, birthYear, ensureRegistry, stats } from './relations';
 
@@ -595,12 +596,16 @@ function formatAudioTime(seconds) {
   return `${minutes}:${String(remainder).padStart(2, '0')}`;
 }
 
-function AudioPlayer({ src, title, onPlayingChange }) {
+function AudioPlayer({ src, title, onPlayingChange, resumeKey, showVolume = false, preload = 'none' }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [volume, setVolume] = useState(1);
+  const savedAt = useRef(0);
+  const storeKey = resumeKey ? `cinematik:narration:${resumeKey}` : '';
 
   const togglePlayback = async () => {
     const audio = audioRef.current;
@@ -618,8 +623,28 @@ function AudioPlayer({ src, title, onPlayingChange }) {
   };
 
   const updateDuration = event => {
-    const audioDuration = event.currentTarget.duration;
+    const audio = event.currentTarget;
+    const audioDuration = audio.duration;
     setDuration(Number.isFinite(audioDuration) ? audioDuration : 0);
+    if (storeKey && Number.isFinite(audioDuration) && audioDuration > 20) {
+      const saved = Number(localStorage.getItem(storeKey) || 0);
+      if (saved > 4 && saved < audioDuration - 8) { audio.currentTime = saved; setCurrentTime(saved); }
+    }
+  };
+
+  const rememberPosition = event => {
+    const time = event.currentTarget.currentTime;
+    setCurrentTime(time);
+    if (!storeKey) return;
+    if (Math.abs(time - savedAt.current) < 3) return;
+    savedAt.current = time;
+    try { localStorage.setItem(storeKey, String(Math.floor(time))); } catch {}
+  };
+
+  const changeVolume = value => {
+    const v = Number(value);
+    setVolume(v);
+    if (audioRef.current) audioRef.current.volume = v;
   };
 
   return <div>
@@ -627,9 +652,13 @@ function AudioPlayer({ src, title, onPlayingChange }) {
       ref={audioRef}
       className="audio-source"
       aria-hidden="true"
-      preload="none"
+      preload={preload}
       src={src}
-      onTimeUpdate={event => setCurrentTime(event.currentTarget.currentTime)}
+      onLoadStart={() => setLoading(true)}
+      onCanPlay={() => setLoading(false)}
+      onWaiting={() => setLoading(true)}
+      onPlaying={() => setLoading(false)}
+      onTimeUpdate={rememberPosition}
       onLoadedMetadata={updateDuration}
       onDurationChange={updateDuration}
       onPlay={() => { setPlaying(true); onPlayingChange?.(true); }}
@@ -644,8 +673,20 @@ function AudioPlayer({ src, title, onPlayingChange }) {
         aria-label={`${playing ? 'إيقاف مؤقت' : 'تشغيل'} ${title}`}
         onClick={togglePlayback}
       >
-        <span className="audio-icon" data-playing={playing} aria-hidden="true" />
+        <span className="audio-icon" data-playing={playing} data-loading={loading} aria-hidden="true" />
       </button>
+      {showVolume && <div className="audio-volume">
+        <input
+          type="range"
+          dir="ltr"
+          min="0"
+          max="1"
+          step="0.05"
+          value={volume}
+          aria-label={`مستوى الصوت في ${title}`}
+          onChange={event => changeVolume(event.target.value)}
+        />
+      </div>}
       <div className="audio-timeline">
         <input
           className="audio-seek"
@@ -670,6 +711,7 @@ function AudioPlayer({ src, title, onPlayingChange }) {
         </div>
       </div>
     </div>
+    {loading && !error && <p className="audio-status" role="status">جارٍ التحميل…</p>}
     {error && <p className="audio-error" role="status">{error}</p>}
   </div>;
 }
@@ -718,6 +760,35 @@ function ArtistPreviews({ artist, songs }) {
   </div>;
 }
 
+function BioCard({ artist }) {
+  const rec = narrationAudio[artist.id];
+  return <section className="biocard" id="bio" aria-labelledby="bio-title">
+    <div className="tape tape-a" aria-hidden="true"></div>
+    <div className="tape tape-b" aria-hidden="true"></div>
+    <div className="biocard-head">
+      <span>سينماتيك · بطاقة فنان</span>
+      <span>سيرة مسموعة · {formatAudioTime(rec.d)}</span>
+    </div>
+    <div className="biocard-body">
+      <h2 className="biocard-title" id="bio-title">{artist.ar}</h2>
+      {artist.bio && artist.bio.map((p, n) => <p key={n}>{p}</p>)}
+      <div className="biocard-audio" id="narration">
+        <p className="biocard-audio-label">التعليق الصوتي · بصوت راوٍ</p>
+        <AudioPlayer src={rec.u} title={`سيرة ${artist.ar}`} resumeKey={artist.id} showVolume preload="metadata" />
+      </div>
+    </div>
+    <nav className="biocard-tabs" aria-label="أقسام البطاقة">
+      <a href="#bio"><b>١</b><span>السيرة</span></a>
+      <a href="#narration"><b>٢</b><span>التعليق الصوتي</span></a>
+      <a href="/works"><b>٣</b><span>الأعمال</span></a>
+    </nav>
+    <div className="biocard-foot">
+      <span>سينماتيك · أرشيف الغناء والسينما</span>
+      <span>EGYPTIAN GOLDEN AGE</span>
+    </div>
+  </section>;
+}
+
 function Artist({ id }) {
   const a = AM[id];
   if (!a) return <NotFound />;
@@ -751,7 +822,7 @@ function Artist({ id }) {
   const curated = new Set(works.map(w => nz(w.title)));
   const moreWorks = (wIndex || []).filter(w => w.cr.some(c => c[0] === a.id) && !curated.has(nz(w.ar))).sort((x, y) => (x.y == null ? 9999 : x.y) - (y.y == null ? 9999 : y.y));
   return <section className="view"><Crumb section="/artists" title="الوجوه" current={a.ar} />
-    <article className="profile"><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} /><div className="profile-text">
+    <article className={narrationAudio[a.id] ? 'profile has-card' : 'profile'}><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · {a.r.map(x => K[x]).join(' · ')}</p><h1>{a.ar}</h1><p className="latin">{a.en}</p><p className="pull">{a.t}</p>
       <dl className="facts">
         <div><dt>السنوات</dt><dd>{a.y}</dd></div>
@@ -761,7 +832,10 @@ function Artist({ id }) {
         {a.deathPlace && <div><dt>مكان الوفاة</dt><dd>{a.deathPlace}</dd></div>}
         <div><dt>المجال</dt><dd>{a.r.map(x => K[x]).join(' · ')}</dd></div>
       </dl>
-      {a.bio && <div className="sec"><h2>السيرة</h2>{a.bio.map((p,n) => <p key={n}>{p}</p>)}</div>}
+      {!narrationAudio[a.id] && a.bio && <div className="sec"><h2>السيرة</h2>{a.bio.map((p,n) => <p key={n}>{p}</p>)}</div>}
+    </div>
+    {narrationAudio[a.id] && <div className="biocard-row"><BioCard artist={a} /></div>}
+    <div className="profile-text profile-rest">
       {a.family && <div className="sec"><h2>الأسرة</h2><p>{a.family}</p></div>}
       {collab.length > 0 && <div className="sec"><h2>اشتغل مع</h2>
         <p className="note">{ar(collab.length)} اسمًا ظهروا معه في العمل نفسه، في {ar(collabWorks)} عملًا مسجّلًا. الرقم بين القوسين هو عدد الأعمال المشتركة، وكل اسم يفتح بطاقته.</p>
@@ -1422,8 +1496,8 @@ function App() {
     setMeta('robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     setMeta('og:title', title, 'property'); setMeta('og:description', desc, 'property');
     setMeta('og:url', SITE + path, 'property'); setMeta('og:type', type, 'property');
-    setMeta('og:image', SITE + '/og-image.png', 'property'); setMeta('og:site_name', 'سينماتيك — Egyptian Golden Age', 'property');
-    setMeta('twitter:card', 'summary_large_image'); setMeta('twitter:title', title); setMeta('twitter:description', desc); setMeta('twitter:image', SITE + '/og-image.png');
+    setMeta('og:image', m.image, 'property'); setMeta('og:site_name', 'سينماتيك — Egyptian Golden Age', 'property');
+    setMeta('twitter:card', 'summary_large_image'); setMeta('twitter:title', title); setMeta('twitter:description', desc); setMeta('twitter:image', m.image);
     let link = document.head.querySelector('link[rel="canonical"]');
     if (!link) { link = document.createElement('link'); link.setAttribute('rel', 'canonical'); document.head.appendChild(link); }
     link.setAttribute('href', SITE + path);

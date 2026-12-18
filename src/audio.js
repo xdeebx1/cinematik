@@ -101,3 +101,9 @@ export const localAudio = {
   "nar-el-ghera": { u: "/audio/nar-el-ghera.mp3", d: 391, b: 6244575 },
   "ya-mesafer-wahdak": { u: "/audio/ya-mesafer-wahdak.mp3", d: 666, b: 10650852 },
 };
+
+// تعليق صوتي لسيرة الفنان: مفتاح الخريطة هو معرّف الفنان.
+// u: المسار، d: المدة بالثواني، b: حجم الملف بالبايت.
+export const narrationAudio = {
+  halim: { u: "/audio/narration-halim.mp3", d: 275, b: 3299661 },
+};
