@@ -46,6 +46,15 @@ function useChat(getImage) {
         body: JSON.stringify({ q, history: msgs.slice(-6).map(m => ({ role: m.who === 'me' ? 'user' : 'bot', text: m.text })) }),
       });
       if (!r.ok || !r.body) throw new Error('bad');
+      const ctype = r.headers.get('content-type') || '';
+      if (ctype.includes('application/json')) {
+        const j = await r.json();
+        const t = String(j.text || j.error || '').trim();
+        if (!t) throw new Error('empty');
+        setMsgs(m => m.map(x => (x.id === botId ? { ...x, text: t, typing: false } : x)));
+        setStreaming(false); timer.current = null;
+        return;
+      }
       const from = r.headers.get('x-hk-from');
       const name = r.headers.get('x-hk-name');
       const href = r.headers.get('x-hk-href');

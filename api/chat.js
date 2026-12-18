@@ -76,6 +76,14 @@ function retrieve(idx, q) {
 }
 
 async function handler(req, res) {
+  try {
+    return await run(req, res);
+  } catch (e) {
+    try { return bad(res, 500, 'crash:' + String(e && e.message || e).slice(0, 120)); } catch (e2) { return; }
+  }
+}
+
+async function run(req, res) {
   if (req.method !== 'POST') return bad(res, 405, 'method');
   const key = process.env.GEMINI_API_KEY;
   if (!key) return bad(res, 503, 'no_key');
