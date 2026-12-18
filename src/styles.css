@@ -139,9 +139,7 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 .audio-player:has(.audio-volume){grid-template-columns:auto auto minmax(0,1fr)}
 .audio-volume{display:flex;align-items:center}
 .audio-volume input{width:5rem;accent-color:var(--brass);cursor:pointer}
-.artist-flow{grid-column:1/-1;width:min(800px,100%);margin-inline:auto}
 .view{overflow-x:clip}
-.profile .ph.portrait{position:relative}
 .biocard + .biocard{margin-top:var(--s4)}
 .biocard .sec h2{font-size:1.15rem;margin:var(--s3) 0 var(--s1);padding-top:var(--s2);border-top:var(--line)}
 .biocard .sec:first-child h2{margin-top:0;padding-top:0;border-top:0}
@@ -157,7 +155,12 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 .biocard-foot span,.biocard-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .biocard,.narration-block{scroll-margin-top:96px}
 .biocard-body{padding:var(--s2) 0 0}
-.biocard-title{font:700 clamp(1.9rem,4vw,2.6rem)/1.3 var(--f-display);margin-bottom:var(--s2);color:var(--ink)}
+.biocard-title{font:700 clamp(1.9rem,4vw,2.6rem)/1.45 var(--f-display);margin-bottom:var(--s2);color:var(--ink)}
+.vbadge{display:inline-flex;align-items:center;justify-content:center;width:.84em;height:.84em;
+  margin-inline-start:.10em;vertical-align:-.06em}
+.vbadge svg{width:100%;height:100%;overflow:visible}
+.vbadge .seal{fill:#b08a3e;stroke:var(--paper);stroke-width:.9}
+.vbadge .tick{fill:none;stroke:var(--paper);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
 .biocard-body p{max-width:none}
 .narration-block{width:min(800px,100%);margin:var(--s3) auto 0}
 .narration-label{font:400 .68rem/1.6 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;letter-spacing:.09em;
@@ -180,7 +183,7 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
   display:grid;place-items:center}
 @media (max-width:34rem){
   .biocard{padding:var(--s2) var(--s2) 0;width:100%;box-shadow:4px 5px 0 color-mix(in srgb,var(--ink) 6%,transparent)}
-  .artist-flow{grid-column:1/-1;width:100%}
+  .artist-flow{width:100%}
   .biocard-head,.biocard-foot{font-size:.58rem;letter-spacing:.05em}
   .biocard-tabs{gap:.35rem}
   .biocard-tabs a{padding:.45rem .4rem;font-size:.72rem;gap:.35rem;line-height:1.3}

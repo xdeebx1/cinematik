@@ -760,6 +760,15 @@ function ArtistPreviews({ artist, songs }) {
   </div>;
 }
 
+function VerifiedBadge() {
+  return <span className="vbadge" role="img" aria-label="موثّق">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path className="seal" d="M12.00 3.00 A2.54 2.54 0 0 1 7.13 4.43 A2.54 2.54 0 0 1 3.81 8.26 A2.54 2.54 0 0 1 3.09 13.28 A2.54 2.54 0 0 1 5.20 17.89 A2.54 2.54 0 0 1 9.46 20.64 A2.54 2.54 0 0 1 14.54 20.64 A2.54 2.54 0 0 1 18.80 17.89 A2.54 2.54 0 0 1 20.91 13.28 A2.54 2.54 0 0 1 20.19 8.26 A2.54 2.54 0 0 1 16.87 4.43 A2.54 2.54 0 0 1 12.00 3.00 Z" />
+      <path className="tick" d="M7.6 12.2 L10.7 15.3 L16.6 8.9" />
+    </svg>
+  </span>;
+}
+
 function PaperCard({ id, title, head, tabs, children }) {
   return <section className="biocard" id={id}>
     <div className="tape tape-a" aria-hidden="true"></div>
@@ -824,9 +833,8 @@ function Artist({ id }) {
         {a.deathPlace && <div><dt>مكان الوفاة</dt><dd>{a.deathPlace}</dd></div>}
         <div><dt>المجال</dt><dd>{a.r.map(x => K[x]).join(' · ')}</dd></div>
       </dl>
-    </div>
-    <div className="artist-flow">
-      <PaperCard id="bio" title={a.ar} head="سيرة مكتوبة" tabs={<nav className="biocard-tabs" aria-label="أقسام البطاقة">
+      <div className="artist-flow">
+      <PaperCard id="bio" title={<>{a.ar}<VerifiedBadge /></>} head="سيرة مكتوبة" tabs={<nav className="biocard-tabs" aria-label="أقسام البطاقة">
         <a href="#bio"><b>١</b><span>السيرة</span></a>
         {narrationAudio[a.id] && <a href="#narration"><b>٢</b><span>التعليق الصوتي</span></a>}
         {hasWorks && <a href="#works"><b>٣</b><span>الأعمال</span></a>}
@@ -850,6 +858,7 @@ function Artist({ id }) {
       {moreWorks.length > 0 && <div className="sec"><h2>أعمال موثقة أخرى</h2><p className="note">{ar(moreWorks.length)} عملًا موثقًا من ويكي بيانات وويكيبيديا، خارج ما هو مفصّل أعلاه.</p><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th><th>المصدر</th></tr></thead><tbody>{moreWorks.map(w => <tr key={w.id}><td>{yearLabel(w.y)}</td><td>{w.ar}</td><td>{w.t}</td><td>{w.cr.filter(c => c[0] === a.id).map(c => c[1]).join(' + ')}</td><td>{w.src ? <a href={w.src[0] === 'Q' ? `https://www.wikidata.org/wiki/${w.src}` : w.src} target="_blank" rel="noreferrer">المصدر ↗</a> : '—'}</td></tr>)}</tbody></table></div></div>}
       </PaperCard>}
       {linkedSongs.length > 0 && <ArtistPreviews artist={a} songs={linkedSongs} />}
+      </div>
     </div>
   </article><ShareAndTail related={related} items={AR} i={AR.indexOf(a)} type="artist" title={a.ar} /></section>;
 }
