@@ -259,3 +259,12 @@ kbd{font:inherit;border:1px solid var(--ink);padding:0 .4rem}
 .ph.photo.zoom img{object-fit:contain;filter:none}
 @media print{.bar,.foot,.top,.pn,.share,.crumb,.ov,.menu{display:none!important}body{background:#fff}.ph{break-inside:avoid}}
 .res small{margin-inline-start:auto;font-size:.75rem;color:var(--brass);font-weight:600}
+
+/* ===== Portrait gold frame =====
+   A dignified hairline frame for artist portraits: a fine light gold rule
+   hugging the picture, a breath of mat, then a deeper gold rule. Drawn with
+   shadows so the image keeps its exact width, height and place. */
+.portrait-gold img,.faces img{
+  box-shadow:0 0 0 1px #d9bd82, 0 0 0 4px var(--paper-2), 0 0 0 5px #9f7833;
+}
+.faces img{outline:0;box-shadow:0 0 0 1px #d9bd82, 0 0 0 4px var(--paper-2), 0 0 0 5px #9f7833}
