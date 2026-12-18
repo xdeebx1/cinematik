@@ -22,13 +22,14 @@ const LIST_DESC = {
 export function metaFor(route, id, eraTitle) {
   let title = 'سينماتيك — أرشيف الغناء والسينما المصرية';
   let desc = 'سينماتيك أرشيف رقمي للغناء والسينما المصرية: فنانون وأفلام وأغانٍ ومسرحيات من العصر الذهبي في فهرس واحد يربط كل فنان بأعماله وسنواته. موقع المهندس أحمد ديب.';
-  let path = '/', type = 'website', ld = null;
+  let path = '/', type = 'website', ld = null, img = SITE + '/og-image.png';
   const a = route === 'artist' ? AM[id] : null;
   const f = route === 'film' ? FM[id] : null;
   const p = route === 'play' ? PM[id] : null;
   const g = route === 'song' ? SM[id] : null;
   if (a) {
     title = `${a.ar} — سينماتيك`; path = `/artist/${a.id}`; type = 'profile';
+    img = `${SITE}/images/share/artist-${a.id}.jpg`;
     desc = `${a.ar} (${a.en}) — ${a.r.map(x => K[x]).join(' · ')}. ${a.y}. ${a.t}`.slice(0, 300);
     ld = { '@context': 'https://schema.org', '@type': 'Person', name: a.ar, alternateName: a.en, description: a.t, url: SITE + path, jobTitle: a.r.map(x => K[x]).join(' · '), ...(a.birthPlace ? { birthPlace: a.birthPlace } : {}), ...(a.sources && a.sources.length ? { sameAs: a.sources } : {}) };
   } else if (f) {
@@ -55,5 +56,5 @@ export function metaFor(route, id, eraTitle) {
   } else if (route !== 'home') {
     title = 'غير موجود — سينماتيك'; desc = 'الصفحة غير موجودة على سينماتيك.';
   }
-  return { title, desc, path, type, ld, canonical: SITE + path, image: SITE + '/og-image.png' };
+  return { title, desc, path, type, ld, canonical: SITE + path, image: img };
 }

@@ -1,7 +1,7 @@
 // Static generation: writes one real HTML file per route into dist/, each carrying its own
 // title, description, canonical, og/twitter tags and JSON-LD. The body stays the app shell,
 // so the design and behaviour are untouched and React takes over on load.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { metaFor, SITE } from '../src/seo.js';
 import { A, F, S, P } from '../src/data.js';
@@ -40,6 +40,10 @@ function head(route, id, eraTitle) {
 ${STATIC}`;
   }
   const m = metaFor(route, id, eraTitle);
+  // a per-artist share card when one exists; otherwise the site-wide image stays
+  if (route === 'artist' && !existsSync(join(process.cwd(), 'public', 'images', 'share', `artist-${id}.jpg`))) {
+    m.image = `${SITE}/og-image.png`;
+  }
   const ld = m.ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: m.title, description: m.desc, url: m.canonical, inLanguage: 'ar' };
   return `    <title>${esc(m.title)}</title>
     <meta name="description" content="${esc(m.desc)}" />
@@ -54,7 +58,7 @@ ${STATIC}`;
     <meta property="og:image" content="${esc(m.image)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="سينماتيك — أرشيف الغناء والسينما المصرية" />
+    <meta property="og:image:alt" content="${route === 'artist' && AM[id] ? esc(`${AM[id].ar} — سينماتيك`) : 'سينماتيك — أرشيف الغناء والسينما المصرية'}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(m.title)}" />
     <meta name="twitter:description" content="${esc(m.desc)}" />
