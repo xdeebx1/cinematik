@@ -1329,7 +1329,8 @@ function App() {
       el.setAttribute('content', val);
     };
     setMeta('description', desc);
-    setMeta('robots', (route === 'nf' || ((route === 'artists' || route === 'works') && id)) ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    const noindex = route === 'nf' || route === 'map' || ((route === 'artists' || route === 'works') && id) || String(title).startsWith('غير موجود');
+    setMeta('robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     setMeta('og:title', title, 'property'); setMeta('og:description', desc, 'property');
     setMeta('og:url', SITE + path, 'property'); setMeta('og:type', type, 'property');
     setMeta('og:image', SITE + '/og-image.png', 'property'); setMeta('og:site_name', 'سينماتيك — Egyptian Golden Age', 'property');
