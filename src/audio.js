@@ -111,6 +111,28 @@ for (const key of Object.keys(localAudio)) {
   localAudio[key].u = AUDIO_RELEASE + localAudio[key].u.replace(/^\/audio\//, "");
 }
 
+// التعليقات الصوتية تُخدَم من GitHub Release (narration-v1)، واسم كل ملف <id>-narration-64k.mp3.
+// أي معرّف في هذه القائمة يحصل على مشغّل تلقائيًا، أيًّا كان الطرف الذي أنتج الملف.
+export const NARRATION_RELEASE = "https://github.com/xdeebx1/cinematik/releases/download/narration-v1/";
+export const narrationIds = [
+  "abbasbalidi", "abbasfares", "abdelazimmohamed", "abdelazizmahmoud", "abdelfattahmostafa", "abdelghanisayed", "abdelmotaleb", "abdelrahmanelabnoudi",
+  "abdelwahabmohamed", "abdullahghaith", "abouelilamohamed", "abuzahra", "ahmedabdelkader", "ahmedsalem", "ahmedshafikkamel", "ahmedsodky",
+  "aidaelshaer", "alia", "alimahmoudtaha", "aqilarateb", "aziza", "azizahilmy", "badiaasadek", "baligh",
+  "bashara", "chahine", "daoudhosny", "estefan", "fathia", "fathyqora", "fatmarushdi", "fawzi",
+  "faydakamel", "fayza", "ferdos", "fouadhadad", "fouadnagm", "habrouk", "hamdyghaith", "hassanfayek",
+  "helmybaker", "hind", "horreya", "husseingonaid", "husseinsayed", "ibrahimhamouda", "imam", "kahlawy",
+  "kamelkhalai", "kamelshennawy2", "kandil", "karem", "kasri", "lailafawzy", "lailanazmy", "lobna",
+  "maamounshennawy", "magda", "magdakhatib", "mahasabry", "mahmoudsharif", "mahmoudzulfikar", "marimounib", "meligy",
+  "mimishakib", "mohamedhamza", "mohamedreda", "mohamedroshdy", "mohamedsabry", "mohamedsultan", "moharam", "monemibrahim",
+  "mounira", "nabulsi", "nagridi", "naima", "najah", "nawira", "nazek", "nemat",
+  "nouralhoda", "qasabgi", "ragaaabdo", "raqia", "rihani", "riyadkasabgi", "salahabdelsabour", "salahmansour",
+  "salahsaadany", "salehabdelhay", "salehgawdat", "samia", "samiha", "samirsabry", "sanaa", "sayeddarwish",
+  "sayedesmail", "sayedshehab", "shadi", "shafiknour", "shahrazad", "soadmekawy", "sunbati", "tahia",
+  "togo", "wahbi", "yahyashahin", "yousseffakhr", "zahraelola", "zakimurad", "zakitalimat", "zeinabsidki",
+  "zouzounabil", "zubaida",
+];
 export const narrationAudio = {
+  ...Object.fromEntries(narrationIds.map(id => [id, { u: `${NARRATION_RELEASE}${id}-narration-64k.mp3` }])),
+  // حليم لسه على الملف المحلي لحد ما تعليقه يطلع في الإصدار.
   halim: { u: "/audio/narration-halim.mp3", d: 275, b: 3299661 },
 };
