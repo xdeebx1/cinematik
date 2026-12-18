@@ -1131,9 +1131,13 @@
 - الملف المحلي: `public/images/artist-samira.jpg`
 - ملف المصدر: https://commons.wikimedia.org/wiki/File:Samira_Ahmed_1.png
 - الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Samira_Ahmed_1.png
-- المؤلف: Masry1973 (رافع الملف)؛ لقطة من مسلسل «يا ورد مين يشتريك» (٢٠٠٤) لسميرة أحمد في دور فريدة صدقي
+- المؤلف كما تذكره صفحة الملف: Spot 2000 (قناة يوتيوب)
+- وصف صفحة الملف: مسلسل «يا ورد مين يشتريك» — الحلقة (١٦)
+- مصدر الملف: يوتيوب https://www.youtube.com/watch?v=RkkH1GZqfwk
+- رافع الملف إلى كومنز: Masry1973
+- تاريخ صفحة الملف: ٢٠١٩-١٠-٠٣ (صفحة الملف لا تذكر سنة إنتاج المسلسل)
 - الترخيص: CC BY ٣٫٠ — يتطلب ذكر المصدر والمؤلف كما هو مذكور هنا
-- ملاحظة: لقطة شاشة أصلية غير محسّنة ولا مكبّرة بالذكاء الاصطناعي. لا توجد على ويكيميديا كومنز صورة فوتوغرافية من العصر الذهبي لها، وهذه أنظف صورة متاحة لها بترخيص حر.
+- ملاحظة: لقطة أصلية غير محسّنة ولا مكبّرة بالذكاء الاصطناعي.
 
 ## إستيفان روستي
 
@@ -1256,9 +1260,11 @@
 
 - الملف المحلي: `public/images/artist-wahab.jpg`
 - ملف المصدر: https://commons.wikimedia.org/wiki/File:Abdel_wahab.jpg
-- المؤلف: Unknown - probably dead the photo was first published in Egypt and taken by a government photographer working for the local press
-- الترخيص: الملكية العامة
+- المؤلف كما تذكره صفحة الملف (نقلًا حرفيًا): Unknown - probably dead the photo was first published in Egypt and taken by a government photographer working for the local press
+- تاريخ الصورة على صفحة الملف: Photo taken around 1950
+- الترخيص: الملكية العامة المصرية (PD-Egypt)
 - الجهة: ويكيميديا كومنز
+- ملاحظة: صفحة الملف لا تذكر مصدرًا («Unknown source»)، والمؤلف مجهول؛ العبارة أعلاه وصفٌ في حقل المؤلف على الصفحة وليست مصدرًا موثقًا.
 - ملاحظة: استُبدلت صورة سابقة لم تكن بورتريه شخصيًا (لقطة/ملصق) بهذه الصورة، بعد مراجعتها بصريًا.
 
 ## إسماعيل ياسين
