@@ -24,8 +24,8 @@ const artists = A.map(a => ({
   img: IMG['artist:' + a.id]?.u || '',
   works: (a.w || []).slice(0, 24),
 }));
-const songs = S.map(s => ({ id: s.id, ar: s.ar || s.title || '', year: s.year || null, people: (s.people || []).map(p => p.id).slice(0, 6) }));
-const films = F.map(f => ({ id: f.id, ar: f.ar || f.title || '', year: f.year || null, people: (f.people || []).map(p => p.id).slice(0, 12) }));
+const songs = S.map(s => ({ id: s.id, ar: s.ar || s.title || '', year: s.year || null, singer: s.s || '', composer: s.c || '', lyricist: s.l || '', people: (s.people || []).map(p => p.id).slice(0, 6) }));
+const films = F.map(f => ({ id: f.id, ar: f.ar || f.title || '', year: f.year || null, director: f.d || '', people: (f.people || []).map(p => p.id).slice(0, 12) }));
 const out = { builtAt: new Date().toISOString(), artists, songs, films };
 writeFileSync(new URL('../public/archive-index.json', import.meta.url), JSON.stringify(out));
 console.log('archive-index:', artists.length, 'artists,', songs.length, 'songs,', films.length, 'films,', artists.filter(a => a.img).length, 'with portraits');

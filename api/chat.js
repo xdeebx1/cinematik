@@ -59,33 +59,73 @@ async function loadIndex() {
     const r = await fetch(`${base}/archive-index.json`, { cache: 'no-store' });
     if (r.ok) INDEX = await r.json();
   } catch (e) { INDEX = null; }
+  if (!INDEX) {
+    // احتياطي: اقرأ النسخة المرفقة مع البناء (نفس الملف اللي بيتقدّم كأصل ثابت).
+    try {
+      const fs = await import('node:fs/promises');
+      const path = await import('node:path');
+      const p = path.join(process.cwd(), 'public', 'archive-index.json');
+      INDEX = JSON.parse(await fs.readFile(p, 'utf8'));
+    } catch (e) { INDEX = null; }
+  }
   return INDEX;
 }
+
+const STOP = new Set(('مين من في فى على عن ايه إيه هو هي هى كان كانت اللي ده دي يا لو مع ولا بين الفرق اشهر أشهر ' +
+  'افلام أفلام اغاني أغاني عندكم عندك لي لى هات وريني ورينى قولي قول ممكن سؤال حاجه حاجة امتى فين ازاي إزاي ليه كام هما ' +
+  'اللى اللي إيه اية بتاع بتاعة حضرتك لو سمحت').split(/\s+/).filter(Boolean));
+const VERBS = new Set(['لحن','لحّن','غنى','غنّى','غنت','غنوا','كتب','كلمات','الحان','ألحان','ألحانة','غناء','مؤلف','تأليف','اخراج','إخراج','مخرج','تمثيل','بطل','ابطال','أبطال']);
 
 function retrieve(idx, q) {
   if (!idx) return { artists: [], works: [] };
   const nq = norm(q);
-  const words = nq.split(' ').filter(w => w.length >= 3);
-  const scoreArtist = a => {
+  const words = nq.split(' ').filter(w => w.length >= 3 && !STOP.has(w) && !VERBS.has(w));
+  const byName = new Map(idx.artists.map(a => [a.ar, a]));
+  const findPerson = (name) => {
+    const n = norm(name || '');
+    if (!n) return null;
+    return idx.artists.find(a => [a.ar, a.en, ...(a.al || [])].map(norm).includes(n)) || null;
+  };
+
+  // 1) الأعمال: مطابقة العنوان أولًا، لأن سؤال «مين لحّن الأطلال» عن العمل مش عن شخص.
+  const works = [];
+  for (const w of [...(idx.songs || []), ...(idx.films || [])]) {
+    const t = norm(w.ar);
+    if (t.length >= 3 && words.length && nq.includes(t)) works.push(w);
+  }
+  works.splice(3);
+
+  // 2) ناس مذكورين بالاسم في السؤال.
+  const picked = new Map();
+  for (const a of idx.artists) {
     const names = [a.ar, a.en, ...(a.al || [])].map(norm).filter(Boolean);
     let best = 0;
-    for (const n of names) if (nq.includes(n)) best = Math.max(best, 100 + n.length);
-    if (!best) for (const n of names) for (const w of words) if (n.split(' ').includes(w)) best = Math.max(best, 40 + w.length);
-    if (!best) {
-      const t = norm(a.bio + ' ' + a.t);
-      const hit = words.filter(w => t.includes(w)).length;
-      if (hit >= 2) best = hit * 8;
+    for (const n of names) {
+      if (n.length >= 3 && nq.includes(n)) best = Math.max(best, 100 + n.length);
+      else for (const w of words) if (n.split(' ').includes(w)) best = Math.max(best, 40 + w.length);
     }
-    return best;
-  };
-  const artists = idx.artists.map(a => ({ a, s: scoreArtist(a) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s).slice(0, 3).map(x => x.a);
-  const works = [];
-  for (const w of [...idx.films, ...idx.songs]) {
-    const t = norm(w.ar);
-    if (t.length >= 3 && (nq.includes(t) || t.includes(nq))) works.push(w);
-    if (works.length >= 3) break;
+    if (best) picked.set(a.ar, a);
   }
-  return { artists, works };
+
+  // 3) أصحاب العمل المطابق: المغني والملحّن والشاعر (أو المخرج للفيلم).
+  for (const w of works) {
+    for (const name of [w.singer, w.composer, w.lyricist, w.director].filter(Boolean)) {
+      const person = findPerson(name);
+      if (person && !picked.has(person.ar)) picked.set(person.ar, person);
+    }
+  }
+
+  // 4) مفيش أي مطابقة اسم/عمل: دوّر في النبذات، بشرط 3 كلمات مختلفة على الأقل.
+  if (!picked.size && !works.length) {
+    const scored = idx.artists.map(a => {
+      const t = norm((a.bio || '') + ' ' + (a.t || ''));
+      const hits = words.filter(w => t.includes(w)).length;
+      return { a, hits };
+    }).filter(x => x.hits >= 3).sort((x, y) => y.hits - x.hits).slice(0, 2);
+    for (const x of scored) picked.set(x.a.ar, x.a);
+  }
+
+  return { artists: [...picked.values()].slice(0, 4), works };
 }
 
 async function handler(req, res) {
@@ -114,7 +154,7 @@ async function run(req, res) {
   const hasRecords = rec.artists.length > 0 || rec.works.length > 0;
   const fmtArtist = a => `• ${a.ar}${a.en ? ` (${a.en})` : ''} — ${a.y || 'سنوات غير محددة'}${a.bp ? ` — مولده: ${a.bp}` : ''}\n  ${a.t}\n  وقائع من سيرته (للاستخدام كسياق، مش للنسخ): ${String(a.bio || '').slice(0, 900)}\n  عنده بطاقة في الأرشيف: ${a.img ? 'نعم' : 'لا'}`;
   const archiveBlock = hasRecords
-    ? `وقائع من أرشيف سينماتيك لها علاقة بالسؤال (سياق للفهم، والإجابة منك):\n${rec.artists.map(fmtArtist).join('\n')}\n${rec.works.map(w => `• ${w.ar}${w.year ? ` (${w.year})` : ''}`).join('\n')}`
+    ? `وقائع من أرشيف سينماتيك لها علاقة بالسؤال (سياق للفهم، والإجابة منك):\n${rec.artists.map(fmtArtist).join('\n')}\n${rec.works.map(w => `• ${w.ar}${w.year ? ` (${w.year})` : ''}${w.singer ? ` — غناء: ${w.singer}` : ''}${w.composer ? ` — تلحين: ${w.composer}` : ''}${w.lyricist ? ` — كلمات: ${w.lyricist}` : ''}${w.director ? ` — إخراج: ${w.director}` : ''}`).join('\n')}`
     : `مفيش وقائع مطابقة في الأرشيف. جاوب من معرفتك العامة عادي، وبلا أي تنبيه عن الأرشيف.`;
 
   const userText = `${archiveBlock}\n\n${historyText ? `سياق الحوار السابق:\n${historyText}\n\n` : ''}سؤال الزائر: ${q}`;
