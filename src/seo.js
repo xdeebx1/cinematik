@@ -7,8 +7,9 @@ const AM = Object.fromEntries(A.map(x => [x.id, x]));
 const FM = Object.fromEntries(F.map(x => [x.id, x]));
 const PM = Object.fromEntries(P.map(x => [x.id, x]));
 const SM = Object.fromEntries(S.map(x => [x.id, x]));
-const LABELS = { artists: 'الوجوه', faces: 'الوجوه', map: 'خريطة العلاقات', works: 'الأعمال', timeline: 'العصور', search: 'بحث', about: 'عن الأرشيف', sources: 'المراجع والتراخيص' };
+const LABELS = { hakawati: 'حكواتي', artists: 'الوجوه', faces: 'الوجوه', map: 'خريطة العلاقات', works: 'الأعمال', timeline: 'العصور', search: 'بحث', about: 'عن الأرشيف', sources: 'المراجع والتراخيص' };
 const LIST_DESC = {
+  hakawati: 'حكواتي: مساعد أرشيف سينماتيك — اسأل عن أي فنان أو فيلم أو أغنية.',
   faces: 'شبكة الوجوه: كل صورة في الأرشيف، مع إطار باسم من لا صورة له.',
   map: 'خريطة العلاقات: من اشترك في العمل مع من، في الأرشيف كله.',
   artists: 'فهرس فناني العصر الذهبي: مغنون وممثلون ومخرجون وملحّنون، كل اسم بأعماله وسنواته.',

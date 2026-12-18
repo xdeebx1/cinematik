@@ -237,7 +237,7 @@ function useChat(getImage) {
     setStreaming(true);
     try {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 9000);
+      const t = setTimeout(() => ctrl.abort(), 30000);
       const r = await fetch('/api/chat', {
         method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal,
         body: JSON.stringify({ q, archive: archiveFor(q, ctx.current), history: msgs.slice(-4).map(m => ({ role: m.who === 'me' ? 'user' : 'bot', text: m.text })) }),
