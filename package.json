@@ -3,8 +3,10 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "prebuild": "node scripts/sitemap.mjs",
-    "predev": "node scripts/sitemap.mjs"
+    "prebuild": "node scripts/audio-manifest.mjs && node scripts/check-audio.mjs && node scripts/archive-index.mjs",
+    "predev": "node scripts/sitemap.mjs",
+    "audio:manifest": "node scripts/audio-manifest.mjs",
+    "audio:check": "node scripts/check-audio.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",

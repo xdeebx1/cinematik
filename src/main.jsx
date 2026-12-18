@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
 import { metaFor, SITE as SITE_URL } from './seo';
 import { currentPath, parse, navigate, installLinkHandler } from './router';
-import { narrationAudio } from './audio';
+import { narrationAudio, songAudio } from './audio';
 import Hakawati, { HakawatiPage } from './hakawati';
 import './styles.css';
 import { collaboratorsOf, worksOf, workMeta, searchAll, decadeBuckets, decadeOf, workTypesOf, birthYear, ensureRegistry, stats } from './relations';
@@ -719,10 +719,11 @@ function AudioPlayer({ src, title, onPlayingChange, resumeKey, showVolume = fals
 }
 
 function SpotifyEmbed({ record = {}, title = '', spotifyUrl = '', compact = false, onPlayingChange }) {
-  if (record.audioUrl) {
+  const songSrc = songAudio(record.id);
+  if (songSrc) {
     return <div className="spotify-player">
       {!compact && <h2>استماع</h2>}
-      <AudioPlayer src={record.audioUrl} title={title} onPlayingChange={onPlayingChange} />
+      <AudioPlayer src={songSrc} title={title} onPlayingChange={onPlayingChange} />
     </div>;
   }
   const trackId = spotifyTrackId(record, spotifyUrl);

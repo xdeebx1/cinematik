@@ -1,152 +1,19 @@
-// ملفات الصوت المستضافة على الموقع نفسه. مفتاح الخريطة هو معرّف الأغنية.
-// u: المسار، d: المدة بالثواني، b: حجم الملف بالبايت.
-// الأغاني تُخدَم من GitHub Release (audio-v1) بدل مجلد public/audio في المستودع.
-// المسار الأصلي محفوظ في u، والرابط الكامل يُبنى هنا مرة واحدة.
-export const AUDIO_RELEASE = "https://github.com/xdeebx1/cinematik/releases/download/audio-v1/";
-export const localAudio = {
-  "ana-ahwa": { u: "/audio/ana-ahwa.mp3", d: 287, b: 4591280 },
-  "sig-asmahan-1": { u: "/audio/sig-asmahan-1.mp3", d: 397, b: 6349217 },
-  "alayk-salat-allah": { u: "/audio/alayk-salat-allah.mp3", d: 375, b: 6006908 },
-  "sig-asmahan-2": { u: "/audio/sig-asmahan-2.mp3", d: 666, b: 10656704 },
-  "ya-habibi-taala-elhaani": { u: "/audio/ya-habibi-taala-elhaani.mp3", d: 332, b: 5318111 },
-  "ya-touyour": { u: "/audio/ya-touyour.mp3", d: 406, b: 6496756 },
-  "alf": { u: "/audio/alf.mp3", d: 2315, b: 37034150 },
-  "enta": { u: "/audio/enta.mp3", d: 2324, b: 37192974 },
-  "atlal": { u: "/audio/atlal.mp3", d: 2624, b: 41979024 },
-  "rubaiyat": { u: "/audio/rubaiyat.mp3", d: 2743, b: 43881574 },
-  "sig-imam-1": { u: "/audio/sig-imam-1.mp3", d: 305, b: 4874657 },
-  "sig-imam-2": { u: "/audio/sig-imam-2.mp3", d: 237, b: 3798412 },
-  "sig-imam-4": { u: "/audio/sig-imam-4.mp3", d: 284, b: 4541543 },
-  "sig-soad-1": { u: "/audio/sig-soad-1.mp3", d: 407, b: 6518490 },
-  "sig-soad-5": { u: "/audio/sig-soad-5.mp3", d: 471, b: 7537474 },
-  "sig-soad-4": { u: "/audio/sig-soad-4.mp3", d: 300, b: 4807783 },
-  "sig-soad-3": { u: "/audio/sig-soad-3.mp3", d: 442, b: 7065181 },
-  "sig-soadmohamed-2": { u: "/audio/sig-soadmohamed-2.mp3", d: 1181, b: 9450683 },
-  "sig-soadmohamed-4": { u: "/audio/sig-soadmohamed-4.mp3", d: 152, b: 2425416 },
-  "sig-soadmohamed-3": { u: "/audio/sig-soadmohamed-3.mp3", d: 721, b: 4326556 },
-  "sig-soadmohamed-6": { u: "/audio/sig-soadmohamed-6.mp3", d: 257, b: 4113553 },
-  "sig-mekawy-1": { u: "/audio/sig-mekawy-1.mp3", d: 336, b: 5377879 },
-  "sig-mekawy-6": { u: "/audio/sig-mekawy-6.mp3", d: 908, b: 1816896 },
-  "in-rah-menak-ya-ain": { u: "/audio/in-rah-menak-ya-ain.mp3", d: 274, b: 4388152 },
-  "asmarani-el-loon": { u: "/audio/asmarani-el-loon.mp3", d: 346, b: 5542137 },
-  "sig-shadia-2": { u: "/audio/sig-shadia-2.mp3", d: 334, b: 5346532 },
-  "ya-habibty-ya-masr": { u: "/audio/ya-habibty-ya-masr.mp3", d: 348, b: 5573902 },
-  "sig-sabah-6": { u: "/audio/sig-sabah-6.mp3", d: 392, b: 6276492 },
-  "zi-el-asal": { u: "/audio/zi-el-asal.mp3", d: 512, b: 8186147 },
-  "saat-saat": { u: "/audio/saat-saat.mp3", d: 744, b: 11905566 },
-  "sig-sabah-2": { u: "/audio/sig-sabah-2.mp3", d: 367, b: 5865220 },
-  "sig-sabah-4": { u: "/audio/sig-sabah-4.mp3", d: 724, b: 11584991 },
-  "yana-yana": { u: "/audio/yana-yana.mp3", d: 307, b: 4913527 },
-  "sig-aidaelshaer-2": { u: "/audio/sig-aidaelshaer-2.mp3", d: 230, b: 3681801 },
-  "sig-aidaelshaer-4": { u: "/audio/sig-aidaelshaer-4.mp3", d: 218, b: 3491212 },
-  "sig-aidaelshaer-6": { u: "/audio/sig-aidaelshaer-6.mp3", d: 315, b: 5033481 },
-  "sig-aidaelshaer-1": { u: "/audio/sig-aidaelshaer-1.mp3", d: 230, b: 3681801 },
-  "sig-aidaelshaer-3": { u: "/audio/sig-aidaelshaer-3.mp3", d: 206, b: 3292681 },
-  "ahwak": { u: "/audio/ahwak.mp3", d: 306, b: 4901406 },
-  "sig-halim-6": { u: "/audio/sig-halim-6.mp3", d: 549, b: 8783411 },
-  "gana-el-hawa": { u: "/audio/gana-el-hawa.mp3", d: 744, b: 11900551 },
-  "ala-hasab-wedad": { u: "/audio/ala-hasab-wedad.mp3", d: 638, b: 10213668 },
-  "sig-halim-2": { u: "/audio/sig-halim-2.mp3", d: 424, b: 6780551 },
-  "qariat": { u: "/audio/qariat.mp3", d: 3437, b: 54994650 },
-  "sig-fayza-2": { u: "/audio/sig-fayza-2.mp3", d: 718, b: 11483845 },
-  "sig-fayza-4": { u: "/audio/sig-fayza-4.mp3", d: 394, b: 6299479 },
-  "sig-fayza-6": { u: "/audio/sig-fayza-6.mp3", d: 375, b: 5993951 },
-  "sig-fathia-3": { u: "/audio/sig-fathia-3.mp3", d: 427, b: 3417406 },
-  "sig-fathia-1": { u: "/audio/sig-fathia-1.mp3", d: 1202, b: 9619748 },
-  "sig-fathia-2": { u: "/audio/sig-fathia-2.mp3", d: 362, b: 2898066 },
-  "sig-farid-2": { u: "/audio/sig-farid-2.mp3", d: 3324, b: 53180747 },
-  "sig-farid-1": { u: "/audio/sig-farid-1.mp3", d: 3536, b: 56580845 },
-  "hebbina-hebbina": { u: "/audio/hebbina-hebbina.mp3", d: 455, b: 7283773 },
-  "kalby-we-moftaho": { u: "/audio/kalby-we-moftaho.mp3", d: 345, b: 5518314 },
-  "ya-habaybi-ya-ghaybin": { u: "/audio/ya-habaybi-ya-ghaybin.mp3", d: 1724, b: 27589066 },
-  "sig-farid-3": { u: "/audio/sig-farid-3.mp3", d: 242, b: 3865285 },
-  "sig-karem-3": { u: "/audio/sig-karem-3.mp3", d: 683, b: 10928795 },
-  "sig-karem-6": { u: "/audio/sig-karem-6.mp3", d: 230, b: 3678039 },
-  "sig-karem-2": { u: "/audio/sig-karem-2.mp3", d: 330, b: 5276315 },
-  "sig-karem-1": { u: "/audio/sig-karem-1.mp3", d: 332, b: 5313096 },
-  "sig-karem-5": { u: "/audio/sig-karem-5.mp3", d: 375, b: 1125877 },
-  "sig-laila-1": { u: "/audio/sig-laila-1.mp3", d: 158, b: 2533667 },
-  "sig-laila-2": { u: "/audio/sig-laila-2.mp3", d: 271, b: 4337579 },
-  "otlob-enaya": { u: "/audio/otlob-enaya.mp3", d: 245, b: 3917948 },
-  "malich-amal": { u: "/audio/malich-amal.mp3", d: 625, b: 9998418 },
-  "sig-moharam-2": { u: "/audio/sig-moharam-2.mp3", d: 256, b: 4091819 },
-  "sig-moharam-3": { u: "/audio/sig-moharam-3.mp3", d: 484, b: 7749380 },
-  "sig-moharam-1": { u: "/audio/sig-moharam-1.mp3", d: 618, b: 2473142 },
-  "sig-wahab-1": { u: "/audio/sig-wahab-1.mp3", d: 540, b: 8640888 },
-  "sig-wahab-5": { u: "/audio/sig-wahab-5.mp3", d: 378, b: 6052048 },
-  "emta-el-zaman": { u: "/audio/emta-el-zaman.mp3", d: 354, b: 5662092 },
-  "kol-dah-kan-leih": { u: "/audio/kol-dah-kan-leih.mp3", d: 2304, b: 13826808 },
-  "la-mosh-ana-ely-abky": { u: "/audio/la-mosh-ana-ely-abky.mp3", d: 522, b: 8356674 },
-  "sig-wahab-2": { u: "/audio/sig-wahab-2.mp3", d: 398, b: 6368443 },
-  "sig-fawzi-3": { u: "/audio/sig-fawzi-3.mp3", d: 452, b: 7240306 },
-  "sig-fawzi-1": { u: "/audio/sig-fawzi-1.mp3", d: 415, b: 6642624 },
-  "sig-fawzi-2": { u: "/audio/sig-fawzi-2.mp3", d: 298, b: 4768495 },
-  "sig-fawzi-5": { u: "/audio/sig-fawzi-5.mp3", d: 345, b: 5528763 },
-  "sig-shokoko-1": { u: "/audio/sig-shokoko-1.mp3", d: 185, b: 2961657 },
-  "sig-mounira-1": { u: "/audio/sig-mounira-1.mp3", d: 403, b: 1613609 },
-  "sig-mounira-3": { u: "/audio/sig-mounira-3.mp3", d: 378, b: 1511313 },
-  "sig-mounira-6": { u: "/audio/sig-mounira-6.mp3", d: 227, b: 3637497 },
-  "sig-mounira-4": { u: "/audio/sig-mounira-4.mp3", d: 352, b: 4219924 },
-  "sig-mounira-2": { u: "/audio/sig-mounira-2.mp3", d: 372, b: 1115349 },
-  "sig-nagat-2": { u: "/audio/sig-nagat-2.mp3", d: 1176, b: 18817775 },
-  "sig-nagat-1": { u: "/audio/sig-nagat-1.mp3", d: 499, b: 7980093 },
-  "sig-nagat-3": { u: "/audio/sig-nagat-3.mp3", d: 566, b: 9063861 },
-  "sig-najah-1": { u: "/audio/sig-najah-1.mp3", d: 358, b: 5733981 },
-  "sig-najah-5": { u: "/audio/sig-najah-5.mp3", d: 520, b: 2082037 },
-  "sig-najah-6": { u: "/audio/sig-najah-6.mp3", d: 346, b: 5532942 },
-  "sig-najah-3": { u: "/audio/sig-najah-3.mp3", d: 278, b: 4447084 },
-  "sig-huda-1": { u: "/audio/sig-huda-1.mp3", d: 924, b: 3695908 },
-  "sig-huda-2": { u: "/audio/sig-huda-2.mp3", d: 660, b: 1320384 },
-  "batwanes-beek": { u: "/audio/batwanes-beek.mp3", d: 873, b: 13936140 },
-  "sig-warda-3": { u: "/audio/sig-warda-3.mp3", d: 3588, b: 57410494 },
-  "sig-warda-2": { u: "/audio/sig-warda-2.mp3", d: 1097, b: 17556480 },
-  "sig-warda-1": { u: "/audio/sig-warda-1.mp3", d: 3442, b: 55072808 },
-  "nar-el-ghera": { u: "/audio/nar-el-ghera.mp3", d: 391, b: 6244575 },
-  "ya-mesafer-wahdak": { u: "/audio/ya-mesafer-wahdak.mp3", d: 666, b: 10650852 },
-};
+import manifest from "./audio-manifest.generated.js";
 
-// تعليق صوتي لسيرة الفنان: مفتاح الخريطة هو معرّف الفنان.
-// u: المسار، d: المدة بالثواني، b: حجم الملف بالبايت.
-for (const key of Object.keys(localAudio)) {
-  localAudio[key].u = AUDIO_RELEASE + localAudio[key].u.replace(/^\/audio\//, "");
-}
+// كل الصوت يُخدَم من مستودع الوسائط الخاص بنا عبر jsDelivr:
+// نوع المحتوى الصحيح، وبلا ترويسة attachment، فتعمل على iOS.
+export const MEDIA_BASE = "https://cdn.jsdelivr.net/gh/xdeebx1/cinematik@media/";
+export const audioManifest = manifest;
 
-// التعليقات الصوتية تُخدَم من GitHub Release (narration-v1)، واسم كل ملف <id>-narration-64k.mp3.
-// أي معرّف في هذه القائمة يحصل على مشغّل تلقائيًا، أيًّا كان الطرف الذي أنتج الملف.
-export const NARRATION_RELEASE = "https://github.com/xdeebx1/cinematik/releases/download/narration-v1/";
-export const narrationIds = [
-  "abbasbalidi", "abbasfares", "abdelazimmohamed", "abdelazizmahmoud", "abdelfattahmostafa", "abdelghanisayed", "abdelmotaleb", "abdelrahmanelabnoudi",
-  "abdelwahabmohamed", "abdulghanikamar", "abdullahfarghaly", "abdullahghaith", "abouelilamohamed", "abubakr", "abuzahra", "adelaadham",
-  "adelmaamoun", "adlelemam", "ahmedabdelkader", "ahmedbadir", "ahmedbadrakhan", "ahmedkamelmorsi", "ahmedramzy", "ahmedsalem",
-  "ahmedshafikkamel", "ahmedsodky", "ahmedzaki", "aidaelshaer", "alia", "alibadrakhan", "aliismail", "alimahmoudtaha",
-  "amin", "amina", "aminasherif", "aqilarateb", "asmahan", "atefsalem", "aziza", "azizahilmy",
-  "badiaasadek", "badie", "badrlama", "bahiga", "baligh", "bashara", "bayram", "bousi",
-  "chahine", "daoudhosny", "eldeif", "elsayedbeder", "emad", "estefan", "ezz", "ezzat",
-  "farid", "faridshawqi", "faten", "fathia", "fathyqora", "fatin", "fatmarushdi", "fawzi",
-  "faydakamel", "fayza", "ferdos", "fouadhadad", "fouadnagm", "fritzkramp", "galalsharqawy", "gamalmadkour",
-  "gamel", "georges", "habrouk", "hady", "hamdyghaith", "hanymotawa", "hassanfayek", "hassanmostafa",
-  "hassanyoussef", "helmybaker", "helmyrafla", "hind", "horreya", "hossameldinmostafa", "husseinfahmy", "husseinfawzi",
-  "husseingonaid", "husseinkamal", "husseinsayed", "ibrahimhamouda", "ibrahimlama", "imam", "ismail", "jahin",
-  "kahlawy", "kamalshennawy", "kamelkhalai", "kamelsheikh", "kamelshennawy2", "kandil", "karem", "karim",
-  "karima", "kasri", "laila", "lailafawzy", "lailanazmy", "lailataher", "lobna", "maamounshennawy",
-  "madiha", "madihakamel", "magda", "magdakhatib", "mahasabry", "mahmoudabdelaziz", "mahmoudelgendy", "mahmoudhassanismail",
-  "mahmoudmorsy", "mahmoudsharif", "mahmoudyassin", "mahmoudzulfikar", "marimounib", "mary", "mazhar", "meligy",
-  "mervat", "mimishakib", "mohamedawad", "mohamedhamza", "mohamedreda", "mohamedroshdy", "mohamedsabry", "mohamedsultan",
-  "mohandes", "moharam", "monemibrahim", "monir", "mougy", "mounira", "mursi", "nabiela",
-  "nabulsi", "nadiaelgendy", "nadiashokry", "nagdyhafez", "naglaa", "nagridi", "nahed", "nahedgabr",
-  "naima", "najah", "naji", "nawira", "nazek", "nazim", "nemat", "niazi",
-  "nour", "nouraldemerdash", "nouralhoda", "omar", "omarhariri", "qabbani", "qasabgi", "ragaaabdo",
-  "rami", "raqia", "rihani", "riyadkasabgi", "saadarafa", "saadardash", "saidsaleh", "saidtarabik",
-  "salahabdelsabour", "salahkabil", "salahmansour", "salahsaadany", "salehabdelhay", "salehgawdat", "samia", "samigohar",
-  "samiha", "samira", "samirasfouri", "samirghanem", "samirsabry", "samirwalidin", "sanaa", "sayeddarwish",
-  "sayedesmail", "sayedshehab", "sayedzayan", "shadi", "shafiknour", "shahrazad", "shams", "shoukry",
-  "shwikar", "soad", "soadmekawy", "soheirbabli", "soheirramzy", "sunbati", "tahia", "tawfik",
-  "tawil", "togo", "umm", "wagdi", "wahab", "wahbi", "warda", "widahamdi",
-  "yahyashahin", "younes", "yousseffakhr", "yousseffrances", "youssefshaban", "zahraelola", "zakaria", "zakimurad",
-  "zakitalimat", "zeinabsidki", "zouzounabil", "zubaida",
-];
-export const narrationAudio = {
-  ...Object.fromEntries(narrationIds.map(id => [id, { u: `${NARRATION_RELEASE}${id}-narration-64k.mp3` }])),
-  // حليم لسه على الملف المحلي لحد ما تعليقه يطلع في الإصدار.
-  halim: { u: "/audio/narration-halim.mp3", d: 275, b: 3299661 },
-};
+export const AUDIO_RELEASE = MEDIA_BASE + "songs/";
+export const localAudio = Object.fromEntries(
+  Object.entries(manifest.songs || {}).map(([id, v]) => [id, { u: `${MEDIA_BASE}songs/${id}.mp3`, d: v.duration, b: v.bytes }])
+);
+
+export const songAudio = (id) => (manifest.songs && manifest.songs[id] ? `${MEDIA_BASE}songs/${id}.mp3` : null);
+
+export const NARRATION_RELEASE = MEDIA_BASE + "narration/";
+export const narrationIds = Object.keys(manifest.narration || {});
+export const narrationAudio = Object.fromEntries(
+  Object.entries(manifest.narration || {}).map(([id, v]) => [id, { u: `${MEDIA_BASE}narration/${id}.mp3`, d: v.duration, b: v.bytes }])
+);
