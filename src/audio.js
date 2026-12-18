@@ -1,5 +1,8 @@
 // ملفات الصوت المستضافة على الموقع نفسه. مفتاح الخريطة هو معرّف الأغنية.
 // u: المسار، d: المدة بالثواني، b: حجم الملف بالبايت.
+// الأغاني تُخدَم من GitHub Release (audio-v1) بدل مجلد public/audio في المستودع.
+// المسار الأصلي محفوظ في u، والرابط الكامل يُبنى هنا مرة واحدة.
+export const AUDIO_RELEASE = "https://github.com/xdeebx1/cinematik/releases/download/audio-v1/";
 export const localAudio = {
   "ana-ahwa": { u: "/audio/ana-ahwa.mp3", d: 287, b: 4591280 },
   "sig-asmahan-1": { u: "/audio/sig-asmahan-1.mp3", d: 397, b: 6349217 },
@@ -104,6 +107,10 @@ export const localAudio = {
 
 // تعليق صوتي لسيرة الفنان: مفتاح الخريطة هو معرّف الفنان.
 // u: المسار، d: المدة بالثواني، b: حجم الملف بالبايت.
+for (const key of Object.keys(localAudio)) {
+  localAudio[key].u = AUDIO_RELEASE + localAudio[key].u.replace(/^\/audio\//, "");
+}
+
 export const narrationAudio = {
   halim: { u: "/audio/narration-halim.mp3", d: 275, b: 3299661 },
 };
