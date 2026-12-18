@@ -110,3 +110,19 @@
   .hk-thread{max-height:none;min-height:56vh;padding:.85rem;border-inline:0;border-radius:0}
   .hk-page .hk-head-wrap{display:none}
 }
+
+/* صفحة حكواتي: شاشة ثابتة، الخيط وحده هو اللي بيتحرك */
+html.hk-lock, html.hk-lock body{height:100%;overflow:hidden}
+.hk-page{height:calc(100dvh - var(--hk-bar,64px));display:flex;flex-direction:column;
+  padding-bottom:0;margin:0 auto;max-width:52rem}
+.hk-page .head{flex:0 0 auto;margin-bottom:.6rem}
+.hk-page .head .lede{margin-bottom:0}
+.hk-thread{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+.hk-composer{flex:0 0 auto;position:static;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom,0px))}
+@media (max-width:520px){
+  .hk-page{height:calc(100dvh - var(--hk-bar,56px));padding:0 .9rem}
+  .hk-page .head{padding:.6rem 0 .4rem}
+  .hk-page .head h1{font-size:1.8rem}
+  .hk-page .head .lede{font-size:.92rem}
+  .hk-thread{border:1px solid var(--brass)}
+}
