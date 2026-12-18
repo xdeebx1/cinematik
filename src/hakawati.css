@@ -113,14 +113,17 @@
 
 /* صفحة حكواتي: شاشة ثابتة، الخيط وحده هو اللي بيتحرك */
 html.hk-lock, html.hk-lock body{height:100%;overflow:hidden}
-.hk-page{height:calc(100dvh - var(--hk-bar,64px));display:flex;flex-direction:column;
-  padding-bottom:0;margin:0 auto;max-width:52rem}
+/* زر الفتح مش لازم يظهر جوه صفحة حكواتي نفسها */
+html.hk-lock .hk-launch{display:none}
+.hk-page{position:fixed;top:var(--hk-bar,64px);left:0;right:0;bottom:0;
+  height:auto;display:flex;flex-direction:column;padding-bottom:0;margin:0 auto;max-width:52rem;
+  background:var(--paper)}
 .hk-page .head{flex:0 0 auto;margin-bottom:.6rem}
 .hk-page .head .lede{margin-bottom:0}
 .hk-thread{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
 .hk-composer{flex:0 0 auto;position:static;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom,0px))}
 @media (max-width:520px){
-  .hk-page{height:calc(100dvh - var(--hk-bar,56px));padding:0 .9rem}
+  .hk-page{top:var(--hk-bar,56px);padding:0 .9rem}
   .hk-page .head{padding:.6rem 0 .4rem}
   .hk-page .head h1{font-size:1.8rem}
   .hk-page .head .lede{font-size:.92rem}
