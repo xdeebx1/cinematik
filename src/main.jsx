@@ -340,17 +340,61 @@ function PrevNext({ items, i, type }) {
   </p>;
 }
 
-function ShareAndTail({ related = [], items, i, type }) {
-  const share = async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: document.title, url: location.href }); } catch {}
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(location.href);
+function ShareAndTail({ related = [], items, i, type, title }) {
+  const [open, setOpen] = useState(false);
+  const [note, setNote] = useState('');
+  const [native, setNative] = useState(false);
+  const box = useRef(null);
+  useEffect(() => { setNative(typeof navigator !== 'undefined' && typeof navigator.share === 'function'); }, []);
+  useEffect(() => {
+    if (!open) return;
+    const outside = e => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
+    const esc = e => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', outside);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', outside); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const pageUrl = () => (typeof location === 'undefined' ? '' : location.origin + location.pathname);
+  const pageName = title || (typeof document === 'undefined' ? '' : document.title.replace(/\s+—\s+سينماتيك$/, ''));
+  const shareText = `${pageName} — سينماتيك`;
+  const nets = [
+    ['واتساب', `https://wa.me/?text=${encodeURIComponent(`${shareText} ${pageUrl()}`)}`],
+    ['فيسبوك', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl())}`],
+    ['تيليجرام', `https://t.me/share/url?url=${encodeURIComponent(pageUrl())}&text=${encodeURIComponent(shareText)}`],
+    ['إكس', `https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl())}&text=${encodeURIComponent(shareText)}`]
+  ];
+  const copy = async () => {
+    const u = pageUrl();
+    let ok = true;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(u);
+      else throw new Error('no clipboard');
+    } catch {
+      try {
+        const t = document.createElement('textarea');
+        t.value = u; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.top = '-1000px';
+        document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove();
+      } catch { ok = false; }
     }
+    setNote(ok ? 'تم نسخ الرابط' : 'لم يتم النسخ — انسخ العنوان من شريط المتصفح');
+    setTimeout(() => setNote(''), 3200);
+  };
+  const nativeShare = async () => {
+    try { await navigator.share({ title: shareText, text: shareText, url: pageUrl() }); setOpen(false); } catch {}
   };
   return <>
     {related.length > 0 && <div className="sec"><h2>قد يهمك أيضًا</h2><p>{related.map((x, n) => <React.Fragment key={x[0]}>{n ? ' · ' : ''}<a href={x[0]}>{x[1]}</a></React.Fragment>)}</p></div>}
-    <p className="share"><button className="sh" type="button" onClick={share}>مشاركة الصفحة</button></p>
+    <div className="share" ref={box}>
+      <button className="sh shbtn" type="button" aria-expanded={open} aria-controls="sharebox" onClick={() => setOpen(v => !v)}>مشاركة الصفحة</button>
+      {open && <div className="shbox" id="sharebox">
+        {native && <button className="shnative" type="button" onClick={nativeShare}>مشاركة عبر جهازك…</button>}
+        <ul className="shlist">
+          {nets.map(([label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{label}</a></li>)}
+          <li><button type="button" onClick={copy}>نسخ الرابط</button></li>
+        </ul>
+        <p className="shnote" role="status" aria-live="polite">{note}</p>
+      </div>}
+    </div>
     <PrevNext items={items} i={i} type={type} />
   </>;
 }
@@ -730,7 +774,7 @@ function Artist({ id }) {
       {moreWorks.length > 0 && <div className="sec"><h2>أعمال موثقة أخرى</h2><p className="note">{ar(moreWorks.length)} عملًا موثقًا من ويكي بيانات وويكيبيديا، خارج ما هو مفصّل أعلاه.</p><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th><th>المصدر</th></tr></thead><tbody>{moreWorks.map(w => <tr key={w.id}><td>{yearLabel(w.y)}</td><td>{w.ar}</td><td>{w.t}</td><td>{w.cr.filter(c => c[0] === a.id).map(c => c[1]).join(' + ')}</td><td>{w.src ? <a href={w.src[0] === 'Q' ? `https://www.wikidata.org/wiki/${w.src}` : w.src} target="_blank" rel="noreferrer">المصدر ↗</a> : '—'}</td></tr>)}</tbody></table></div></div>}
 
       {linkedSongs.length > 0 && <ArtistPreviews artist={a} songs={linkedSongs} />}
-    </div></article><ShareAndTail related={related} items={AR} i={AR.indexOf(a)} type="artist" /></section>;
+    </div></article><ShareAndTail related={related} items={AR} i={AR.indexOf(a)} type="artist" title={a.ar} /></section>;
 }
 
 function Film({ id }) {
@@ -746,7 +790,7 @@ function Film({ id }) {
       <Crew workKey={`f:${f.id}`} />
       {f.summary && <div className="sec"><h2>نبذة</h2><p>{f.summary}</p></div>}
       {samePlay && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك مسرحية بالعنوان نفسه: <a href={`/play/${samePlay.id}`}>«{samePlay.ar}» ({ar(samePlay.y)})</a>، من إخراج <LinkName name={samePlay.d} />.</p></div>}
-    </div></article><ShareAndTail related={related} items={F} i={i} type="film" /></section>;
+    </div></article><ShareAndTail related={related} items={F} i={i} type="film" title={f.ar} /></section>;
 }
 
 function Play({ id }) {
@@ -764,7 +808,7 @@ function Play({ id }) {
       {p.summary && <div className="sec"><h2>نبذة</h2><p>{p.summary}</p></div>}
       {cast.length > 0 && <div className="sec"><h2>من طاقمها</h2><p>{cast.map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</p></div>}
       {sameFilm && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك فيلم بالعنوان نفسه: <a href={`/film/${sameFilm.id}`}>«{sameFilm.ar}» ({ar(sameFilm.y)})</a>، وهو عمل مستقل بطاقم مختلف وليس تصويرًا لهذه المسرحية.</p></div>}
-    </div></article><ShareAndTail related={related} items={P} i={i} type="play" /></section>;
+    </div></article><ShareAndTail related={related} items={P} i={i} type="play" title={p.ar} /></section>;
 }
 
 function Song({ id }) {
@@ -788,7 +832,7 @@ function Song({ id }) {
       <Crew workKey={`s:${s.id}`} />
       {s.summary && <section className="sec"><h2>نبذة</h2><p>{s.summary}</p></section>}
       {s.lyrics && <section className="sec lyrics-section"><h2>كلمات الأغنية</h2><div className="lyrics-text" lang="ar" dir="rtl">{(Array.isArray(s.lyrics) ? s.lyrics : s.lyrics.split('\n')).filter(line => line.trim()).map((line, index) => <p key={index}>{line}</p>)}</div></section>}
-    <ShareAndTail related={related} items={S} i={i} type="song" /></section>;
+    <ShareAndTail related={related} items={S} i={i} type="song" title={s.ar} /></section>;
 }
 
 function Works({ filter = 'all' }) {
