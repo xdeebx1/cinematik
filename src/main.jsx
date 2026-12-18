@@ -760,28 +760,19 @@ function ArtistPreviews({ artist, songs }) {
   </div>;
 }
 
-function BioCard({ artist }) {
-  const rec = narrationAudio[artist.id];
-  return <section className="biocard" id="bio" aria-labelledby="bio-title">
+function PaperCard({ id, title, head, tabs, children }) {
+  return <section className="biocard" id={id}>
     <div className="tape tape-a" aria-hidden="true"></div>
     <div className="tape tape-b" aria-hidden="true"></div>
     <div className="biocard-head">
       <span>سينماتيك · بطاقة فنان</span>
-      <span>سيرة مسموعة · {formatAudioTime(rec.d)}</span>
+      <span>{head}</span>
     </div>
     <div className="biocard-body">
-      <h2 className="biocard-title" id="bio-title">{artist.ar}</h2>
-      {artist.bio && artist.bio.map((p, n) => <p key={n}>{p}</p>)}
-      <div className="biocard-audio" id="narration">
-        <p className="biocard-audio-label">التعليق الصوتي · بصوت راوٍ</p>
-        <AudioPlayer src={rec.u} title={`سيرة ${artist.ar}`} resumeKey={artist.id} showVolume preload="metadata" />
-      </div>
+      <h2 className="biocard-title">{title}</h2>
+      {children}
     </div>
-    <nav className="biocard-tabs" aria-label="أقسام البطاقة">
-      <a href="#bio"><b>١</b><span>السيرة</span></a>
-      <a href="#narration"><b>٢</b><span>التعليق الصوتي</span></a>
-      <a href="/works"><b>٣</b><span>الأعمال</span></a>
-    </nav>
+    {tabs}
     <div className="biocard-foot">
       <span>سينماتيك · أرشيف الغناء والسينما</span>
       <span>EGYPTIAN GOLDEN AGE</span>
@@ -819,6 +810,7 @@ function Artist({ id }) {
   const filmWorks = works.filter(w => w.kind === 'فيلم');
   const playWorks = works.filter(w => w.kind === 'مسرحية');
   const nonFilmWorks = works.filter(w => w.kind !== 'فيلم' && w.kind !== 'مسرحية');
+  const hasWorks = filmWorks.length > 0 || playWorks.length > 0 || nonFilmWorks.length > 0 || moreWorks.length > 0 || a.r.includes('act');
   const curated = new Set(works.map(w => nz(w.title)));
   const moreWorks = (wIndex || []).filter(w => w.cr.some(c => c[0] === a.id) && !curated.has(nz(w.ar))).sort((x, y) => (x.y == null ? 9999 : x.y) - (y.y == null ? 9999 : y.y));
   return <section className="view"><Crumb section="/artists" title="الوجوه" current={a.ar} />
@@ -832,23 +824,34 @@ function Artist({ id }) {
         {a.deathPlace && <div><dt>مكان الوفاة</dt><dd>{a.deathPlace}</dd></div>}
         <div><dt>المجال</dt><dd>{a.r.map(x => K[x]).join(' · ')}</dd></div>
       </dl>
-      {!narrationAudio[a.id] && a.bio && <div className="sec"><h2>السيرة</h2>{a.bio.map((p,n) => <p key={n}>{p}</p>)}</div>}
     </div>
-    {narrationAudio[a.id] && <div className="biocard-row"><BioCard artist={a} /></div>}
-    <div className="profile-text profile-rest">
+    <div className="artist-flow">
+      <PaperCard id="bio" title={a.ar} head="سيرة مكتوبة" tabs={<nav className="biocard-tabs" aria-label="أقسام البطاقة">
+        <a href="#bio"><b>١</b><span>السيرة</span></a>
+        {narrationAudio[a.id] && <a href="#narration"><b>٢</b><span>التعليق الصوتي</span></a>}
+        {hasWorks && <a href="#works"><b>٣</b><span>الأعمال</span></a>}
+      </nav>}>
+        {a.bio ? a.bio.map((p, n) => <p key={n}>{p}</p>) : <p className="note">لم تُضف السيرة بعد.</p>}
+      </PaperCard>
+      {narrationAudio[a.id] && <div className="narration-block" id="narration">
+        <p className="narration-label">الاستماع إلى السيرة · بصوت راوٍ</p>
+        <AudioPlayer src={narrationAudio[a.id].u} title={`سيرة ${a.ar}`} resumeKey={a.id} showVolume preload="metadata" />
+      </div>}
       {a.family && <div className="sec"><h2>الأسرة</h2><p>{a.family}</p></div>}
-      {collab.length > 0 && <div className="sec"><h2>اشتغل مع</h2>
+      {collab.length > 0 && <PaperCard id="crew" title="اشتغل مع" head="شبكة العمل">
         <p className="note">{ar(collab.length)} اسمًا ظهروا معه في العمل نفسه، في {ar(collabWorks)} عملًا مسجّلًا. الرقم بين القوسين هو عدد الأعمال المشتركة، وكل اسم يفتح بطاقته.</p>
         <ul className="crew">{collab.map(c => <li key={c.id}><a href={`/artist/${c.id}`}>{AM[c.id].ar}</a><span>({ar(c.count)})</span></li>)}</ul>
         <p className="related"><a href={`/map/${a.id}`}>خريطة العلاقات من {a.ar} ←</a></p>
-      </div>}
+      </PaperCard>}
+      {hasWorks && <PaperCard id="works" title="الأعمال" head="فيلموغرافيا ومسرح">
       {a.r.includes('act') && <div className="sec"><h2>المسيرة السينمائية</h2>{filmWorks.length ? <div className="tw"><table className="works"><thead><tr><th>السنة</th><th>الفيلم</th><th>الصفة</th></tr></thead><tbody>{filmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div> : <p className="note">{moreWorks.length ? 'لا توجد أفلام مفصّلة في هذا السجل؛ الأفلام الموثقة في جدول الأعمال أدناه.' : a.wc ? 'لا توجد أفلام مفصّلة لهذا الاسم في السجل حتى الآن.' : 'لا توجد أفلام مفصّلة ولا موثقة لهذا الاسم في السجل حتى الآن.'}</p>}{a.filmographyUrl && <p><a href={a.filmographyUrl} target="_blank" rel="noreferrer">الفيلموجرافيا الكاملة للأفلام على السينما.كوم ↗</a></p>}</div>}
       {playWorks.length > 0 && <div className="sec"><h2>المسرح</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>المسرحية</th><th>الصفة</th></tr></thead><tbody>{playWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
       {nonFilmWorks.length > 0 && <div className="sec"><h2>{a.r.includes('act') ? 'أعمال أخرى' : 'أعماله'}</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th></tr></thead><tbody>{nonFilmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.kind}</td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
       {moreWorks.length > 0 && <div className="sec"><h2>أعمال موثقة أخرى</h2><p className="note">{ar(moreWorks.length)} عملًا موثقًا من ويكي بيانات وويكيبيديا، خارج ما هو مفصّل أعلاه.</p><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>العمل</th><th>النوع</th><th>الصفة</th><th>المصدر</th></tr></thead><tbody>{moreWorks.map(w => <tr key={w.id}><td>{yearLabel(w.y)}</td><td>{w.ar}</td><td>{w.t}</td><td>{w.cr.filter(c => c[0] === a.id).map(c => c[1]).join(' + ')}</td><td>{w.src ? <a href={w.src[0] === 'Q' ? `https://www.wikidata.org/wiki/${w.src}` : w.src} target="_blank" rel="noreferrer">المصدر ↗</a> : '—'}</td></tr>)}</tbody></table></div></div>}
-
+      </PaperCard>}
       {linkedSongs.length > 0 && <ArtistPreviews artist={a} songs={linkedSongs} />}
-    </div></article><ShareAndTail related={related} items={AR} i={AR.indexOf(a)} type="artist" title={a.ar} /></section>;
+    </div>
+  </article><ShareAndTail related={related} items={AR} i={AR.indexOf(a)} type="artist" title={a.ar} /></section>;
 }
 
 function Film({ id }) {
