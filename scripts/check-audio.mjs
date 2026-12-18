@@ -30,6 +30,19 @@ const audioSrc = fs.readFileSync(path.join(ROOT, 'src', 'audio.js'), 'utf8');
 const idsBlock = (audioSrc.match(/narrationIds\s*=\s*\[([\s\S]*?)\]/) || [])[1] || '';
 const wanted = [...new Set(idsBlock.match(/[a-z0-9]+/g) || [])];
 for (const id of wanted) if (!manifest.narration[id]) errors.push(`narration: ${id} مطلوب في audio.js ومفيش ملف`);
+// قوائم نسخة الأرشيف: لا تكرار، ولا معرّف فاضي
+const arcPath = path.join(ROOT, 'src', 'audio-archive.generated.js');
+if (fs.existsSync(arcPath)) {
+  const arc = fs.readFileSync(arcPath, 'utf8');
+  const grab = (name) => {
+    const m = arc.match(new RegExp(name + '\\s*=\\s*(\\[[^\\]]*\\])'));
+    try { return m ? JSON.parse(m[1]) : []; } catch { return []; }
+  };
+  const t = grab('archiveTracks'), h = grab('archiveTracksHi');
+  if (!t.length) errors.push('archive: قائمة tracks فاضية');
+  for (const id of t) if (!id) errors.push('archive: معرّف فاضي في tracks');
+  for (const id of h) if (t.includes(id)) errors.push(`archive: ${id} موجود في tracks وtracks-hi مع بعض`);
+}
 if (errors.length) {
   console.error('check-audio: فشل\n' + errors.slice(0, 40).join('\n') + `\n(${errors.length} مشكلة)`);
   process.exit(1);

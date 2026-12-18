@@ -1,4 +1,5 @@
 import manifest from "./audio-manifest.generated.js";
+import { archiveTracks, archiveTracksHi } from "./audio-archive.generated.js";
 
 // كل الصوت يُخدَم من مستودع الوسائط الخاص بنا عبر jsDelivr:
 // نوع المحتوى الصحيح، وبلا ترويسة attachment، فتعمل على iOS.
@@ -10,7 +11,15 @@ export const localAudio = Object.fromEntries(
   Object.entries(manifest.songs || {}).map(([id, v]) => [id, { u: `${MEDIA_BASE}songs/${id}.mp3`, d: v.duration, b: v.bytes }])
 );
 
-export const songAudio = (id) => (manifest.songs && manifest.songs[id] ? `${MEDIA_BASE}songs/${id}.mp3` : null);
+const TRACKS = new Set(archiveTracks || []);
+const TRACKS_HI = new Set(archiveTracksHi || []);
+// الأولوية لملفنا نحن: نسخة المستودع (tracks) قبل نسخة الأرشيف المحلي (songs).
+// الملفات الكبيرة (tracks-hi) مستبعدة لحد ما يتأكد إن ليها رابط بيشتغل على الموبايل.
+export const songAudio = (id) =>
+  TRACKS.has(id) ? `${MEDIA_BASE}tracks/${id}.mp3`
+  : manifest.songs && manifest.songs[id] ? `${MEDIA_BASE}songs/${id}.mp3`
+  : null;
+export const hasOversizeOnly = (id) => TRACKS_HI.has(id) && !TRACKS.has(id);
 
 export const NARRATION_RELEASE = MEDIA_BASE + "narration/";
 export const narrationIds = Object.keys(manifest.narration || {});
