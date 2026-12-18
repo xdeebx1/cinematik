@@ -53,7 +53,7 @@ for (const f of F) {
   const list = [];
   if (f.d) { const id = resolve(f.d); id ? list.push({ id, role: 'إخراج' }) : bump(f.d); }
   for (const n of String(f.c || '').split('،').filter(Boolean)) { const id = resolve(n); id ? list.push({ id, role: 'تمثيل' }) : bump(n); }
-  put(`f:${f.id}`, { title: f.ar, year: f.y, href: `#/film/${f.id}`, kind: 'فيلم' }, list);
+  put(`f:${f.id}`, { title: f.ar, year: f.y, href: `/film/${f.id}`, kind: 'فيلم' }, list);
 }
 for (const p of P) {
   const list = [];
@@ -61,14 +61,14 @@ for (const p of P) {
   if (p.au) { const id = resolve(p.au); id ? list.push({ id, role: 'تأليف' }) : bump(p.au); }
   if (p.music) { const id = resolve(p.music); id ? list.push({ id, role: 'موسيقى' }) : bump(p.music); }
   for (const n of String(p.c || '').split('،').filter(Boolean)) { const id = resolve(n); id ? list.push({ id, role: 'تمثيل' }) : bump(n); }
-  put(`p:${p.id}`, { title: p.ar, year: p.y, href: `#/play/${p.id}`, kind: 'مسرحية' }, list);
+  put(`p:${p.id}`, { title: p.ar, year: p.y, href: `/play/${p.id}`, kind: 'مسرحية' }, list);
 }
 for (const s of S) {
   const list = [];
   if (s.s) { const id = resolve(s.s); id ? list.push({ id, role: 'غناء' }) : bump(s.s); }
   if (s.c) { const id = resolve(s.c); id ? list.push({ id, role: 'تلحين' }) : bump(s.c); }
   if (s.l) { const id = resolve(s.l); id ? list.push({ id, role: 'كلمات' }) : bump(s.l); }
-  put(`s:${s.id}`, { title: s.ar, year: s.y, href: `#/song/${s.id}`, kind: 'أغنية' }, list);
+  put(`s:${s.id}`, { title: s.ar, year: s.y, href: `/song/${s.id}`, kind: 'أغنية' }, list);
 }
 /* سجل الأعمال (works.js) يُحمَّل عند الحاجة فقط، حتى لا يثقل أول تحميل للصفحة. */
 let registryLoaded = false;

@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
+import { metaFor, SITE as SITE_URL } from './seo';
+import { currentPath, parse, navigate, installLinkHandler } from './router';
 import './styles.css';
 import { collaboratorsOf, worksOf, workMeta, searchAll, decadeBuckets, decadeOf, workTypesOf, birthYear, ensureRegistry, stats } from './relations';
 
@@ -251,7 +253,7 @@ const IMG = {
 
 function LinkName({ name }) {
   const a = A.find(x => x.ar === name || (x.aliases || []).includes(name));
-  return a ? <a href={`#/artist/${a.id}`}>{name}</a> : name;
+  return a ? <a href={`/artist/${a.id}`}>{name}</a> : name;
 }
 
 const ARTIST_IMG_URLS=new Set(Object.entries(IMG).filter(([k])=>k.startsWith('artist:')).map(([,v])=>v.u));
@@ -266,30 +268,30 @@ function Placeholder({ label, cls = '', itemKey, caption }) {
 
 function Header({ openQuick }) {
   const [open, setOpen] = useState(false);
-  const route = (location.hash.replace('#/', '').split('/')[0] || 'home');
+  const route = parse(currentPath()).route;
   const mapped = { artist: 'faces', film: 'works', song: 'works' }[route] || route;
   useEffect(() => setOpen(false), [route]);
   return <header className="bar">
-    <a className="mark" href="#/" aria-label="الرئيسية"><b>سينماتيك</b><i>Egyptian Golden Age</i></a>
+    <a className="mark" href="/" aria-label="الرئيسية"><b>سينماتيك</b><i>Egyptian Golden Age</i></a>
     <button className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(v => !v)}>القائمة</button>
     <nav id="nav" className={open ? 'open' : ''} aria-label="التصفح الرئيسي">
-      <a href="#/faces" aria-current={mapped === 'faces' || mapped === 'artists' ? 'page' : undefined}>الوجوه</a>
-      <a href="#/works" aria-current={mapped === 'works' ? 'page' : undefined}>الأعمال</a>
-      <a href="#/timeline" aria-current={mapped === 'timeline' ? 'page' : undefined}>العصور</a>
-      <a id="sb" href="#/search" aria-current={mapped === 'search' ? 'page' : undefined} onClick={e => { e.preventDefault(); openQuick(); }}>بحث</a>
+      <a href="/faces" aria-current={mapped === 'faces' || mapped === 'artists' ? 'page' : undefined}>الوجوه</a>
+      <a href="/works" aria-current={mapped === 'works' ? 'page' : undefined}>الأعمال</a>
+      <a href="/timeline" aria-current={mapped === 'timeline' ? 'page' : undefined}>العصور</a>
+      <a id="sb" href="/search" aria-current={mapped === 'search' ? 'page' : undefined} onClick={e => { e.preventDefault(); openQuick(); }}>بحث</a>
     </nav>
   </header>;
 }
 
 function Crumb({ section, title, current }) {
-  return <p className="crumb"><a href="#/">الرئيسية</a><span>‹</span><a href={section}>{title}</a><span>‹</span>{current}</p>;
+  return <p className="crumb"><a href="/">الرئيسية</a><span>‹</span><a href={section}>{title}</a><span>‹</span>{current}</p>;
 }
 
 function PrevNext({ items, i, type }) {
   if (i < 0) return null;
   return <p className="pn">
-    {i > 0 ? <a className="prev" href={`#/${type}/${items[i - 1].id}`}>→ {items[i - 1].ar}</a> : <span />}
-    {i < items.length - 1 ? <a className="next" href={`#/${type}/${items[i + 1].id}`}>{items[i + 1].ar} ←</a> : <span />}
+    {i > 0 ? <a className="prev" href={`/${type}/${items[i - 1].id}`}>→ {items[i - 1].ar}</a> : <span />}
+    {i < items.length - 1 ? <a className="next" href={`/${type}/${items[i + 1].id}`}>{items[i + 1].ar} ←</a> : <span />}
   </p>;
 }
 
@@ -316,9 +318,9 @@ function Home() {
   const featuredArtistImage = IMG[`artist:${featuredArtist.id}`];
   const artistFilm = FM.intisar;
   const eras = [
-    { href: '#/timeline/1933', period: '١٩٢٧–١٩٣٩', title: 'البدايات', work: 'الوردة البيضاء · ١٩٣٣', image: IMG['film:wardaabyad'] },
-    { href: '#/timeline/1949', period: '١٩٤٠–١٩٥٩', title: 'زمن الكبار', work: 'غزل البنات · ١٩٤٩', image: IMG['film:ghazl'] },
-    { href: '#/timeline/1969', period: '١٩٦٠–١٩٧٧', title: 'الشاشة تتجدد', work: 'المومياء · ١٩٦٩', image: IMG['film:mummy'] }
+    { href: '/timeline/1933', period: '١٩٢٧–١٩٣٩', title: 'البدايات', work: 'الوردة البيضاء · ١٩٣٣', image: IMG['film:wardaabyad'] },
+    { href: '/timeline/1949', period: '١٩٤٠–١٩٥٩', title: 'زمن الكبار', work: 'غزل البنات · ١٩٤٩', image: IMG['film:ghazl'] },
+    { href: '/timeline/1969', period: '١٩٦٠–١٩٧٧', title: 'الشاشة تتجدد', work: 'المومياء · ١٩٦٩', image: IMG['film:mummy'] }
   ];
   return <section className="view">
     <div className="home-grid">
@@ -327,15 +329,15 @@ function Home() {
         <p className="kicker">أرشيف ثقافي · نصف قرن من الفن المصري</p>
         <h1>كانت القاهرة <em>تُغنّي</em><br />وكانت الشاشة تُصغي</h1>
         <p className="lede">فهرس مفتوح لوجوه السينما والموسيقى المصرية بين أول فيلم روائي طويل ورحيل عبد الحليم. كل بطاقة تقود إلى أخرى: مطربة إلى ملحّنها، وفيلم إلى مخرجه، وأغنية إلى سنتها.</p>
-        <a className="btn" href="#/artists">افتح الفهرس</a>
+        <a className="btn" href="/artists">افتح الفهرس</a>
       </div>
       <figure className="ph tall photo" aria-label="صورة أم كلثوم"><img src="/images/artist-umm.jpg" alt="أم كلثوم في صورة شخصية من عام ١٩٦٧" loading="lazy" /><figcaption>أم كلثوم · بطاقة رقم ٠٠١</figcaption></figure>
     </div>
     <div className="strip" aria-label="مختارات">
-      <a href="#/artist/umm"><small>٠٠١</small><b>أم كلثوم</b><i>Umm Kulthum</i></a>
-      <a href="#/artist/halim"><small>٠٠٢</small><b>عبد الحليم حافظ</b><i>Abdel Halim Hafez</i></a>
-      <a href="#/film/doaa"><small>فيلم</small><b>دعاء الكروان</b><i>١٩٥٩</i></a>
-      <a href="#/song/enta"><small>أغنية</small><b>أنت عمري</b><i>١٩٦٤</i></a>
+      <a href="/artist/umm"><small>٠٠١</small><b>أم كلثوم</b><i>Umm Kulthum</i></a>
+      <a href="/artist/halim"><small>٠٠٢</small><b>عبد الحليم حافظ</b><i>Abdel Halim Hafez</i></a>
+      <a href="/film/doaa"><small>فيلم</small><b>دعاء الكروان</b><i>١٩٥٩</i></a>
+      <a href="/song/enta"><small>أغنية</small><b>أنت عمري</b><i>١٩٦٤</i></a>
     </div>
     <p className="counts">في الفهرس الآن: {ar(A.length)} اسمًا · {ar(F.length)} فيلمًا · {ar(S.length)} أغانٍ · {ar(P.length)} مسرحية</p>
     <section className="home-eras" aria-labelledby="home-eras-title">
@@ -362,7 +364,7 @@ function Home() {
       </figure>
       <div className="home-story-copy">
         <p className="kicker">حكاية من الأرشيف · {ar(featuredSong.y)}</p>
-        <h2 id="home-story-title"><a href={`#/song/${featuredSong.id}`}>{featuredSong.ar}</a></h2>
+        <h2 id="home-story-title"><a href={`/song/${featuredSong.id}`}>{featuredSong.ar}</a></h2>
         <p>من أشهر الأعمال المشتركة، وتنسج الأغنية حكاية حب طويلة في صياغة عاطفية.</p>
         <p className="home-story-credits"><b>غناء</b> <LinkName name={featuredSong.s} /> · <b>تلحين</b> <LinkName name={featuredSong.c} /> · <b>كلمات</b> {featuredSong.l}</p>
       </div>
@@ -374,7 +376,7 @@ function Home() {
       </figure>
       <div className="home-story-copy">
         <p className="kicker">حكاية فيلم · {ar(featuredFilm.y)}</p>
-        <h2 id="home-film-title"><a href={`#/film/${featuredFilm.id}`}>{featuredFilm.ar}</a></h2>
+        <h2 id="home-film-title"><a href={`/film/${featuredFilm.id}`}>{featuredFilm.ar}</a></h2>
         <p>ظهرت أم كلثوم في «وداد» في تجربة سينمائية مبكرة جمعت الغناء بالدراما على الشاشة.</p>
         <p className="home-story-credits"><b>إخراج</b> <LinkName name={featuredFilm.d} /> · <b>بطولة</b> {featuredFilm.c.split('،').map((name, index) => <React.Fragment key={name}>{index ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</p>
       </div>
@@ -386,9 +388,9 @@ function Home() {
       </figure>
       <div className="home-story-copy">
         <p className="kicker">وجه من الأرشيف</p>
-        <h2 id="home-person-title"><a href={`#/artist/${featuredArtist.id}`}>{featuredArtist.ar}</a></h2>
+        <h2 id="home-person-title"><a href={`/artist/${featuredArtist.id}`}>{featuredArtist.ar}</a></h2>
         <p>{featuredArtist.t}</p>
-        <p className="home-story-credits"><b>من أفلامها</b> <a href={`#/film/${artistFilm.id}`}>{artistFilm.ar}</a> · {ar(artistFilm.y)}</p>
+        <p className="home-story-credits"><b>من أفلامها</b> <a href={`/film/${artistFilm.id}`}>{artistFilm.ar}</a> · {ar(artistFilm.y)}</p>
       </div>
     </article>
   </section>;
@@ -408,9 +410,9 @@ function Artists({ filter = 'all' }) {
   const letters = [...new Set(visible.map(a => nz(a.ar)[0]))].sort((a, b) => a.localeCompare(b, 'ar'));
   const groups = letters.map(c => ({ c, items: visible.filter(a => nz(a.ar)[0] === c) }));
   const active = role !== 'all' || decade !== 'all' || type !== 'all';
-  const clear = () => { setRole('all'); setDecade('all'); setType('all'); location.hash = '#/artists'; };
+  const clear = () => { setRole('all'); setDecade('all'); setType('all'); navigate('/artists'); };
   return <section className="view"><header className="head"><p className="kicker">الفهرس العام</p><h1>الوجوه</h1>
-    <p className="lede">كل اسم في السجل تحت حرفه، بلا صفحات ولا إخفاء. <a href="#/faces">شبكة الوجوه</a> · <a href="#/map/umm">خريطة العلاقات</a></p>
+    <p className="lede">كل اسم في السجل تحت حرفه، بلا صفحات ولا إخفاء. <a href="/faces">شبكة الوجوه</a> · <a href="/map/umm">خريطة العلاقات</a></p>
     <div className="filters" role="group" aria-label="المجال">
       {[['all', 'كل المجالات'], ['act', 'تمثيل'], ['sing', 'غناء'], ['dir', 'إخراج'], ['comp', 'تلحين'], ['lyr', 'كلمات']].map(([v, l]) =>
         <button key={v} type="button" className={role === v ? 'on' : ''} aria-pressed={role === v} onClick={() => setRole(v)}>{l}</button>)}
@@ -431,7 +433,7 @@ function Artists({ filter = 'all' }) {
   </header>
   {groups.map(g => <div className="letter-group" key={g.c}>
     <h2 id={`l-${g.c}`}>{g.c} <span>{ar(g.items.length)}</span></h2>
-    <ol className="index">{g.items.map(a => <li key={a.id} data-letter={nz(a.ar)[0]}><a href={`#/artist/${a.id}`}><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y}{a.w.length ? '' : a.wc ? '' : ' · بلا أعمال بعد'}</span></a></li>)}</ol>
+    <ol className="index">{g.items.map(a => <li key={a.id} data-letter={nz(a.ar)[0]}><a href={`/artist/${a.id}`}><span className="no">{no(a.i)}</span><b>{a.ar}</b><i>{a.en}</i><span className="yr">{a.y}{a.w.length ? '' : a.wc ? '' : ' · بلا أعمال بعد'}</span></a></li>)}</ol>
   </div>)}
   {visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}
   </section>;
@@ -440,11 +442,11 @@ function Artists({ filter = 'all' }) {
 function Faces() {
   const withPhoto = A.filter(a => IMG[`artist:${a.id}`]);
   return <section className="view"><header className="head"><p className="kicker">شبكة الوجوه</p><h1>الوجوه</h1>
-    <p className="lede">{ar(withPhoto.length)} صورة موثقة، و{ar(A.length - withPhoto.length)} اسمًا بلا صورة بعد، كل واحد في إطار باسمه حتى لا يغيب أحد. <a href="#/artists">الفهرس</a></p>
+    <p className="lede">{ar(withPhoto.length)} صورة موثقة، و{ar(A.length - withPhoto.length)} اسمًا بلا صورة بعد، كل واحد في إطار باسمه حتى لا يغيب أحد. <a href="/artists">الفهرس</a></p>
     <p className="count">{ar(A.length)} فنان</p></header>
     <ul className="faces">{A.map(a => {
       const im = IMG[`artist:${a.id}`];
-      return <li key={a.id}><a href={`#/artist/${a.id}`}>
+      return <li key={a.id}><a href={`/artist/${a.id}`}>
         {im ? <img src={im.u} alt={im.alt || `صورة ${a.ar}`} loading="lazy" /> : <span className="noname">{a.ar}</span>}
         <b>{a.ar}</b><i>{a.r.map(x => K[x]).join(' · ')}</i></a></li>;
     })}</ul>
@@ -461,16 +463,16 @@ function MapView({ trail = [] }) {
   const collab = collaboratorsOf(id);
   const works = worksOf(id).sort((x, y) => (x.year == null ? 9999 : x.year) - (y.year == null ? 9999 : y.year));
   const top = collab.filter(c => c.count > 1);
-  return <section className="view"><Crumb section="#/artists" title="الوجوه" current={`خريطة ${a.ar}`} />
+  return <section className="view"><Crumb section="/artists" title="الوجوه" current={`خريطة ${a.ar}`} />
     <header className="head"><p className="kicker">خريطة العلاقات</p><h1>{a.ar}</h1>
       <p className="lede">{ready ? `${ar(works.length)} عملًا في السجل، و${ar(collab.length)} اسمًا يشتركون معه فيها.` : 'جارٍ تحميل سجل الأعمال…'} اضغط أي اسم لتنتقل إليه، والرقم هو عدد الأعمال المشتركة.</p>
-      {ids.length > 1 && <p className="trail">{ids.slice(0, -1).map((x, n) => <React.Fragment key={x}>{n ? ' ← ' : ''}<a href={`#/map/${ids.slice(0, n + 1).join('/')}`}>{AM[x].ar}</a></React.Fragment>)} ← <b>{a.ar}</b></p>}
+      {ids.length > 1 && <p className="trail">{ids.slice(0, -1).map((x, n) => <React.Fragment key={x}>{n ? ' ← ' : ''}<a href={`/map/${ids.slice(0, n + 1).join('/')}`}>{AM[x].ar}</a></React.Fragment>)} ← <b>{a.ar}</b></p>}
     </header>
     <div className="map-wrap">
       <div className="map-center"><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} />
-        <p className="note">{a.r.map(x => K[x]).join(' · ')} · <a href={`#/artist/${a.id}`}>بطاقة {a.ar}</a></p></div>
+        <p className="note">{a.r.map(x => K[x]).join(' · ')} · <a href={`/artist/${a.id}`}>بطاقة {a.ar}</a></p></div>
       <div>
-        <ol className="map-list">{collab.map(c => <li key={c.id}><a href={`#/map/${[...ids, c.id].join('/')}`}><b>{AM[c.id].ar}</b><span className="cnt">{ar(c.count)}</span><i>{AM[c.id].r.map(x => K[x]).join(' · ')}</i></a></li>)}</ol>
+        <ol className="map-list">{collab.map(c => <li key={c.id}><a href={`/map/${[...ids, c.id].join('/')}`}><b>{AM[c.id].ar}</b><span className="cnt">{ar(c.count)}</span><i>{AM[c.id].r.map(x => K[x]).join(' · ')}</i></a></li>)}</ol>
         {collab.length === 0 && <p className="empty">لا أعمال مسجّلة لهذا الاسم بعد، فلا روابط تُعرض.</p>}
         {top.length > 0 && <p className="note">{ar(top.length)} منهم يشتركون معه في أكثر من عمل واحد، وأولهم {AM[top[0].id].ar} بـ{ar(top[0].count)} أعمال.</p>}
       </div>
@@ -485,7 +487,7 @@ function Crew({ workKey }) {
   const byRole = new Map();
   for (const p of meta.people) { if (!byRole.has(p.role)) byRole.set(p.role, []); byRole.get(p.role).push(p.id); }
   return <div className="sec"><h2>الطاقم</h2><dl className="facts crew-facts">{[...byRole].map(([role, ids]) =>
-    <div key={role}><dt>{role}</dt><dd>{ids.map((x, n) => <React.Fragment key={x}>{n ? ' · ' : ''}<a href={`#/artist/${x}`}>{AM[x]?.ar}</a></React.Fragment>)}</dd></div>)}</dl>
+    <div key={role}><dt>{role}</dt><dd>{ids.map((x, n) => <React.Fragment key={x}>{n ? ' · ' : ''}<a href={`/artist/${x}`}>{AM[x]?.ar}</a></React.Fragment>)}</dd></div>)}</dl>
     <p className="note">كل اسم هنا يفتح بطاقته، ومنها «اشتغل مع» وخريطة العلاقات.</p></div>;
 }
 
@@ -639,7 +641,7 @@ function Artist({ id }) {
       const o = PM[x.slice(2)];
       if (!o) return null;
       const role = [o.d === a.ar && 'إخراج', (o.c || '').includes(a.ar) && 'تمثيل'].filter(Boolean).join(' و') || '—';
-      return { y: o.y, href: `#/play/${o.id}`, title: o.ar, kind: 'مسرحية', role };
+      return { y: o.y, href: `/play/${o.id}`, title: o.ar, kind: 'مسرحية', role };
     }
     const film = kind === 'f';
     const o = (film ? FM : SM)[x.slice(2)];
@@ -647,19 +649,19 @@ function Artist({ id }) {
     let role = '—';
     if (film) role = [o.d === a.ar && 'إخراج', o.c.includes(a.ar) && 'بطولة'].filter(Boolean).join(' و') || '—';
     else role = o.s === a.ar ? 'غناء' : o.c === a.ar ? 'تلحين' : o.l === a.ar ? 'كلمات' : '—';
-    return { y: o.y, href: `#/${film ? 'film' : 'song'}/${o.id}`, title: o.ar, kind: film ? 'فيلم' : 'أغنية', role };
+    return { y: o.y, href: `/${film ? 'film' : 'song'}/${o.id}`, title: o.ar, kind: film ? 'فيلم' : 'أغنية', role };
   }).filter(Boolean).sort(byYear);
   const co = A.filter(b => b !== a && b.w.some(x => a.w.includes(x)));
   const collab = collaboratorsOf(a.id);
   const collabWorks = new Set(worksOf(a.id).map(w => w.key)).size;
-  const related = AR.filter(b => b !== a && b.r[0] === a.r[0] && !co.includes(b)).slice(0, 5).map(b => [`#/artist/${b.id}`, b.ar]);
+  const related = AR.filter(b => b !== a && b.r[0] === a.r[0] && !co.includes(b)).slice(0, 5).map(b => [`/artist/${b.id}`, b.ar]);
   const linkedSongs = works.filter(w => w.kind === 'أغنية');
   const filmWorks = works.filter(w => w.kind === 'فيلم');
   const playWorks = works.filter(w => w.kind === 'مسرحية');
   const nonFilmWorks = works.filter(w => w.kind !== 'فيلم' && w.kind !== 'مسرحية');
   const curated = new Set(works.map(w => nz(w.title)));
   const moreWorks = (wIndex || []).filter(w => w.cr.some(c => c[0] === a.id) && !curated.has(nz(w.ar))).sort((x, y) => (x.y == null ? 9999 : x.y) - (y.y == null ? 9999 : y.y));
-  return <section className="view"><Crumb section="#/artists" title="الوجوه" current={a.ar} />
+  return <section className="view"><Crumb section="/artists" title="الوجوه" current={a.ar} />
     <article className="profile"><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · {a.r.map(x => K[x]).join(' · ')}</p><h1>{a.ar}</h1><p className="latin">{a.en}</p><p className="pull">{a.t}</p>
       <dl className="facts">
@@ -674,8 +676,8 @@ function Artist({ id }) {
       {a.family && <div className="sec"><h2>الأسرة</h2><p>{a.family}</p></div>}
       {collab.length > 0 && <div className="sec"><h2>اشتغل مع</h2>
         <p className="note">{ar(collab.length)} اسمًا ظهروا معه في العمل نفسه، في {ar(collabWorks)} عملًا مسجّلًا. الرقم بين القوسين هو عدد الأعمال المشتركة، وكل اسم يفتح بطاقته.</p>
-        <ul className="crew">{collab.map(c => <li key={c.id}><a href={`#/artist/${c.id}`}>{AM[c.id].ar}</a><span>({ar(c.count)})</span></li>)}</ul>
-        <p className="related"><a href={`#/map/${a.id}`}>خريطة العلاقات من {a.ar} ←</a></p>
+        <ul className="crew">{collab.map(c => <li key={c.id}><a href={`/artist/${c.id}`}>{AM[c.id].ar}</a><span>({ar(c.count)})</span></li>)}</ul>
+        <p className="related"><a href={`/map/${a.id}`}>خريطة العلاقات من {a.ar} ←</a></p>
       </div>}
       {a.r.includes('act') && <div className="sec"><h2>المسيرة السينمائية</h2>{filmWorks.length ? <div className="tw"><table className="works"><thead><tr><th>السنة</th><th>الفيلم</th><th>الصفة</th></tr></thead><tbody>{filmWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div> : <p className="note">{moreWorks.length ? 'لا توجد أفلام مفصّلة في هذا السجل؛ الأفلام الموثقة في جدول الأعمال أدناه.' : a.wc ? 'لا توجد أفلام مفصّلة لهذا الاسم في السجل حتى الآن.' : 'لا توجد أفلام مفصّلة ولا موثقة لهذا الاسم في السجل حتى الآن.'}</p>}{a.filmographyUrl && <p><a href={a.filmographyUrl} target="_blank" rel="noreferrer">الفيلموجرافيا الكاملة للأفلام على السينما.كوم ↗</a></p>}</div>}
       {playWorks.length > 0 && <div className="sec"><h2>المسرح</h2><div className="tw"><table className="works"><thead><tr><th>السنة</th><th>المسرحية</th><th>الصفة</th></tr></thead><tbody>{playWorks.map(w => <tr key={w.href}><td>{yearLabel(w.y)}</td><td><a href={w.href}>{w.title}</a></td><td>{w.role}</td></tr>)}</tbody></table></div></div>}
@@ -690,15 +692,15 @@ function Film({ id }) {
   const f = FM[id];
   if (!f) return <NotFound />;
   const i = F.indexOf(f);
-  const related = F.filter(x => x !== f && (x.d === f.d || Math.abs(x.y - f.y) <= 3)).slice(0, 5).map(x => [`#/film/${x.id}`, x.ar]);
+  const related = F.filter(x => x !== f && (x.d === f.d || Math.abs(x.y - f.y) <= 3)).slice(0, 5).map(x => [`/film/${x.id}`, x.ar]);
   const samePlay = P.find(p => p.ar === f.ar);
-  return <section className="view"><Crumb section="#/works" title="الأعمال" current={f.ar} />
+  return <section className="view"><Crumb section="/works" title="الأعمال" current={f.ar} />
     <article className="profile"><Placeholder label={`صورة ${f.ar}`} caption={IMG[`film:${f.id}`]?.alt} cls="portrait" itemKey={`film:${f.id}`} /><div className="profile-text">
       <p className="kicker">بطاقة {no(i)} · فيلم</p><h1>{f.ar}</h1><p className="latin">{f.en}</p><p className="pull">فيلم مصري من إخراج {f.d}.</p>
       <dl className="facts"><div><dt>إخراج</dt><dd><LinkName name={f.d} /></dd></div><div><dt>بطولة</dt><dd>{(f.c||'').split('،').filter(Boolean).map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</dd></div><div><dt>السنة</dt><dd>{ar(f.y)}</dd></div>{f.author && <div><dt>المؤلف أو المصدر الأدبي</dt><dd>{f.author}</dd></div>}</dl>
       <Crew workKey={`f:${f.id}`} />
       {f.summary && <div className="sec"><h2>نبذة</h2><p>{f.summary}</p></div>}
-      {samePlay && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك مسرحية بالعنوان نفسه: <a href={`#/play/${samePlay.id}`}>«{samePlay.ar}» ({ar(samePlay.y)})</a>، من إخراج <LinkName name={samePlay.d} />.</p></div>}
+      {samePlay && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك مسرحية بالعنوان نفسه: <a href={`/play/${samePlay.id}`}>«{samePlay.ar}» ({ar(samePlay.y)})</a>، من إخراج <LinkName name={samePlay.d} />.</p></div>}
     </div></article><ShareAndTail related={related} items={F} i={i} type="film" /></section>;
 }
 
@@ -707,16 +709,16 @@ function Play({ id }) {
   if (!p) return <NotFound />;
   const i = P.indexOf(p);
   const sameFilm = F.find(f => f.ar === p.ar);
-  const related = [...P.filter(x => x !== p).map(x => [`#/play/${x.id}`, x.ar]), ...F.filter(f => Math.abs(f.y - p.y) <= 4).map(f => [`#/film/${f.id}`, f.ar])].slice(0, 5);
+  const related = [...P.filter(x => x !== p).map(x => [`/play/${x.id}`, x.ar]), ...F.filter(f => Math.abs(f.y - p.y) <= 4).map(f => [`/film/${f.id}`, f.ar])].slice(0, 5);
   const cast = (p.c || '').split('،').filter(Boolean);
-  return <section className="view"><Crumb section="#/works" title="الأعمال" current={p.ar} />
+  return <section className="view"><Crumb section="/works" title="الأعمال" current={p.ar} />
     <article className="profile"><Placeholder label={`صورة ${p.ar}`} cls="portrait" itemKey={`play:${p.id}`} /><div className="profile-text">
       <p className="kicker">مسرحية · {ar(p.y)}</p><h1>{p.ar}</h1><p className="latin">{p.en}</p><p className="pull">مسرحية مصرية من إخراج {p.d}.</p>
       <dl className="facts">{p.d && <div><dt>إخراج</dt><dd><LinkName name={p.d} /></dd></div>}{p.au && <div><dt>تأليف</dt><dd>{p.au}</dd></div>}{p.music && <div><dt>الموسيقى</dt><dd><LinkName name={p.music} /></dd></div>}<div><dt>سنة العرض</dt><dd>{ar(p.y)}</dd></div></dl>
       <Crew workKey={`p:${p.id}`} />
       {p.summary && <div className="sec"><h2>نبذة</h2><p>{p.summary}</p></div>}
       {cast.length > 0 && <div className="sec"><h2>من طاقمها</h2><p>{cast.map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</p></div>}
-      {sameFilm && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك فيلم بالعنوان نفسه: <a href={`#/film/${sameFilm.id}`}>«{sameFilm.ar}» ({ar(sameFilm.y)})</a>، وهو عمل مستقل بطاقم مختلف وليس تصويرًا لهذه المسرحية.</p></div>}
+      {sameFilm && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك فيلم بالعنوان نفسه: <a href={`/film/${sameFilm.id}`}>«{sameFilm.ar}» ({ar(sameFilm.y)})</a>، وهو عمل مستقل بطاقم مختلف وليس تصويرًا لهذه المسرحية.</p></div>}
     </div></article><ShareAndTail related={related} items={P} i={i} type="play" /></section>;
 }
 
@@ -728,8 +730,8 @@ function Song({ id }) {
   const isPlaying = playingSong === id;
   const singer = A.find(artist => artist.ar === s.s);
   const singerPhoto = singer ? IMG[`artist:${singer.id}`] : null;
-  const related = [...S.filter(x => x !== s).map(x => [`#/song/${x.id}`, x.ar]), ...F.filter(x => s.y != null && Math.abs(x.y - s.y) <= 3).map(x => [`#/film/${x.id}`, x.ar])].slice(0, 5);
-  return <section className="view"><Crumb section="#/works" title="الأعمال" current={s.ar} />
+  const related = [...S.filter(x => x !== s).map(x => [`/song/${x.id}`, x.ar]), ...F.filter(x => s.y != null && Math.abs(x.y - s.y) <= 3).map(x => [`/film/${x.id}`, x.ar])].slice(0, 5);
+  return <section className="view"><Crumb section="/works" title="الأعمال" current={s.ar} />
     <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
       <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
     <SpotifyEmbed record={s} title={s.ar} onPlayingChange={playing => {
@@ -749,22 +751,22 @@ function Works({ filter = 'all' }) {
   const works = [...F.map(o => ({ type: 'film', o })), ...P.map(o => ({ type: 'play', o })), ...S.map(o => ({ type: 'song', o }))].sort((a, b) => byYear(a.o, b.o));
   const visible = works.filter(w => (filter === 'all' || w.type === filter) && (decade === 'all' || (w.o.y != null && Math.floor(w.o.y / 10) * 10 === Number(decade))));
   return <section className="view"><header className="head"><p className="kicker">السينما والموسيقى</p><h1>الأعمال</h1>
-    <div className="filters" role="group" aria-label="تصفية">{[['all','الكل'],['film','الأفلام'],['play','المسرحيات'],['song','الأغاني']].map(([v,l]) => <button key={v} type="button" className={filter === v ? 'on' : ''} onClick={() => location.hash = `#/works/${v}`}>{l}</button>)}</div>
+    <div className="filters" role="group" aria-label="تصفية">{[['all','الكل'],['film','الأفلام'],['play','المسرحيات'],['song','الأغاني']].map(([v,l]) => <button key={v} type="button" className={filter === v ? 'on' : ''} onClick={() => navigate(`/works/${v}`)}>{l}</button>)}</div>
     <div className="filters" role="group" aria-label="العقد">{[['all','كل العقود'],['1930','الثلاثينيات'],['1940','الأربعينيات'],['1950','الخمسينيات'],['1960','الستينيات'],['1970','السبعينيات']].map(([v,l]) => <button key={v} type="button" className={decade === v ? 'on' : ''} onClick={() => setDecade(v)}>{l}</button>)}</div>
-    <p className="count">{ar(visible.length)} نتيجة</p><button className="clear" type="button" hidden={filter === 'all' && decade === 'all'} onClick={() => { setDecade('all'); location.hash = '#/works'; }}>مسح التصفية</button>
-  </header><ol className="index">{visible.map((w, i) => <li key={`${w.type}-${w.o.id}`}><a href={`#/${w.type}/${w.o.id}`}><span className="no">{no(i)}</span><b>{w.o.ar}</b><i>{w.o.en}</i><span className="yr">{w.type === 'film' ? 'فيلم · ' : w.type === 'play' ? 'مسرحية · ' : 'أغنية · '}{yearLabel(w.o.y)}</span></a></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
+    <p className="count">{ar(visible.length)} نتيجة</p><button className="clear" type="button" hidden={filter === 'all' && decade === 'all'} onClick={() => { setDecade('all'); navigate('/works'); }}>مسح التصفية</button>
+  </header><ol className="index">{visible.map((w, i) => <li key={`${w.type}-${w.o.id}`}><a href={`/${w.type}/${w.o.id}`}><span className="no">{no(i)}</span><b>{w.o.ar}</b><i>{w.o.en}</i><span className="yr">{w.type === 'film' ? 'فيلم · ' : w.type === 'play' ? 'مسرحية · ' : 'أغنية · '}{yearLabel(w.o.y)}</span></a></li>)}</ol>{visible.length === 0 && <p className="empty">لا نتائج بهذه التصفية.</p>}</section>;
 }
 
 function Timeline() {
-  const ev = { 1927: ['صدور فيلم «ليلى»، من أوائل الأفلام الروائية الطويلة المصرية.'], 1934: ['بدء الإذاعة المصرية الرسمية.'], 1935: ['تأسيس استوديو مصر.'], 1952: ['ثورة يوليو وتحوّل المشهد الفني والإعلامي.'], 1975: [<><a href="#/artist/umm">رحيل أم كلثوم</a>.</>], 1977: [<><a href="#/artist/halim">رحيل عبد الحليم حافظ</a>.</>] };
-  F.forEach(f => { ev[f.y] ||= []; ev[f.y].push(<>فيلم <a href={`#/film/${f.id}`}>«{f.ar}»</a> · إخراج <LinkName name={f.d} /></>); });
-  P.forEach(p => { ev[p.y] ||= []; ev[p.y].push(<>مسرحية <a href={`#/play/${p.id}`}>«{p.ar}»</a> · إخراج <LinkName name={p.d} /></>); });
-  S.filter(s => s.y != null).forEach(s => { ev[s.y] ||= []; ev[s.y].push(<>أغنية <a href={`#/song/${s.id}`}>«{s.ar}»</a> · غناء <LinkName name={s.s} /></>); });
+  const ev = { 1927: ['صدور فيلم «ليلى»، من أوائل الأفلام الروائية الطويلة المصرية.'], 1934: ['بدء الإذاعة المصرية الرسمية.'], 1935: ['تأسيس استوديو مصر.'], 1952: ['ثورة يوليو وتحوّل المشهد الفني والإعلامي.'], 1975: [<><a href="/artist/umm">رحيل أم كلثوم</a>.</>], 1977: [<><a href="/artist/halim">رحيل عبد الحليم حافظ</a>.</>] };
+  F.forEach(f => { ev[f.y] ||= []; ev[f.y].push(<>فيلم <a href={`/film/${f.id}`}>«{f.ar}»</a> · إخراج <LinkName name={f.d} /></>); });
+  P.forEach(p => { ev[p.y] ||= []; ev[p.y].push(<>مسرحية <a href={`/play/${p.id}`}>«{p.ar}»</a> · إخراج <LinkName name={p.d} /></>); });
+  S.filter(s => s.y != null).forEach(s => { ev[s.y] ||= []; ev[s.y].push(<>أغنية <a href={`/song/${s.id}`}>«{s.ar}»</a> · غناء <LinkName name={s.s} /></>); });
   const decades = [[1930,'الثلاثينيات'],[1940,'الأربعينيات'],[1950,'الخمسينيات'],[1960,'الستينيات'],[1970,'السبعينيات']];
   return <section className="view"><header className="head"><p className="kicker">نصف قرن</p><h1>العصور</h1></header>
-    <ol className="tl">{Object.keys(ev).sort((a,b) => a-b).map(y => <li key={y}><time><a href={`#/timeline/${y}`}>{ar(y)}</a></time><div>{ev[y].map((t,n) => <p key={n}>{t}</p>)}</div></li>)}</ol>
+    <ol className="tl">{Object.keys(ev).sort((a,b) => a-b).map(y => <li key={y}><time><a href={`/timeline/${y}`}>{ar(y)}</a></time><div>{ev[y].map((t,n) => <p key={n}>{t}</p>)}</div></li>)}</ol>
     <section className="decades"><h2>تصفّح بالعقود</h2><div id="dec">{decades.map(([start,title]) => {
-      const items = [...F.map(f => [f.y, `#/film/${f.id}`, f.ar]), ...P.map(p => [p.y, `#/play/${p.id}`, p.ar]), ...S.map(s => [s.y, `#/song/${s.id}`, s.ar])].filter(x => x[0] >= start && x[0] < start + 10).sort((a,b) => a[0]-b[0]);
+      const items = [...F.map(f => [f.y, `/film/${f.id}`, f.ar]), ...P.map(p => [p.y, `/play/${p.id}`, p.ar]), ...S.map(s => [s.y, `/song/${s.id}`, s.ar])].filter(x => x[0] >= start && x[0] < start + 10).sort((a,b) => a[0]-b[0]);
       return <div className="dec" key={title}><h3>{title}</h3><ul>{items.map(x => <li key={x[1]}><small>{ar(x[0])}</small><a href={x[1]}>{x[2]}</a></li>)}</ul></div>;
     })}</div></section></section>;
 }
@@ -912,7 +914,7 @@ function Era({ id }) {
   ])].sort((a,b) => a-b);
   const i = years.indexOf(y);
   return <section className="view era-page">
-    <Crumb section="#/timeline" title="العصور" current={ar(y)} />
+    <Crumb section="/timeline" title="العصور" current={ar(y)} />
     <article className="era-article">
       {image
         ? <figure className="era-hero ph photo"><img src={image.u} alt={image.alt} loading="lazy" /><figcaption>{image.c}</figcaption></figure>
@@ -930,7 +932,7 @@ function Era({ id }) {
             : <EraParagraphs value={songs.length
               ? `برزت في هذا العام أغاني صنعت حضورها عبر الأصوات والملحّنين والكلمات، ومن أبرزها أعمال مسجلة في الأرشيف في هذا العام.`
               : `لم تُسجل أغنية ضمن فهرس الأعمال بعام ${ar(y)}، مع استمرار الغناء والإذاعة في التأثير على المشهد الفني العام.`} />}
-          {songs.length > 0 && <div className="era-links"><b>الأغاني:</b>{songs.map((s,n) => <React.Fragment key={s.id}>{n ? ' · ' : ''}<a href={`#/song/${s.id}`}>{s.ar}</a></React.Fragment>)}</div>}
+          {songs.length > 0 && <div className="era-links"><b>الأغاني:</b>{songs.map((s,n) => <React.Fragment key={s.id}>{n ? ' · ' : ''}<a href={`/song/${s.id}`}>{s.ar}</a></React.Fragment>)}</div>}
         </section>
         <section className="era-domain">
           <h2><span>٢</span> التمثيل والسينما</h2>
@@ -939,8 +941,8 @@ function Era({ id }) {
             : <EraParagraphs value={films.length
               ? `شهد عام ${ar(y)} حضورًا سينمائيًا توثقه أفلام الأرشيف، وتجمع هذه الأعمال بين إخراج وممثلين وطرائق سردية مختلفة.`
               : `لم تُسجل أفلام مفهرسة بعام ${ar(y)}، لكن يظل التمثيل السينمائي حاضرًا في تطور الصناعة وارتباطه بالمسرح والغناء.`} />}
-          {films.length > 0 && <div className="era-links"><b>الأفلام:</b>{films.map((f,n) => <React.Fragment key={f.id}>{n ? ' · ' : ''}<a href={`#/film/${f.id}`}>{f.ar}</a></React.Fragment>)}</div>}
-          {films.length > 0 && <div className="era-links"><b>الممثلون وصنّاع السينما:</b>{artists.filter(name => A.find(a => a.ar === name && (a.r.includes('act') || a.r.includes('dir')))).map((name,n) => { const artist = A.find(a => a.ar === name); return <React.Fragment key={name}>{n ? ' · ' : ''}<a href={`#/artist/${artist.id}`}>{name}</a></React.Fragment>; })}</div>}
+          {films.length > 0 && <div className="era-links"><b>الأفلام:</b>{films.map((f,n) => <React.Fragment key={f.id}>{n ? ' · ' : ''}<a href={`/film/${f.id}`}>{f.ar}</a></React.Fragment>)}</div>}
+          {films.length > 0 && <div className="era-links"><b>الممثلون وصنّاع السينما:</b>{artists.filter(name => A.find(a => a.ar === name && (a.r.includes('act') || a.r.includes('dir')))).map((name,n) => { const artist = A.find(a => a.ar === name); return <React.Fragment key={name}>{n ? ' · ' : ''}<a href={`/artist/${artist.id}`}>{name}</a></React.Fragment>; })}</div>}
         </section>
         <section className="era-domain">
           <h2><span>٣</span> المسرح</h2>
@@ -948,12 +950,12 @@ function Era({ id }) {
             ? <EraParagraphs value={profile.theater} />
             : <EraParagraphs value="كان المسرح مصدراً أساسياً للممثلين والدراما واللغة البصرية في المشهد المصري؛ وتدفقت خبراته إلى السينما والإذاعة والغناء طوال هذه المرحلة." />}
         </section>
-        {artists.length > 0 && <section className="era-overview"><h2>وجوه مرتبطة بهذا العام</h2><p>{artists.map((name,n) => { const artist = A.find(a => a.ar === name); return <React.Fragment key={name}>{n ? ' · ' : ''}{artist ? <a href={`#/artist/${artist.id}`}>{name}</a> : name}</React.Fragment>; })}</p></section>}
+        {artists.length > 0 && <section className="era-overview"><h2>وجوه مرتبطة بهذا العام</h2><p>{artists.map((name,n) => { const artist = A.find(a => a.ar === name); return <React.Fragment key={name}>{n ? ' · ' : ''}{artist ? <a href={`/artist/${artist.id}`}>{name}</a> : name}</React.Fragment>; })}</p></section>}
       </div>
     </article>
     <p className="pn">
-      {i > 0 ? <a className="prev" href={`#/timeline/${years[i-1]}`}>→ {ERA_PROFILES[years[i-1]]?.title || `ذاكرة عام ${ar(years[i-1])}`}</a> : <span />}
-      {i < years.length - 1 ? <a className="next" href={`#/timeline/${years[i+1]}`}>{ERA_PROFILES[years[i+1]]?.title || `ذاكرة عام ${ar(years[i+1])}`} ←</a> : <span />}
+      {i > 0 ? <a className="prev" href={`/timeline/${years[i-1]}`}>→ {ERA_PROFILES[years[i-1]]?.title || `ذاكرة عام ${ar(years[i-1])}`}</a> : <span />}
+      {i < years.length - 1 ? <a className="next" href={`/timeline/${years[i+1]}`}>{ERA_PROFILES[years[i+1]]?.title || `ذاكرة عام ${ar(years[i+1])}`} ←</a> : <span />}
     </p>
   </section>;
 }
@@ -963,7 +965,7 @@ function About() {
     <p>سينماتيك أرشيف عام يجمع وجوه الغناء والسينما المصرية ويربط بينها: كل فنان بأعماله، وكل عمل بصنّاعه وسنته.</p><h2>كيف نكتب المعلومات</h2>
     <p>نكتب ما نتأكد منه فقط. التواريخ المختلف عليها تُكتب «حوالي»، وما لا يُعرف يُترك فارغًا بدل التخمين.</p><h2>المصادر والتراخيص</h2>
     <p>تُوثّق مصادر الصور وتراخيصها في قائمة المراجع. إذا لم تتوفر صورة موثوقة للفيلم نفسه، نستخدم صورة موثقة لبطل أو بطلة العمل. لا نستخدم صورًا مولّدة على أنها تاريخية. تُضاف كلمات الأغاني عند توافر نص موثوق وحقوق نشره. المشروع في مرحلة الإعداد وتُراجع معلوماته قبل النشر.</p>
-    <p><a href="#/sources">راجع قائمة المراجع والتراخيص</a></p></section>;
+    <p><a href="/sources">راجع قائمة المراجع والتراخيص</a></p></section>;
 }
 
 function Sources() {
@@ -1210,14 +1212,14 @@ function Sources() {
 }
 
 function NotFound() {
-  return <section className="view"><header className="head"><p className="kicker">٤٠٤</p><h1>هذه البطاقة غير موجودة</h1></header><p>ربما تغيّر الرابط. ابدأ من <a href="#/artists">الوجوه</a> أو <a href="#/works">الأعمال</a>، أو اضغط <kbd>/</kbd> للبحث.</p></section>;
+  return <section className="view"><header className="head"><p className="kicker">٤٠٤</p><h1>هذه البطاقة غير موجودة</h1></header><p>ربما تغيّر الرابط. ابدأ من <a href="/artists">الوجوه</a> أو <a href="/works">الأعمال</a>، أو اضغط <kbd>/</kbd> للبحث.</p></section>;
 }
 
 const allCards = [
-  ...A.map(a => [a.ar, a.en, `#/artist/${a.id}`, a.y, 'فنان']),
-  ...F.map(f => [f.ar, f.en, `#/film/${f.id}`, `${f.y} ${f.d} ${f.c}`, 'فيلم']),
-  ...P.map(p => [p.ar, p.en, `#/play/${p.id}`, [p.y, p.d, p.au, p.c].filter(Boolean).join(' '), 'مسرحية']),
-  ...S.map(s => [s.ar, s.en, `#/song/${s.id}`, [s.y, s.l, s.c, s.s].filter(Boolean).join(' '), 'أغنية'])
+  ...A.map(a => [a.ar, a.en, `/artist/${a.id}`, a.y, 'فنان']),
+  ...F.map(f => [f.ar, f.en, `/film/${f.id}`, `${f.y} ${f.d} ${f.c}`, 'فيلم']),
+  ...P.map(p => [p.ar, p.en, `/play/${p.id}`, [p.y, p.d, p.au, p.c].filter(Boolean).join(' '), 'مسرحية']),
+  ...S.map(s => [s.ar, s.en, `/song/${s.id}`, [s.y, s.l, s.c, s.s].filter(Boolean).join(' '), 'أغنية'])
 ];
 function searchCards(query) {
   const q = dg(nz(query.trim()));
@@ -1229,7 +1231,7 @@ function Search() {
   const [ready, setReady] = useState(false);
   useEffect(() => { let on = true; ensureRegistry().then(() => { if (on) setReady(true); }).catch(() => {}); return () => { on = false; }; }, []);
   const r = searchAll(q);
-  const random = () => { const all = allCards.map(i => i[2]); location.hash = all[Math.random() * all.length | 0]; };
+  const random = () => { const all = allCards.map(i => i[2]); navigate(all[Math.random() * all.length | 0]); };
   const show = q.trim().length > 0;
   return <section className="view"><header className="head"><p className="kicker">بحث في الفهرس</p><h1>ابحث</h1>
     <p className="lede">بحث واحد على {ar(stats.artists)} اسمًا، وعلى الأعمال المفصّلة وعلى {ar(stats.registryWorks)} عملًا في سجل الأعمال.</p>
@@ -1241,7 +1243,7 @@ function Search() {
     </div>
     {show && r.total === 0 && <p className="empty">لا نتائج</p>}
     {r.artists.length > 0 && <div className="resgroup"><h2>فنانون <span>{ar(r.artists.length)}</span></h2>
-      <ul className="res">{r.artists.map(a => <li key={a.id}><a href={`#/artist/${a.id}`}><b>{a.ar}</b><i>{a.en}</i><small>{a.r.map(x => K[x]).join(' · ')} · {a.y}</small></a></li>)}</ul></div>}
+      <ul className="res">{r.artists.map(a => <li key={a.id}><a href={`/artist/${a.id}`}><b>{a.ar}</b><i>{a.en}</i><small>{a.r.map(x => K[x]).join(' · ')} · {a.y}</small></a></li>)}</ul></div>}
     {r.works.length > 0 && <div className="resgroup"><h2>أعمال <span>{ar(r.works.length)}</span></h2>
       <ul className="res">{r.works.map(w => <li key={w.key}><a href={w.href}><b>{w.title}</b><i>{w.kind}</i><small>{yearLabel(w.year)} · {w.people.map(p => AM[p.id]?.ar).filter(Boolean).slice(0, 3).join(' · ')}</small></a></li>)}</ul></div>}
     {r.registry.length > 0 && <div className="resgroup"><h2>من سجل الأعمال <span>{ar(r.registry.length)}</span></h2>
@@ -1251,7 +1253,7 @@ function Search() {
 }
 
 function Footer() {
-  return <><footer className="foot"><div className="foot-grid"><div><h2>سينماتيك</h2><p>أرشيف ثقافي للغناء والسينما المصرية.</p></div><div><h2>الأقسام</h2><a href="#/artists">الوجوه</a><a href="#/works">الأعمال</a><a href="#/timeline">العصور</a></div><div><h2>عن المشروع</h2><a href="#/about">عن الأرشيف</a><a href="#/sources">المراجع والتراخيص</a><a href="#/search">بحث</a></div></div><p className="small">صور الأفلام وأبطالها موثقة المصدر والترخيص في قائمة المراجع.</p></footer><button className="top" aria-label="العودة لأعلى" onClick={() => scrollTo({top: 0, behavior: 'smooth'})}>↑</button></>;
+  return <><footer className="foot"><div className="foot-grid"><div><h2>سينماتيك</h2><p>أرشيف ثقافي للغناء والسينما المصرية.</p></div><div><h2>الأقسام</h2><a href="/artists">الوجوه</a><a href="/works">الأعمال</a><a href="/timeline">العصور</a></div><div><h2>عن المشروع</h2><a href="/about">عن الأرشيف</a><a href="/sources">المراجع والتراخيص</a><a href="/search">بحث</a></div></div><p className="small">صور الأفلام وأبطالها موثقة المصدر والترخيص في قائمة المراجع.</p></footer><button className="top" aria-label="العودة لأعلى" onClick={() => scrollTo({top: 0, behavior: 'smooth'})}>↑</button></>;
 }
 
 function QuickSearch({ open, onClose }) {
@@ -1261,7 +1263,7 @@ function QuickSearch({ open, onClose }) {
   useEffect(() => { if (open) setTimeout(() => document.querySelector('#oq')?.focus(), 0); }, [open]);
   useEffect(() => setSelected(0), [q]);
   if (!open) return null;
-  const choose = i => { location.hash = i[2]; onClose(); };
+  const choose = i => { navigate(i[2]); onClose(); };
   return <div className="ov" role="dialog" aria-modal="true" aria-label="بحث سريع" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div className="ovbox"><input id="oq" type="search" placeholder="اكتب اسمًا أو عنوانًا…" autoComplete="off" value={q} onChange={e => setQ(e.target.value)}
       onKeyDown={e => { if (e.key === 'ArrowDown') { e.preventDefault(); setSelected(v => results.length ? (v + 1) % results.length : 0); } if (e.key === 'ArrowUp') { e.preventDefault(); setSelected(v => results.length ? (v + results.length - 1) % results.length : 0); } if (e.key === 'Enter' && results[selected]) choose(results[selected]); }}/>
@@ -1271,12 +1273,13 @@ function QuickSearch({ open, onClose }) {
 }
 
 function App() {
-  const [, setHash] = useState(location.hash);
+  const [, setLoc] = useState(currentPath());
   const [quick, setQuick] = useState(false);
   useEffect(() => {
-    const update = () => { setHash(location.hash); scrollTo(0, 0); setQuick(false); };
-    addEventListener('hashchange', update);
-    return () => removeEventListener('hashchange', update);
+    const update = () => { setLoc(currentPath()); scrollTo(0, 0); setQuick(false); };
+    addEventListener('popstate', update);
+    const removeLinks = installLinkHandler();
+    return () => { removeEventListener('popstate', update); removeLinks(); };
   }, []);
   useEffect(() => {
     const onScroll = () => document.querySelector('.top')?.classList.toggle('show', scrollY > 600);
@@ -1295,14 +1298,14 @@ function App() {
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
   }, [quick]);
-  const parts = location.hash.replace('#/', '').split('/');
-  const route = parts[0] || 'home';
-  const id = parts[1];
+  const segs = currentPath().split('?')[0].split('/').filter(Boolean);
+  const route = segs[0] || 'home';
+  const id = segs[1];
   let view;
   if (route === 'home') view = <Home />;
   else if (route === 'artists') view = <Artists filter={id || 'all'} />;
   else if (route === 'faces') view = <Faces />;
-  else if (route === 'map') view = <MapView trail={parts.slice(1)} />;
+  else if (route === 'map') view = <MapView trail={segs.slice(1)} />;
   else if (route === 'artist') view = <Artist id={id} />;
   else if (route === 'works') view = <Works filter={id || 'all'} />;
   else if (route === 'film') view = <Film id={id} />;
@@ -1315,9 +1318,28 @@ function App() {
   else if (route === 'search') view = <Search />;
   else view = <NotFound />;
   useEffect(() => {
-    const names = route === 'artist' ? AM[id]?.ar : route === 'film' ? FM[id]?.ar : route === 'play' ? PM[id]?.ar : route === 'song' ? SM[id]?.ar : route === 'timeline' && id ? ERA_PROFILES[Number(id)]?.title : null;
-    const labels = { artists:'الوجوه', faces:'الوجوه', map:'خريطة العلاقات', works:'الأعمال', timeline:'العصور', search:'بحث', about:'عن الأرشيف', sources:'المراجع والتراخيص', nf:'غير موجود' };
-    document.title = route === 'home' ? 'سينماتيك — أرشيف الغناء والسينما المصرية' : `${names || labels[route] || 'غير موجود'} — سينماتيك`;
+    const m = metaFor(route, id, route === 'timeline' && id ? ERA_PROFILES[Number(id)]?.title : null);
+    const title = m.title, desc = m.desc, path = m.path, type = m.type, ld = m.ld;
+    const SITE = SITE_URL;
+    document.title = title;
+    const setMeta = (key, val, attr = 'name') => {
+      if (val == null) return;
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+      el.setAttribute('content', val);
+    };
+    setMeta('description', desc);
+    setMeta('robots', (route === 'nf' || ((route === 'artists' || route === 'works') && id)) ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    setMeta('og:title', title, 'property'); setMeta('og:description', desc, 'property');
+    setMeta('og:url', SITE + path, 'property'); setMeta('og:type', type, 'property');
+    setMeta('og:image', SITE + '/og-image.png', 'property'); setMeta('og:site_name', 'سينماتيك — Egyptian Golden Age', 'property');
+    setMeta('twitter:card', 'summary_large_image'); setMeta('twitter:title', title); setMeta('twitter:description', desc); setMeta('twitter:image', SITE + '/og-image.png');
+    let link = document.head.querySelector('link[rel="canonical"]');
+    if (!link) { link = document.createElement('link'); link.setAttribute('rel', 'canonical'); document.head.appendChild(link); }
+    link.setAttribute('href', SITE + path);
+    let ldEl = document.getElementById('page-ld');
+    if (!ldEl) { ldEl = document.createElement('script'); ldEl.type = 'application/ld+json'; ldEl.id = 'page-ld'; document.head.appendChild(ldEl); }
+    ldEl.textContent = JSON.stringify(ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: SITE + path, inLanguage: 'ar' });
   }, [route, id]);
   return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /></>;
 }
