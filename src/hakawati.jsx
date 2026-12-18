@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
 import { worksOf, searchAll, stats, birthYear } from './relations';
 import { narrationAudio } from './audio';
+import { navigate } from './router';
 import './hakawati.css';
 
 /* اسم البوت في مكان واحد: تغييره هنا يكفي. */
@@ -210,25 +211,16 @@ const SUGGESTIONS = [
   'أشهر أغنية له، وأسمعها',
 ];
 
-export default function Hakawati({ getImage }) {
-  const IMGREF = useRef(getImage);
-  IMGREF.current = getImage;
-  const [open, setOpen] = useState(false);
+function useChat(getImage) {
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
   const ctx = useRef({ artist: null });
   const timer = useRef(null);
-  const bodyRef = useRef(null);
-  const inputRef = useRef(null);
-
   useEffect(() => () => clearInterval(timer.current), []);
-  useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight; }, [msgs, streaming]);
-  useEffect(() => { if (open && inputRef.current) inputRef.current.focus(); }, [open]);
 
   const stop = () => {
-    clearInterval(timer.current);
-    timer.current = null;
+    clearInterval(timer.current); timer.current = null;
     setStreaming(false);
     setMsgs(m => m.map(x => (x.typing ? { ...x, typing: false } : x)));
   };
@@ -236,10 +228,11 @@ export default function Hakawati({ getImage }) {
   const ask = async text => {
     const q = String(text || '').trim();
     if (!q || streaming) return;
-    const local = answerFor(q, ctx.current, IMGREF.current);
+    const local = answerFor(q, ctx.current, getImage);
     let answer = local;
     const botId = 'b' + Date.now();
-    setMsgs(m => [...m, { id: 'u' + Date.now(), who: 'me', text: q }, { id: botId, who: 'bot', text: '', full: '', chip: local.chip, narration: local.narration, image: local.image, typing: true }]);
+    setMsgs(m => [...m, { id: 'u' + Date.now(), who: 'me', text: q },
+      { id: botId, who: 'bot', text: '', chip: local.chip, narration: local.narration, image: local.image, typing: true }]);
     setInput('');
     setStreaming(true);
     try {
@@ -250,7 +243,13 @@ export default function Hakawati({ getImage }) {
         body: JSON.stringify({ q, archive: archiveFor(q, ctx.current), history: msgs.slice(-4).map(m => ({ role: m.who === 'me' ? 'user' : 'bot', text: m.text })) }),
       });
       clearTimeout(t);
-      if (r.ok) { const d = await r.json(); if (d && d.text) { const outside = /مش من الأرشيف|ليس من الأرشيف/.test(d.text); answer = { ...local, text: d.text, chip: outside ? null : local.chip, image: local.image }; } }
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.text) {
+          const outside = /مش من الأرشيف|ليس من الأرشيف/.test(d.text);
+          answer = { ...local, text: d.text, chip: outside ? null : local.chip, image: local.image };
+        }
+      }
     } catch (e) { /* المفتاح ناقص أو الشبكة وقعت: نكمّل بالرد المحلي */ }
     let i = 0;
     timer.current = setInterval(() => {
@@ -265,98 +264,94 @@ export default function Hakawati({ getImage }) {
     }, 18);
   };
 
-  const onKey = e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input); }
-    if (e.key === 'Escape') setOpen(false);
-  };
+  return { msgs, input, setInput, streaming, ask, stop };
+}
 
-  const playNarration = url => {
-    const el = new Audio(url);
-    el.play().catch(() => {});
-  };
-
-  if (!open) {
-    return (
-      <button className="hk-launch" onClick={() => setOpen(true)} aria-label={`افتح ${BOT_NAME}`}>
-        <img src="/hakawati-mark.png" alt="" />
-      </button>
-    );
-  }
-
+function Message({ m }) {
   return (
-    <section className="hk" role="dialog" aria-label={`${BOT_NAME} — ${BOT_SUB}`}>
-      <header className="hk-head">
-        <span className="hk-badge"><img src="/hakawati-mark.png" alt="" /></span>
-        <span>
-          <span className="hk-title">{BOT_NAME}</span>
-          <span className="hk-sub" style={{ display: 'block' }}>{BOT_SUB}</span>
-        </span>
-        <button className="hk-close" onClick={() => setOpen(false)} aria-label="إغلاق">×</button>
-      </header>
+    <div className={`hk-row ${m.who}`}>
+      {m.who === 'bot' && <span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span>}
+      <div className="hk-bubble">
+        {m.who === 'bot' && <div className="hk-who">{BOT_NAME}<span>· من الأرشيف</span></div>}
+        {m.text}
+        {m.typing && <span className="hk-caret">▌</span>}
+        {!m.typing && m.image && (
+          <figure className="hk-fig">
+            <img src={m.image.src} alt={m.image.alt} loading="lazy" width="800" height="1000" />
+            <figcaption>{m.image.caption}</figcaption>
+          </figure>
+        )}
+        {!m.typing && m.chip && (
+          <div className="hk-chip"><span>◆</span><a href={`#${m.chip.href}`}>{m.chip.label}</a></div>
+        )}
+        {!m.typing && m.narration && (
+          <div className="hk-player">
+            <button onClick={() => { const el = new Audio(m.narration.url); el.play().catch(() => {}); }} aria-label={`تشغيل ${m.narration.title}`}>▶</button>
+            <span>{m.narration.title} · تعليق صوتي</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
-      <div className="hk-body" ref={bodyRef}>
-        {msgs.length === 0 && (
+function Composer({ input, setInput, onSend, streaming, onStop }) {
+  const ref = useRef(null);
+  useEffect(() => { const el = ref.current; if (!el) return; el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 160) + 'px'; }, [input]);
+  const key = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(input); } };
+  return (
+    <div className="hk-composer">
+      <textarea ref={ref} className="hk-input" rows={1} value={input} onChange={e => setInput(e.target.value)} onKeyDown={key}
+        placeholder="اسأل عن فنان أو فيلم أو أغنية…" aria-label="سؤالك" />
+      {streaming
+        ? <button className="hk-stop" onClick={onStop} aria-label="إيقاف">■</button>
+        : <button className="hk-send" onClick={() => onSend(input)} aria-label="إرسال">↑</button>}
+    </div>
+  );
+}
+
+export default function Hakawati() {
+  return (
+    <button className="hk-launch" onClick={() => navigate('/hakawati')} aria-label={`افتح صفحة ${BOT_NAME}`}>
+      <img src="/hakawati-mark.png" alt="" />
+    </button>
+  );
+}
+
+export function HakawatiPage({ getImage }) {
+  const { msgs, input, setInput, streaming, ask, stop } = useChat(getImage);
+  const endRef = useRef(null);
+  const autoRef = useRef(true);
+  useEffect(() => { if (autoRef.current && endRef.current) endRef.current.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, [msgs, streaming]);
+  const onScroll = e => {
+    const el = e.currentTarget;
+    autoRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+  };
+  return (
+    <section className="view hk-page">
+      <header className="head">
+        <p className="kicker">مساعد الأرشيف</p>
+        <h1>حكواتي</h1>
+        <p className="lede">اسأل عن أي فنان أو فيلم أو أغنية في أرشيف سينماتيك، وأنا أحكي لك من السجل.</p>
+      </header>
+      <div className="hk-thread" onScroll={onScroll}>
+        {msgs.length === 0 ? (
           <div className="hk-empty">
             <span className="hk-big"><img src="/hakawati-mark.png" alt="" /></span>
             <h3>أهلًا، أنا {BOT_NAME}.</h3>
             <p>أحكي لك من أرشيف سينماتيك: فنان، فيلم، أغنية، أو حكاية من الزمن الجميل. اسأل وأنا أروي.</p>
-            {SUGGESTIONS.map(s => (
-              <button key={s} className="hk-sug" onClick={() => ask(s)}>{s}<i>↖</i></button>
-            ))}
+            {SUGGESTIONS.map(s => <button key={s} className="hk-sug" onClick={() => ask(s)}>{s}<i>↖</i></button>)}
           </div>
-        )}
-        {msgs.map(m => (
-          <div key={m.id} className={`hk-row ${m.who}`}>
-            {m.who === 'bot' && <span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span>}
-            <div className="hk-bubble">
-              {m.who === 'bot' && <div className="hk-who">{BOT_NAME}<span>· من الأرشيف</span></div>}
-              {m.text}
-              {m.typing && <span className="hk-caret">▌</span>}
-              {!m.typing && m.image && (
-                <figure className="hk-fig">
-                  <img src={m.image.src} alt={m.image.alt} loading="lazy" />
-                  <figcaption>{m.image.caption}</figcaption>
-                </figure>
-              )}
-              {!m.typing && m.chip && (
-                <div className="hk-chip">
-                  <span>◆</span>
-                  <a href={`#${m.chip.href}`} onClick={() => setOpen(false)}>{m.chip.label}</a>
-                </div>
-              )}
-              {!m.typing && m.narration && (
-                <div className="hk-player">
-                  <button onClick={() => playNarration(m.narration.url)} aria-label={`تشغيل ${m.narration.title}`}>▶</button>
-                  <span>{m.narration.title} · تعليق صوتي</span>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-        {streaming && (
-          <div className="hk-row bot">
-            <span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span>
-            <div className="hk-bubble"><span className="hk-dots"><i /><i /><i /></span></div>
-          </div>
+        ) : (
+          <>
+            {msgs.map(m => <Message key={m.id} m={m} />)}
+            {streaming && <div className="hk-row bot"><span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span><div className="hk-bubble"><span className="hk-dots"><i /><i /><i /></span></div></div>}
+            <div ref={endRef} />
+          </>
         )}
       </div>
-
-      <div className="hk-foot">
-        <textarea
-          ref={inputRef}
-          className="hk-input"
-          rows={1}
-          placeholder="اسأل عن فنان أو فيلم أو أغنية…"
-          value={input}
-          onChange={e => setInput(e.target.value)}
-          onKeyDown={onKey}
-          aria-label="سؤالك"
-        />
-        {streaming
-          ? <button className="hk-stop" onClick={stop} aria-label="إيقاف">■</button>
-          : <button className="hk-send" onClick={() => ask(input)} aria-label="إرسال">↑</button>}
-      </div>
-      <div className="hk-note">الأجوبة من أرشيف سينماتيك · {ar(stats.artists)} فنان · {ar(stats.songs)} تسجيل</div>
+      <Composer input={input} setInput={setInput} onSend={ask} streaming={streaming} onStop={stop} />
+      <p className="hk-note">الأجوبة من أرشيف سينماتيك · {ar(stats.artists)} فنان · {ar(stats.songs)} تسجيل</p>
     </section>
   );
 }

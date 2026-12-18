@@ -4,7 +4,7 @@ import { A, F as FILMS, S as SONGS, P as PLAYS } from './data';
 import { metaFor, SITE as SITE_URL } from './seo';
 import { currentPath, parse, navigate, installLinkHandler } from './router';
 import { narrationAudio } from './audio';
-import Hakawati from './hakawati';
+import Hakawati, { HakawatiPage } from './hakawati';
 import './styles.css';
 import { collaboratorsOf, worksOf, workMeta, searchAll, decadeBuckets, decadeOf, workTypesOf, birthYear, ensureRegistry, stats } from './relations';
 
@@ -325,6 +325,7 @@ function Header({ openQuick }) {
       <a href="/faces" aria-current={mapped === 'faces' || mapped === 'artists' ? 'page' : undefined}>الوجوه</a>
       <a href="/works" aria-current={mapped === 'works' ? 'page' : undefined}>الأعمال</a>
       <a href="/timeline" aria-current={mapped === 'timeline' ? 'page' : undefined}>العصور</a>
+      <a href="/hakawati" aria-current={mapped === 'hakawati' ? 'page' : undefined}>حكواتي</a>
       <a id="sb" href="/search" aria-current={mapped === 'search' ? 'page' : undefined} onClick={e => { e.preventDefault(); openQuick(); }}>بحث</a>
     </nav>
   </header>;
@@ -1484,6 +1485,7 @@ function App() {
   else if (route === 'map') view = <MapView trail={segs.slice(1)} />;
   else if (route === 'artist') view = <Artist id={id} />;
   else if (route === 'works') view = <Works filter={id || 'all'} />;
+  else if (route === 'hakawati') view = <HakawatiPage getImage={k => IMG[k]} />;
   else if (route === 'film') view = <Film id={id} />;
   else if (route === 'play') view = <Play id={id} />;
   else if (route === 'song') view = <Song id={id} />;
@@ -1518,7 +1520,7 @@ function App() {
     if (!ldEl) { ldEl = document.createElement('script'); ldEl.type = 'application/ld+json'; ldEl.id = 'page-ld'; document.head.appendChild(ldEl); }
     ldEl.textContent = JSON.stringify(ld || { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: SITE + path, inLanguage: 'ar' });
   }, [route, id]);
-  return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /><Hakawati getImage={k => IMG[k]} /></>;
+  return <><a className="skip" href="#main" onClick={e => {e.preventDefault(); document.querySelector('#main')?.focus();}}>تخطَّ إلى المحتوى</a><Header openQuick={() => setQuick(true)} /><main id="main" tabIndex="-1">{view}</main><Footer /><QuickSearch open={quick} onClose={() => setQuick(false)} /><Hakawati /></>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);

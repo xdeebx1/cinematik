@@ -91,3 +91,22 @@
   background:color-mix(in srgb,var(--ink) 8%,var(--paper));filter:grayscale(1) contrast(1.02)}
 .hk-fig figcaption{font-family:var(--f-display);font-size:.95rem;color:var(--oxblood);text-align:center;padding:.35rem .2rem .15rem}
 @media (max-width:520px){ .hk-fig img{aspect-ratio:4/5} .hk-fig figcaption{font-size:1.05rem} }
+
+/* ===== صفحة حكواتي ===== */
+.hk-page{max-width:52rem;margin:0 auto;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2rem) 0}
+.hk-page .head{margin-bottom:1.2rem}
+.hk-page .head h1{font-family:var(--f-display);font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.15}
+.hk-page .head .lede{color:var(--ink-2);font-size:1rem}
+.hk-thread{border:1px solid var(--brass);background:color-mix(in srgb,var(--paper) 92%,#fff);padding:1rem;
+  min-height:44vh;max-height:min(58vh,34rem);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.85rem}
+.hk-thread .hk-bubble{max-width:min(34rem,92%)}
+.hk-composer{display:flex;gap:.5rem;align-items:flex-end;padding:.7rem 0 .5rem;background:var(--paper);position:sticky;bottom:0}
+.hk-composer .hk-input{flex:1}
+.hk-page .hk-note{padding-bottom:1.2rem}
+.hk-page .hk-sug{max-width:32rem;margin-inline:auto}
+.hk-page .hk-empty{margin:auto;max-width:34rem}
+@media (max-width:520px){
+  .hk-page{padding:1rem .9rem 0}
+  .hk-thread{max-height:none;min-height:56vh;padding:.85rem;border-inline:0;border-radius:0}
+  .hk-page .hk-head-wrap{display:none}
+}
