@@ -1126,15 +1126,6 @@
 - الترخيص: CC BY-SA ٤٫٠
 - ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
 
-## سميرة أحمد
-
-- الملف المحلي: `public/images/artist-samira.jpg`
-- ملف المصدر: https://commons.wikimedia.org/wiki/File:Samira_Ahmed_(Enhanced_Version).png
-- الصورة الأصلية: https://commons.wikimedia.org/wiki/Special:FilePath/Samira_Ahmed_%28Enhanced_Version%29.png
-- المؤلف: AI App؛ Masry1973
-- الترخيص: الملكية العامة
-- ملاحظة: الصورة هي الصورة المعتمدة للشخص في ويكي بيانات (خاصية P18)، ومصدرها ملف على ويكيميديا كومنز.
-
 ## إستيفان روستي
 
 - الملف المحلي: `public/images/artist-estefan.jpg`
