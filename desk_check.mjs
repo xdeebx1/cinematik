@@ -1,0 +1,20 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox']});
+const p = await b.newPage();
+await p.setViewport({width:1280,height:800});
+await p.goto('http://127.0.0.1:4191/artist/halim',{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,400));
+await p.evaluate(()=>{ const n=document.querySelector('.name'); n&&n.scrollIntoView({block:'center'}); });
+await new Promise(r=>setTimeout(r,400));
+console.log('1280', JSON.stringify(await p.evaluate(()=>{
+  const l=document.querySelector('.hk-launch'), c=document.querySelector('.chatbtn');
+  const r=l&&l.getBoundingClientRect(); const n=document.querySelector('.name').getBoundingClientRect();
+  const hit=(a,b)=> a&&b&&!(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom);
+  return {launch: r&&{top:Math.round(r.top),left:Math.round(r.left),w:Math.round(r.width)}, launchDisplay:l?getComputedStyle(l).display:'none', chatDisplay:c?getComputedStyle(c).display:'absent', nameRight:Math.round(n.right), overlap:hit(r,n)};
+})));
+await p.screenshot({path:'/downloads/fix-1280-halim.png'});
+const q = await b.newPage(); await q.setViewport({width:390,height:844});
+await q.goto('http://127.0.0.1:4191/hakawati',{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,500));
+console.log('hakawati390', JSON.stringify(await q.evaluate(()=>({chat:!!document.querySelector('.chatbtn'), launch:!!document.querySelector('.hk-launch')}))));
+await b.close();

@@ -320,7 +320,10 @@ function Header({ openQuick }) {
   useEffect(() => setOpen(false), [route]);
   return <header className="bar">
     <a className="mark" href="/" aria-label="الرئيسية"><b>سينماتيك</b><i>Egyptian Golden Age</i></a>
-    <button className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(v => !v)}>القائمة</button>
+    <div className="barl">
+      <button className="menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(v => !v)}>القائمة</button>
+      {route !== 'hakawati' && <a className="chatbtn" href="/hakawati" aria-label="افتح حكواتي">حكواتي</a>}
+    </div>
     <nav id="nav" className={open ? 'open' : ''} aria-label="التصفح الرئيسي">
       <a href="/faces" aria-current={mapped === 'faces' || mapped === 'artists' ? 'page' : undefined}>الوجوه</a>
       <a href="/works" aria-current={mapped === 'works' ? 'page' : undefined}>الأعمال</a>

@@ -239,6 +239,8 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 
 /* ===== Navigation & chrome ===== */
 .menu{display:none;font:inherit;background:none;border:1px solid var(--ink);padding:.3rem .9rem;cursor:pointer;color:inherit}
+.barl{display:flex;align-items:center;gap:.5rem}
+.chatbtn{display:none;font:inherit;font-size:.9rem;text-decoration:none;border:1px solid var(--brass);color:var(--oxblood);padding:.3rem .9rem;align-items:center}
 .crumb{font-size:.85rem;color:var(--ink-2);margin-bottom:var(--s3)}
 .crumb a{text-decoration:none}.crumb span{margin-inline:.5rem;color:var(--brass)}
 .pn{display:flex;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s2);border-top:var(--line);font-size:.95rem}
@@ -293,6 +295,7 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 @media (max-width:40rem){
   .top.show{display:block}
   .menu{display:inline-block}
+  .chatbtn{display:inline-flex}
   nav{display:none;flex-direction:column;gap:.2rem}nav.open{display:flex}
   .foot-grid{grid-template-columns:1fr;gap:var(--s2)}
 }

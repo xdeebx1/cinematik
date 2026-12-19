@@ -142,3 +142,6 @@ html.hk-lock .hk-launch{display:none}
   .hk-head-compact .kicker{font-size:.72rem}
   .hk-thread{border:1px solid var(--brass)}
 }
+
+/* على الموبايل الزر بيسيب مكانه العائم ويروح للهيدر، عشان مايغطّيش الاسم في أي وضع تمرير */
+@media (max-width:40rem){.hk-launch{display:none!important}}

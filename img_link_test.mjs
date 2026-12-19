@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const p = await b.newPage(); await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+await p.goto('http://localhost:4191/hakawati', { waitUntil: 'networkidle2' });
+const ask = async (q, ms = 2400) => { const i = await p.$('input,textarea'); await i.click({ clickCount: 3 }); await i.type(q); await p.keyboard.press('Enter'); await new Promise(r => setTimeout(r, ms));
+  return p.evaluate(() => { const rows = [...document.querySelectorAll('.hk-row.bot')]; const last = rows[rows.length - 1];
+    return { links: [...last.querySelectorAll('.hk-links a')].map(a => a.textContent), figs: [...last.querySelectorAll('.hk-fig img')].map(i => i.getAttribute('src')), cap: [...last.querySelectorAll('.hk-fig figcaption')].map(c => c.textContent) }; }); };
+for (const q of ['هاتلي لينك أغنية الأطلال', 'هاتلي بروفايل عادل إمام']) console.log(q, '→', JSON.stringify(await ask(q)));
+await p.screenshot({ path: '/tmp/img-link-phone.png' });
+await b.close();
