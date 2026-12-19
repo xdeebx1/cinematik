@@ -203,11 +203,12 @@ function linksFor(idx, q, context, force) {
     || (context ? firstNamed(idx, context) : null)
     || null;
   const out = [];
-  if (song) out.push({ label: `أغنية ${song.ar}`, href: `/song/${song.id}` });
-  else if (film) out.push({ label: `فيلم ${film.ar}`, href: `/film/${film.id}` });
+  const singer = song && song.singer ? idx.artists.find(a => norm(a.ar) === norm(song.singer)) : null;
+  if (song) out.push({ label: `أغنية ${song.ar}`, href: `/song/${song.id}`, img: singer && singer.img ? singer.img : null, cap: song.singer || song.ar });
+  else if (film) out.push({ label: `فيلم ${film.ar}`, href: `/film/${film.id}`, img: null, cap: film.ar });
   if (person) {
     const wantsWorks = /(أعمال|اعمال|فيلموغرافيا)/u.test(q);
-    out.push({ label: `${wantsWorks ? 'أعمال' : 'بروفايل'} ${person.ar}`, href: `/artist/${person.id}` });
+    out.push({ label: `${wantsWorks ? 'أعمال' : 'بروفايل'} ${person.ar}`, href: `/artist/${person.id}`, img: person.img || null, cap: person.ar });
   }
   return out.slice(0, 3);
 }

@@ -94,7 +94,15 @@ function useChat(getImage) {
   return { msgs, input, setInput, streaming, ask, stop };
 }
 
-function Message({ m }) {
+function linkImage(href, getImage) {
+  const m = String(href || '').match(/^\/(artist|song|film|play)\/([^#?]+)/);
+  if (!m || !getImage) return null;
+  const img = getImage(`${m[1] === 'artist' ? 'artist' : m[1]}:${m[2]}`);
+  if (!img || !img.u) return null;
+  return { src: img.u, alt: img.alt || '' };
+}
+
+function Message({ m, getImage }) {
   return (
     <div className={`hk-row ${m.who}`}>
       {m.who === 'bot' && <span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span>}
@@ -108,11 +116,25 @@ function Message({ m }) {
             <figcaption>{m.image.caption}</figcaption>
           </figure>
         )}
-        {!m.typing && m.links && (
-          <div className="hk-links">
-            {m.links.map(l => <a key={l.href} href={`#${l.href}`}>{l.label}</a>)}
-          </div>
-        )}
+        {!m.typing && m.links && (() => {
+          const first = m.links[0];
+          const img = (first && first.img ? { src: first.img, alt: first.cap || '' } : null) || linkImage(first && first.href, getImage);
+          const showImg = img && !(m.image && m.image.src === img.src);
+          const label = (first && first.cap) || String(first && first.label || '').replace(/^(بروفايل|أعمال|أغنية|فيلم)\s+/u, '');
+          return (
+            <>
+              {showImg && (
+                <figure className="hk-fig hk-fig-link">
+                  <img src={img.src} alt={img.alt || label} loading="lazy" width="800" height="1000" />
+                  <figcaption>{label}</figcaption>
+                </figure>
+              )}
+              <div className="hk-links">
+                {m.links.map(l => <a key={l.href} href={`#${l.href}`}>{l.label}</a>)}
+              </div>
+            </>
+          );
+        })()}
         {!m.typing && m.chip && (
           <div className="hk-chip"><span>◆</span><a href={`#${m.chip.href}`}>{m.chip.label}</a></div>
         )}
@@ -206,7 +228,7 @@ export function HakawatiPage({ getImage }) {
           </div>
         ) : (
           <>
-            {msgs.map(m => <Message key={m.id} m={m} />)}
+            {msgs.map(m => <Message key={m.id} m={m} getImage={getImage} />)}
             {streaming && <div className="hk-row bot"><span className="hk-av"><img src="/hakawati-mark.png" alt="" /></span><div className="hk-bubble"><span className="hk-dots"><i /><i /><i /></span></div></div>}
             <div ref={endRef} />
           </>
