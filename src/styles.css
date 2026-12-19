@@ -305,6 +305,10 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
 .clear{font:inherit;font-size:.85rem;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--oxblood)}
 .empty{margin-top:var(--s3);color:var(--ink-2)}
 .share{margin-top:var(--s3)}
+.pagetop{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)}
+.pagetop .crumb{margin-bottom:0}
+.share-top{margin:0;position:relative}
+.share-top .shbox{position:absolute;inset-inline-start:0;top:calc(100% + .4rem);z-index:8;background:var(--paper-2);box-shadow:0 10px 24px #14110f26}
 .sh{font:inherit;font-size:.9rem;padding:.4rem 1.1rem;background:none;border:1px solid var(--ink);cursor:pointer;color:inherit}
 .sh:hover{background:var(--ink);color:var(--paper)}
 .shbtn[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
