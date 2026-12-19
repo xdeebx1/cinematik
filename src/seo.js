@@ -2,7 +2,10 @@ import { A, F, S, P } from './data.js';
 
 export const SITE = 'https://egyptiangoldenage.vercel.app';
 const K = { sing: 'الغناء', act: 'التمثيل', dir: 'الإخراج', comp: 'التلحين', lyr: 'كتابة الكلمات' };
-const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const ar = n => (n == null || String(n).trim() === '' ? '' : String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]));
+// قيمة موجودة فعلًا: مفيش null ولا undefined ولا نص فاضي يتكتب في عنوان أو وصف.
+const has = v => v != null && String(v).trim() !== '' && String(v).trim() !== 'undefined' && String(v).trim() !== 'null';
+const yearBit = y => (has(y) ? ` (${ar(y)})` : '');
 const AM = Object.fromEntries(A.map(x => [x.id, x]));
 const FM = Object.fromEntries(F.map(x => [x.id, x]));
 const PM = Object.fromEntries(P.map(x => [x.id, x]));
@@ -31,20 +34,31 @@ export function metaFor(route, id, eraTitle) {
   if (a) {
     title = `${a.ar} — سينماتيك`; path = `/artist/${a.id}`; type = 'profile';
     img = `${SITE}/images/share/artist-${a.id}.jpg`;
-    desc = `${a.ar} (${a.en}) — ${a.r.map(x => K[x]).join(' · ')}. ${a.y}. ${a.t}`.slice(0, 300);
-    ld = { '@context': 'https://schema.org', '@type': 'Person', name: a.ar, alternateName: a.en, description: a.t, url: SITE + path, jobTitle: a.r.map(x => K[x]).join(' · '), ...(a.birthPlace ? { birthPlace: a.birthPlace } : {}), ...(a.sources && a.sources.length ? { sameAs: a.sources } : {}) };
+    const roles = (a.r || []).map(x => K[x]).filter(Boolean).join(' · ');
+    const name = has(a.en) ? `${a.ar} (${a.en})` : a.ar;
+    const head = has(roles) ? `${name} — ${roles}` : name;
+    desc = `${head}${has(a.y) ? `. ${a.y}` : ''}${has(a.t) ? `. ${String(a.t).replace(/\.+$/u, '')}` : ''}.`.slice(0, 300);
+    ld = { '@context': 'https://schema.org', '@type': 'Person', name: a.ar, ...(has(a.en) ? { alternateName: a.en } : {}), ...(has(a.t) ? { description: a.t } : {}), url: SITE + path, ...(has(roles) ? { jobTitle: roles } : {}), ...(a.birthPlace ? { birthPlace: a.birthPlace } : {}), ...(a.sources && a.sources.length ? { sameAs: a.sources } : {}) };
   } else if (f) {
-    title = `${f.ar} (${ar(f.y)}) — سينماتيك`; path = `/film/${f.id}`; type = 'video.movie';
-    desc = `فيلم «${f.ar}» (${ar(f.y)}) من إخراج ${f.d}، بطولة ${f.c}. صفحته على سينماتيك.`.slice(0, 300);
-    ld = { '@context': 'https://schema.org', '@type': 'Movie', name: f.ar, alternateName: f.en, datePublished: String(f.y), director: { '@type': 'Person', name: f.d }, actor: (f.c || '').split('،').filter(Boolean).map(n => ({ '@type': 'Person', name: n })), url: SITE + path };
+    const yb = yearBit(f.y);
+    title = `${f.ar}${yb} — سينماتيك`; path = `/film/${f.id}`; type = 'video.movie';
+    desc = `فيلم «${f.ar}»${yb}${has(f.d) ? ` من إخراج ${f.d}` : ''}${has(f.c) ? `، بطولة ${f.c}` : ''}. صفحته على سينماتيك.`.slice(0, 300);
+    const cast = (f.c || '').split('،').filter(Boolean).map(n => ({ '@type': 'Person', name: n }));
+    ld = { '@context': 'https://schema.org', '@type': 'Movie', name: f.ar, ...(has(f.en) ? { alternateName: f.en } : {}), ...(has(f.y) ? { datePublished: String(f.y) } : {}), ...(has(f.d) ? { director: { '@type': 'Person', name: f.d } } : {}), ...(cast.length ? { actor: cast } : {}), url: SITE + path };
   } else if (p) {
-    title = `${p.ar} (${ar(p.y)}) — سينماتيك`; path = `/play/${p.id}`; type = 'article';
-    desc = `مسرحية «${p.ar}» (${ar(p.y)}) إخراج ${p.d}، بطولة ${p.c}. صفحتها على سينماتيك.`.slice(0, 300);
-    ld = { '@context': 'https://schema.org', '@type': 'TheaterEvent', name: p.ar, startDate: String(p.y), director: { '@type': 'Person', name: p.d }, url: SITE + path };
+    const yb = yearBit(p.y);
+    title = `${p.ar}${yb} — سينماتيك`; path = `/play/${p.id}`; type = 'article';
+    desc = `مسرحية «${p.ar}»${yb}${has(p.d) ? ` إخراج ${p.d}` : ''}${has(p.c) ? `، بطولة ${p.c}` : ''}. صفحتها على سينماتيك.`.slice(0, 300);
+    ld = { '@context': 'https://schema.org', '@type': 'TheaterEvent', name: p.ar, ...(has(p.y) ? { startDate: String(p.y) } : {}), ...(has(p.d) ? { director: { '@type': 'Person', name: p.d } } : {}), url: SITE + path };
   } else if (g) {
-    title = `${g.ar} (${ar(g.y)}) — سينماتيك`; path = `/song/${g.id}`; type = 'music.song';
-    desc = `أغنية «${g.ar}» (${ar(g.y)})، غناء ${g.s || '—'}، ألحان ${g.c || '—'}، كلمات ${g.l || '—'}. صفحتها على سينماتيك.`.slice(0, 300);
-    ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: g.ar, datePublished: String(g.y), byArtist: g.s ? { '@type': 'Person', name: g.s } : undefined, composer: g.c ? { '@type': 'Person', name: g.c } : undefined, lyricist: g.l ? { '@type': 'Person', name: g.l } : undefined, url: SITE + path };
+    const yb = yearBit(g.y);
+    title = `${g.ar}${yb} — سينماتيك`; path = `/song/${g.id}`; type = 'music.song';
+    const credits = [];
+    if (has(g.s)) credits.push(`غناء ${g.s}`);
+    if (has(g.c)) credits.push(`ألحان ${g.c}`);
+    if (has(g.l)) credits.push(`كلمات ${g.l}`);
+    desc = `أغنية «${g.ar}»${yb}${credits.length ? `، ${credits.join('، ')}` : ''}. صفحتها على سينماتيك.`.slice(0, 300);
+    ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: g.ar, ...(has(g.y) ? { datePublished: String(g.y) } : {}), ...(has(g.s) ? { byArtist: { '@type': 'Person', name: g.s } } : {}), ...(has(g.c) ? { composer: { '@type': 'Person', name: g.c } } : {}), ...(has(g.l) ? { lyricist: { '@type': 'Person', name: g.l } } : {}), url: SITE + path };
   } else if (route === 'timeline' && id) {
     title = `${eraTitle || 'العصور'} — سينماتيك`; path = `/timeline/${id}`; type = 'article';
     desc = `${eraTitle || 'عصر'} من عصور السينما والغناء المصري على سينماتيك.`.slice(0, 300);

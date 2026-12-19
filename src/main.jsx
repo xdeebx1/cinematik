@@ -817,6 +817,7 @@ function Artist({ id }) {
   const i = A.indexOf(a);
   const [wIndex, setWIndex] = useState(null);
   useEffect(() => { let on = true; Promise.all([ensureRegistry(), import('./works.js')]).then(([, mod]) => { if (on) setWIndex(mod.W); }).catch(() => {}); return () => { on = false; }; }, []);
+  const roles = (a.r || []).map(x => K[x]).filter(Boolean).join(' · ');
   const works = a.w.map(x => {
     const kind = x[0];
     if (kind === 'p') {
@@ -846,14 +847,14 @@ function Artist({ id }) {
   const hasWorks = filmWorks.length > 0 || playWorks.length > 0 || nonFilmWorks.length > 0 || moreWorks.length > 0 || a.r.includes('act');
   return <section className="view"><div className="pagetop"><Crumb section="/artists" title="الوجوه" current={a.ar} /><ShareAndTail place="top" type="artist" title={a.ar} /></div>
     <article className={narrationAudio[a.id] ? 'profile has-card' : 'profile'}><Placeholder label={`صورة ${a.ar}`} cls="portrait" itemKey={`artist:${a.id}`} /><div className="profile-text">
-      <p className="kicker">بطاقة {no(i)} · {a.r.map(x => K[x]).join(' · ')}</p><h1>{a.ar}</h1><p className="latin">{a.en}</p><p className="pull">{a.t}</p>
+      <p className="kicker">بطاقة {no(i)}{roles ? ` · ${roles}` : ''}</p><h1>{a.ar}</h1><p className="latin">{a.en}</p><p className="pull">{a.t}</p>
       <dl className="facts">
-        <div><dt>السنوات</dt><dd>{a.y}</dd></div>
+        {a.y && <div><dt>السنوات</dt><dd>{a.y}</dd></div>}
         {a.birthPlace && <div><dt>مكان الميلاد</dt><dd>{a.birthPlace}</dd></div>}
         {a.realName && <div><dt>الاسم الحقيقي</dt><dd>{a.realName}</dd></div>}
         {a.nickname && <div><dt>اسم الشهرة</dt><dd>{a.nickname}</dd></div>}
         {a.deathPlace && <div><dt>مكان الوفاة</dt><dd>{a.deathPlace}</dd></div>}
-        <div><dt>المجال</dt><dd>{a.r.map(x => K[x]).join(' · ')}</dd></div>
+        {roles && <div><dt>المجال</dt><dd>{roles}</dd></div>}
       </dl>
       <div className="artist-flow">
       <PaperCard id="bio" title={<>{a.ar}<VerifiedBadge /></>} head="سيرة مكتوبة" tabs={<nav className="biocard-tabs" aria-label="أقسام البطاقة">
@@ -893,11 +894,11 @@ function Film({ id }) {
   const samePlay = P.find(p => p.ar === f.ar);
   return <section className="view"><div className="pagetop"><Crumb section="/works" title="الأعمال" current={f.ar} /><ShareAndTail place="top" type="film" title={f.ar} /></div>
     <article className="profile"><Placeholder label={`صورة ${f.ar}`} caption={IMG[`film:${f.id}`]?.alt} cls="portrait" itemKey={`film:${f.id}`} /><div className="profile-text">
-      <p className="kicker">بطاقة {no(i)} · فيلم</p><h1>{f.ar}</h1><p className="latin">{f.en}</p><p className="pull">فيلم مصري من إخراج {f.d}.</p>
-      <dl className="facts"><div><dt>إخراج</dt><dd><LinkName name={f.d} /></dd></div><div><dt>بطولة</dt><dd>{(f.c||'').split('،').filter(Boolean).map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</dd></div><div><dt>السنة</dt><dd>{ar(f.y)}</dd></div>{f.author && <div><dt>المؤلف أو المصدر الأدبي</dt><dd>{f.author}</dd></div>}</dl>
+      <p className="kicker">بطاقة {no(i)} · فيلم</p><h1>{f.ar}</h1><p className="latin">{f.en}</p><p className="pull">{f.d ? `فيلم مصري من إخراج ${f.d}.` : 'فيلم مصري.'}</p>
+      <dl className="facts">{f.d && <div><dt>إخراج</dt><dd><LinkName name={f.d} /></dd></div>}{f.c && <div><dt>بطولة</dt><dd>{(f.c||'').split('،').filter(Boolean).map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</dd></div>}{f.y != null && <div><dt>السنة</dt><dd>{ar(f.y)}</dd></div>}{f.author && <div><dt>المؤلف أو المصدر الأدبي</dt><dd>{f.author}</dd></div>}</dl>
       <Crew workKey={`f:${f.id}`} />
       {f.summary && <div className="sec"><h2>نبذة</h2><p>{f.summary}</p></div>}
-      {samePlay && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك مسرحية بالعنوان نفسه: <a href={`/play/${samePlay.id}`}>«{samePlay.ar}» ({ar(samePlay.y)})</a>، من إخراج <LinkName name={samePlay.d} />.</p></div>}
+      {samePlay && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك مسرحية بالعنوان نفسه: <a href={`/play/${samePlay.id}`}>«{samePlay.ar}»{samePlay.y != null ? ` (${ar(samePlay.y)})` : ''}</a>، من إخراج <LinkName name={samePlay.d} />.</p></div>}
     </div></article><ShareAndTail related={related} items={F} i={i} type="film" title={f.ar} /></section>;
 }
 
@@ -910,12 +911,12 @@ function Play({ id }) {
   const cast = (p.c || '').split('،').filter(Boolean);
   return <section className="view"><div className="pagetop"><Crumb section="/works" title="الأعمال" current={p.ar} /><ShareAndTail place="top" type="play" title={p.ar} /></div>
     <article className="profile"><Placeholder label={`صورة ${p.ar}`} cls="portrait" itemKey={`play:${p.id}`} /><div className="profile-text">
-      <p className="kicker">مسرحية · {ar(p.y)}</p><h1>{p.ar}</h1><p className="latin">{p.en}</p><p className="pull">مسرحية مصرية من إخراج {p.d}.</p>
-      <dl className="facts">{p.d && <div><dt>إخراج</dt><dd><LinkName name={p.d} /></dd></div>}{p.au && <div><dt>تأليف</dt><dd>{p.au}</dd></div>}{p.music && <div><dt>الموسيقى</dt><dd><LinkName name={p.music} /></dd></div>}<div><dt>سنة العرض</dt><dd>{ar(p.y)}</dd></div></dl>
+      <p className="kicker">مسرحية{p.y != null ? ` · ${ar(p.y)}` : ''}</p><h1>{p.ar}</h1><p className="latin">{p.en}</p><p className="pull">{p.d ? `مسرحية مصرية من إخراج ${p.d}.` : 'مسرحية مصرية.'}</p>
+      <dl className="facts">{p.d && <div><dt>إخراج</dt><dd><LinkName name={p.d} /></dd></div>}{p.au && <div><dt>تأليف</dt><dd>{p.au}</dd></div>}{p.music && <div><dt>الموسيقى</dt><dd><LinkName name={p.music} /></dd></div>}{p.y != null && <div><dt>سنة العرض</dt><dd>{ar(p.y)}</dd></div>}</dl>
       <Crew workKey={`p:${p.id}`} />
       {p.summary && <div className="sec"><h2>نبذة</h2><p>{p.summary}</p></div>}
       {cast.length > 0 && <div className="sec"><h2>من طاقمها</h2><p>{cast.map((name, n) => <React.Fragment key={name}>{n ? ' · ' : ''}<LinkName name={name} /></React.Fragment>)}</p></div>}
-      {sameFilm && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك فيلم بالعنوان نفسه: <a href={`/film/${sameFilm.id}`}>«{sameFilm.ar}» ({ar(sameFilm.y)})</a>، وهو عمل مستقل بطاقم مختلف وليس تصويرًا لهذه المسرحية.</p></div>}
+      {sameFilm && <div className="sec"><h2>عمل آخر بالعنوان نفسه</h2><p>هناك فيلم بالعنوان نفسه: <a href={`/film/${sameFilm.id}`}>«{sameFilm.ar}»{sameFilm.y != null ? ` (${ar(sameFilm.y)})` : ''}</a>، وهو عمل مستقل بطاقم مختلف وليس تصويرًا لهذه المسرحية.</p></div>}
     </div></article><ShareAndTail related={related} items={P} i={i} type="play" title={p.ar} /></section>;
 }
 
@@ -930,7 +931,7 @@ function Song({ id }) {
   const related = [...S.filter(x => x !== s).map(x => [`/song/${x.id}`, x.ar]), ...F.filter(x => s.y != null && Math.abs(x.y - s.y) <= 3).map(x => [`/film/${x.id}`, x.ar])].slice(0, 5);
   return <section className="view"><div className="pagetop"><Crumb section="/works" title="الأعمال" current={s.ar} /><ShareAndTail place="top" type="song" title={s.ar} /></div>
     <article className="song"><div className={`vinyl${isPlaying ? ' is-playing' : ''}`} aria-hidden="true">{singerPhoto && <img className="vinyl-portrait" src={singerPhoto.u} alt="" />}</div><div><p className="kicker">أغنية{ s.y == null ? '' : ` · ${ar(s.y)}` }</p><h1>{s.ar}</h1><p className="latin">{s.en}</p>
-      <dl className="facts"><div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
+      <dl className="facts">{s.s && <div><dt>غناء</dt><dd><LinkName name={s.s} /></dd></div>}{s.c && <div><dt>تلحين</dt><dd><LinkName name={s.c} /></dd></div>}{s.l && <div><dt>كلمات</dt><dd><LinkName name={s.l} /></dd></div>}</dl>{!s.lyrics && <p>لم تُضف الكلمات بعد.</p>}</div></article>
     <SpotifyEmbed record={s} title={s.ar} onPlayingChange={playing => {
       setPlayingSong(current => {
         if (playing) return id;
