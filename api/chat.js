@@ -50,7 +50,10 @@ ${SCOPE_LINE}
 9د. اللينكات بتظهر تلقائيًا تحت الرد، فممنوع تكتب أي رابط بنفسك. لو الزائر طلب رابط بروفايل أو صفحة أو أغنية، رد بسطر واحد قصير جدًا مش نبذة. ولو آخر رد في المحادثة كان عن نفس الشخص، متعيدش نفس النبذة — قول سطر واحد مختلف واللينك بيظهر تحته.
 9ز. ممنوع تكتب أي لينك بصيغة ماركداون أو بين أقواس مربعة زي [رابط البروفايل] — اللينك بيظهر شيب تحت الرد لوحده.
 9ج. ممنوع تكتب أي رابط أو JSON أو كود صورة في الرد، وممنوع ترفق صورة أو بطاقة من نفسك، وممنوع تقول إنك بتبعت صورة. لو حسيت إن صورة الشخص هتنفع، ممكن آخر سطر يكون عرض قصير زي «تحب أجبلك صورتها؟» — سطر واحد، اختياري، ومش لازم، ومتجددوش.
-10. كمّل جملتك للآخر؛ ممنوع تقطع الرد في نص الكلام.`;
+10. كمّل جملتك للآخر؛ ممنوع تقطع الرد في نص الكلام.
+11. الأعداد: الأرقام الرسمية للأرشيف مكتوبة تحت في «أرقام الأرشيف». أي سؤال عن عدد (كام أغنية/فيلم/اسم/مسرحية) جاوبه بالأرقام دي بالظبط. ممنوع تذكر رقم مختلف وممنوع تخمين. لو الرقم المطلوب مش موجود في الأرقام دي، قول إن الرقم ده مش عندك.
+12. الأعمال: أي عنوان تذكره على إنه من أعمال فنان لازم يكون من «أعماله المسجّلة في الأرشيف» أو مذكور بالحرف في سيرته. ممنوع تنسب له عمل مش فيهم، وممنوع تحط أي عنوان أو اسم عمل بين علامات تنصيص إلا لو من القائمتين دول. لو مفيش أعمال مسجّلة، قول إن السجل ما فيهوش أعمال مفصّلة ليه واذكر اللي سيرته بتذكره بس.
+13. التنويع: ممنوع تبدأ كل رد بنفس القالب (الاسم + هو + اتولد في). نوّع الفتح والخاتمة، وممنوع تعيد نفس الجملة اللي قلتها في الرد اللي قبله.`;
 
 
 const bad = (res, code, msg) => res.status(code).json({ error: msg });
@@ -83,6 +86,160 @@ function loadIndex() {
     INDEX = require(path.join(process.cwd(), 'public', 'archive-index.json'));
   } catch (e) { INDEX = null; }
   return INDEX;
+}
+
+/* ===== وقائع الأرشيف: أعداد وأعمال تُقرأ من فهرس الموقع وقت الرد نفسه ===== */
+const AR_NUM = n => Number(n).toLocaleString('en-US');
+const plural = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10) ? few : many);
+const fmtSongs = n => `${AR_NUM(n)} ${plural(n, 'أغنية', 'أغنيتين', 'أغاني', 'أغنية')}`;
+const fmtFilms = n => `${AR_NUM(n)} ${plural(n, 'فيلم', 'فيلمين', 'أفلام', 'فيلم')}`;
+const fmtNames = n => `${AR_NUM(n)} ${plural(n, 'اسم', 'اسمين', 'أسماء', 'اسم')}`;
+const fmtPlays = n => `${AR_NUM(n)} ${plural(n, 'مسرحية', 'مسرحيتين', 'مسرحيات', 'مسرحية')}`;
+
+function officialCounts() {
+  const idx = loadIndex();
+  if (!idx) return null;
+  return {
+    artists: (idx.artists || []).length,
+    songs: (idx.songs || []).length,
+    films: (idx.films || []).length,
+    plays: Array.isArray(idx.plays) ? idx.plays.length : null,
+  };
+}
+
+const QUOTED_RE = /[«"“]([^»"”]{2,90})[»"”]/gu;
+function quotedIn(t) {
+  const s = String(t || '');
+  const out = [];
+  QUOTED_RE.lastIndex = 0;
+  let m;
+  while ((m = QUOTED_RE.exec(s))) { const v = m[1].trim(); if (v) out.push(v); }
+  return out;
+}
+
+// أعمال الفنان من الفهرس نفسه: الأغاني والأفلام والمسرحيات المسجّلة باسمه.
+function worksTitlesOf(idx, a) {
+  const songs = [], films = [], plays = [];
+  for (const w of (a && a.works) || []) {
+    const s = String(w);
+    const i = s.indexOf(':');
+    const kind = i > 0 ? s.slice(0, i) : '';
+    const id = i > 0 ? s.slice(i + 1) : s;
+    if (kind === 's') { const it = (idx.songs || []).find(x => x.id === id); if (it) songs.push(it.ar); }
+    else if (kind === 'f') { const it = (idx.films || []).find(x => x.id === id); if (it) films.push(it.ar); }
+    else if (kind === 'p') { const it = (idx.plays || []).find(x => x.id === id); if (it) plays.push(it.ar); }
+  }
+  return { songs, films, plays };
+}
+
+// كل عنوان يجوز نسبته للفنان: المسجّل في الفهرس + اللي سيرته بتذكره بالحرف.
+function artistFacts(idx, a) {
+  const w = worksTitlesOf(idx, a);
+  const bio = `${a.bio || ''} ${a.t || ''}`;
+  const bioTitles = [...new Set([...(Array.isArray(a.qt) ? a.qt : []), ...quotedIn(bio)])];
+  const notable = Array.isArray(a.nt) ? a.nt : [];
+  return { ...w, bioTitles, notable, total: w.songs.length + w.films.length + w.plays.length };
+}
+
+const CNT_WORD = /(?:^|[\s،؟?!.:])(?:كام|كم|عدد|أعداد|اعداد|كمية)(?=$|[\s،؟?!.:])/u;
+const CNT_ARCHIVE = /(الأرشيف|الارشيف|أرشيف|ارشيف|سينماتيك|الموقع|السجل|عندكم|عندك|فيه|فيها|موجود)/u;
+const CNT_NOUN = {
+  songs: /(أغني|اغني|أغان|اغان|طقطوق|مواويل)/u,
+  films: /(فيلم|أفلام|افلام)/u,
+  plays: /(مسرحي|مسرحيات)/u,
+  artists: /(أسماء|اسماء|اسم|فنان|فنانين|مطرب|مطربين|ممثل|ممثلين|ملحن|ملحنين|شاعر|شعراء|بطاق|شخصيات)/u,
+};
+
+// اختيار صيغة من غير تكرار اللي قلناه في الرد اللي فات.
+function pickLine(arr, avoid) {
+  const a = String(avoid || '');
+  const fresh = arr.filter(x => !a.includes(x.trim()));
+  const pool = fresh.length ? fresh : arr;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function totalsReply(kinds, avoid) {
+  const c = officialCounts();
+  if (!c) return 'مش عندي أرقام فهرس الموقع دلوقتي، فمش هقدر أديك رقم مؤكد.';
+  const want = k => !kinds.length || kinds.includes(k);
+  const parts = [];
+  if (want('artists')) parts.push(fmtNames(c.artists));
+  if (want('songs')) parts.push(fmtSongs(c.songs));
+  if (want('films')) parts.push(fmtFilms(c.films));
+  if (want('plays') && c.plays != null) parts.push(fmtPlays(c.plays));
+  if (!parts.length) return 'الرقم ده مش متاح عندي في فهرس الموقع.';
+  const body = parts.join('، ');
+  const lines = [
+    `فهرس الموقع فيه ${body}.`,
+    `الأرشيف اللي عندي فيه ${body}.`,
+    `أرقام سينماتيك من فهرسها نفسه: ${body}.`,
+  ];
+  return pickLine(lines, avoid);
+}
+
+function artistCountReply(idx, a, kinds, avoid) {
+  const f = artistFacts(idx, a);
+  const parts = [];
+  if (kinds.includes('songs') && f.songs.length) parts.push(fmtSongs(f.songs.length));
+  if (kinds.includes('films') && f.films.length) parts.push(fmtFilms(f.films.length));
+  if (kinds.includes('plays') && f.plays.length) parts.push(fmtPlays(f.plays.length));
+  if (!parts.length) {
+    const what = kinds.includes('songs') ? 'أغاني' : kinds.includes('films') ? 'أفلام' : 'أعمال';
+    return `سجل سينماتيك ما فيهوش ${what} مفصّلة لـ${a.ar}، فمفيش رقم أقدر أديه لك.`;
+  }
+  const leads = ['في السجل:', 'عندي في الأرشيف:', 'اللي مسجّل:'];
+  return `${pickLine(leads, avoid)} ${a.ar} عنده ${parts.join(' و')}.`;
+}
+
+// سؤال عددي: يتجاوب من الفهرس مباشرة، من غير ما الموديل يخمّن رقم.
+function countReply(idx, q, history) {
+  if (!idx || !CNT_WORD.test(q)) return null;
+  const kinds = Object.keys(CNT_NOUN).filter(k => CNT_NOUN[k].test(q));
+  const named = firstNamed(idx, q);
+  const lastBot = [...history].reverse().find(h => h.role !== 'user');
+  const avoid = lastBot ? String(lastBot.text || '') : '';
+  if (!kinds.length) {
+    if (CNT_ARCHIVE.test(q) && /(حاج|عمل|محتوي|محتوى|موجود)/u.test(q)) return totalsReply([], avoid);
+    return null;
+  }
+  if (named && kinds.some(k => k !== 'artists')) return artistCountReply(idx, named, kinds, avoid);
+  if (named && kinds.length === 1 && kinds[0] === 'artists') return totalsReply(['artists'], avoid);
+  if (CNT_ARCHIVE.test(q) || !named) return totalsReply(kinds, avoid);
+  return null;
+}
+
+// فهرس عناوين الأرشيف ومنسوب لكل عنوان، عشان عنوان حقيقي لفنان تاني ما يتحسبش منسوب للفنان المقصود.
+function archiveTitleCredits(idx) {
+  const m = new Map();
+  const put = (title, names) => {
+    const k = norm(title);
+    if (!k) return;
+    const cur = m.get(k) || new Set();
+    names.filter(Boolean).forEach(n => cur.add(norm(n)));
+    m.set(k, cur);
+  };
+  for (const s of idx.songs || []) put(s.ar, [s.singer, s.composer, s.lyricist]);
+  for (const f of idx.films || []) put(f.ar, [f.director]);
+  for (const p of idx.plays || []) put(p.ar, [p.director, p.author]);
+  return m;
+}
+
+// رد أمين عن أعمال فنان لما يتأكد إن فيه عنوان مش منسوب ليه في السجل.
+function honestWorksReply(a, f, history) {
+  const name = a.ar;
+  const lastBot = [...history].reverse().find(h => h.role !== 'user');
+  const avoid = lastBot ? String(lastBot.text || '') : '';
+  const parts = [];
+  if (f.songs.length) parts.push(`أغاني: ${f.songs.slice(0, 4).map(t => `«${t}»`).join('، ')}`);
+  if (f.films.length) parts.push(`أفلام: ${f.films.slice(0, 4).map(t => `«${t}»`).join('، ')}`);
+  if (f.plays.length) parts.push(`مسرحيات: ${f.plays.slice(0, 3).map(t => `«${t}»`).join('، ')}`);
+  if (parts.length) {
+    const leads = ['اللي في سجل سينماتيك:', 'أقولك اللي مسجّل عندنا:', 'من السجل نفسه:'];
+    return `${pickLine(leads, avoid)} ${name} عنده ${parts.join(' · ')}.`;
+  }
+  const bio = (f.notable.length ? f.notable : f.bioTitles).slice(0, 5).map(t => `«${t}»`).join('، ');
+  const leads = ['سجل سينماتيك ما فيهوش أعمال مفصّلة لـ', 'ما عنديش قائمة أعمال مفصّلة في السجل لـ'];
+  return bio ? `${pickLine(leads, avoid)}${name}. اللي سيرته عندنا بتذكره بالاسم: ${bio}.` : `${pickLine(leads, avoid)}${name}.`;
 }
 
 const STOP = new Set(('مين من في فى على عن ايه إيه هو هي هى كان كانت اللي ده دي يا لو مع ولا بين الفرق اشهر أشهر ' +
@@ -147,7 +304,7 @@ const ASK_CARD = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وري�
 const AFFIRM = /^(ايوه|أيوه|ايوة|أيوة|اه|أه|تمام|ماشي|ماشى|موافق|يلا|اكيد|أكيد|طبعا|طبعل|yes|ok|okay|اوك|أوك)(?=\s|$|[،.!؟])/i;
 const OFFER = /تحب\s+(?:أ|ا)?جبلك/;
 const ASK_LINK = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وريني|ورينى|جبلي|جبلى|جيبلي|ابعت|اعرض|حط|ضيف|أضف)\s*(?:لي|لى|لنا|ليا)?\s*[^؟\n]{0,22}?(لينك|رابط|لينكات|روابط|بروفايل|صفحة|صفحه|أعمال|اعمال|أغنية|اغنية|أغاني|اغاني|فيلم|مسرحية|مسرحيات)/u;
-const OFFER_LINK = /تحب\s+(?:أ|ا)?جبلك\s*(?:لينك|رابط)/;
+const OFFER_LINK = /(?:أ|ا)?(?:جيبلك|جيب|طلعلك|فتحلك)\s*(?:لي|لى|لنا|ليا)?\s*(?:لينك|رابط)|(?:تحب|عايز|عاوز)\s*(?:أ|ا)?\s*(?:لينك|رابط)/u;
 const NEGATIVE = /^(لأ|لا|لأ شكرا|لا شكرا|لا شكرًا|مش عايز|مش عاوز|مش دلوقتي|بلاها|مش لازم|مش محتاج)(?=\s|$|[،.!؟])/i;
 
 // الشخص المقصود: أطول مقطع متصل من اسم فنان مذكور في السؤال (اسم كامل أو جزء منه زي «عبد الحليم»).
@@ -156,7 +313,9 @@ function firstNamed(idx, q) {
   const nq = norm(q);
   if (!nq) return null;
   const words = nq.split(' ');
-  const where = (w, from) => { for (let i = from; i < words.length; i++) if (words[i] === w) return i; return -1; };
+  // «لعباس» و«وعباس» و«بالبليدي»: أداة ملتصقة بالاسم ما تمنعش مطابقته.
+  const same = (w, t) => w === t || (w.length === t.length + 1 && 'ولبفك'.includes(w[0]) && w.slice(1) === t);
+  const where = (w, from) => { for (let i = from; i < words.length; i++) if (same(words[i], w)) return i; return -1; };
   let best = null;
   for (const a of idx.artists) {
     for (const name of [a.ar, a.en, ...(a.al || [])].map(norm).filter(Boolean)) {
@@ -166,7 +325,7 @@ function firstNamed(idx, q) {
         const at = where(toks[start], 0);
         if (at < 0) continue;
         let run = 1;
-        while (start + run < toks.length && words[at + run] === toks[start + run]) run++;
+        while (start + run < toks.length && at + run < words.length && same(words[at + run], toks[start + run])) run++;
         if (run < toks.length && run < 2) continue;
         const len = toks.slice(start, start + run).join(' ').length;
         if (!best || at < best.at || (at === best.at && len > best.len)) best = { a, at, len };
@@ -235,18 +394,55 @@ async function run(req, res) {
 
   const historyText = history.map(h => `${h.role === 'user' ? 'الزائر' : 'حكواتي'}: ${String(h.text).slice(0, 300)}`).join('\n');
   const idx = loadIndex();
+
+  // سؤال عددي: الرد من فهرس الموقع مباشرة، قبل ما نوصل للموديل.
+  const cnt = countReply(idx, q, history);
+  if (cnt) {
+    res.status(200);
+    res.setHeader('content-type', 'text/plain; charset=utf-8');
+    res.setHeader('cache-control', 'no-store');
+    res.setHeader('x-hakawati-model', 'index');
+    setChatHeaders(res, { card: null, links: [], hasRecords: true });
+    res.write(cnt);
+    return res.end();
+  }
+
   const rec = retrieve(idx, `${q} ${history.map(h => h.text).join(' ')}`);
   const hasRecords = rec.artists.length > 0 || rec.works.length > 0;
+  const prevBot = [...history].reverse().find(h => h.role !== 'user');
+  const lastBotText = prevBot ? String(prevBot.text || '') : '';
+  // الفنان المقصود: اسم صريح في السؤال، أو ضمير بيرجع على الشخص اللي الرد اللي فات اتكلم عنه.
+  const PRONOUN = /(أفلامه|افلامه|أغانيه|اغانيه|أعماله|اعماله|سيرته|بتاعه|بتاعته|عنه|عنها|عنده|عندها|وهو|وهي)/u;
+  const namedArtist = idx ? (firstNamed(idx, q) || (PRONOUN.test(q) ? firstNamed(idx, lastBotText) : null)) : null;
+  const aFacts = namedArtist ? artistFacts(idx, namedArtist) : null;
   const fmtArtist = a => `• ${a.ar}${a.en ? ` (${a.en})` : ''} — ${a.y || 'سنوات غير محددة'}${a.bp ? ` — مولده: ${a.bp}` : ''}\n  ${a.t}\n  وقائع من سيرته (للاستخدام كسياق، مش للنسخ): ${String(a.bio || '').slice(0, 900)}\n  عنده بطاقة في الأرشيف: ${a.img ? 'نعم' : 'لا'}`;
   const archiveBlock = hasRecords
     ? `وقائع من أرشيف سينماتيك لها علاقة بالسؤال (سياق للفهم، والإجابة منك):\n${rec.artists.map(fmtArtist).join('\n')}\n${rec.works.map(w => `• ${w.ar}${w.year ? ` (${w.year})` : ''}${w.singer ? ` — غناء: ${w.singer}` : ''}${w.composer ? ` — تلحين: ${w.composer}` : ''}${w.lyricist ? ` — كلمات: ${w.lyricist}` : ''}${w.director ? ` — إخراج: ${w.director}` : ''}`).join('\n')}`
     : `مفيش وقائع مطابقة في الأرشيف. جاوب من معرفتك العامة عادي، وبلا أي تنبيه عن الأرشيف.`;
 
   const TONE = 'قاعدة إلزامية: ابدأ إجابتك على طول بالمعلومة عن الشخص. ممنوع أي اعتذار (حقك عليا، معلش، آسف) وممنوع الكلام عن الأرشيف أو البطاقات أو عن نفسك أو عن إنك كنت بتوضح حاجة.';
-  const userText = `${archiveBlock}\n\n${historyText ? `سياق الحوار السابق:\n${historyText}\n\n` : ''}سؤال الزائر: ${q}\n\n${TONE}`;
 
-  const prevBot = [...history].reverse().find(h => h.role !== 'user');
-  const lastBotText = prevBot ? String(prevBot.text || '') : '';
+  // أرقام الأرشيف الرسمية + أعمال الفنان المقصود: الوقائع اللي مسموح للموديل يبني عليها.
+  const counts = officialCounts();
+  const factsLine = counts
+    ? `أرقام الأرشيف الرسمية (من فهرس الموقع نفسه، استخدمها زي ما هي وممنوع تغييرها): ${fmtNames(counts.artists)}، ${fmtSongs(counts.songs)}، ${fmtFilms(counts.films)}${counts.plays != null ? `، ${fmtPlays(counts.plays)}` : ''}.`
+    : '';
+  const namedBlock = namedArtist ? (() => {
+    const list = [];
+    if (aFacts.songs.length) list.push(`أغاني: ${aFacts.songs.map(t => `«${t}»`).join('، ')}`);
+    if (aFacts.films.length) list.push(`أفلام: ${aFacts.films.map(t => `«${t}»`).join('، ')}`);
+    if (aFacts.plays.length) list.push(`مسرحيات: ${aFacts.plays.map(t => `«${t}»`).join('، ')}`);
+    const head = `الفنان المقصود في السؤال: ${namedArtist.ar}.`;
+    if (!list.length) {
+      const extra = [];
+      if (aFacts.notable.length) extra.push(`أبرز العناوين في سيرته (اذكر منها في إجابتك): ${aFacts.notable.slice(0, 6).map(t => `«${t}»`).join('، ')}`);
+      return `${head}\nأعماله المسجّلة في الأرشيف: مفيش أعمال مفصّلة له في السجل.${extra.length ? `\n${extra.join('\n')}` : ''}\nكل العناوين اللي سيرته بتذكرها: ${aFacts.bioTitles.slice(0, 16).map(t => `«${t}»`).join('، ') || 'مفيش'}. ممنوع تنسب له أي عنوان غير دول.`;
+    }
+    return `${head}\nأعماله المسجّلة في الأرشيف (دي العناوين الوحيدة اللي يجوز نسبتها له): ${list.join(' · ')}.${aFacts.bioTitles.length ? ` وعناوين سيرته: ${aFacts.bioTitles.slice(0, 12).map(t => `«${t}»`).join('، ')}.` : ''} ممنوع تنسب له أي عنوان غير دول.`;
+  })() : '';
+
+  const userText = `${archiveBlock}\n\n${factsLine}\n${namedBlock ? `\n${namedBlock}\n` : ''}${historyText ? `\nسياق الحوار السابق:\n${historyText}\n` : ''}\nسؤال الزائر: ${q}\n\n${TONE}`;
+
   const asked = ASK_CARD.test(q);
   const accepted = AFFIRM.test(q.trim()) && OFFER.test(lastBotText);
   const card = (asked || accepted)
@@ -286,15 +482,15 @@ async function run(req, res) {
   }
 
   // عرض لينك البروفايل: حتمي، مرة واحدة لكل شخص في المحادثة، وبس لو الرد مفيهوش شيب ولا كارت.
-  const OFFER_LINE = '\n\nتحب أجبلك لينك البروفايل؟';
+  const OFFER_LINES = ['\n\nتحب أجبلك لينك البروفايل؟', '\n\nأجيبلك لينك صفحته؟', '\n\nتحب لينك صفحة البروفايل؟'];
   const appendOffer = () => {
     if (card || links.length) return;
     const person = firstNamed(idx, q) || firstNamed(idx, full);
     if (!person) return;
-    if (/تحب\s+(?:أ|ا)?جبلك\s+لينك/u.test(full)) return;
-    const already = history.some(h => h.role !== 'user' && /تحب\s+(?:أ|ا)?جبلك\s+لينك\s+البروفايل/u.test(String(h.text || '')) && norm(String(h.text || '')).includes(norm(person.ar)));
+    if (OFFER_LINK.test(full)) return;
+    const already = history.some(h => h.role !== 'user' && OFFER_LINK.test(String(h.text || '')) && norm(String(h.text || '')).includes(norm(person.ar)));
     if (already) return;
-    res.write(OFFER_LINE);
+    res.write(pickLine(OFFER_LINES, history.map(h => String(h.text || '')).join(' ')));
   };
 
   let full = '';
@@ -328,6 +524,10 @@ async function run(req, res) {
     let buf = '';
     let out = '';
     let started = false;
+    // ردود الفنانين بتتحجز الأول عشان أي عمل مش منسوب ليه في السجل ما يوصلش للزائر.
+    const buffered = !!namedArtist;
+    let held = '';
+    const push = s => { full += s; if (buffered) held += s; else res.write(s); };
     const APOLOGY = /^\s*(حقك عليا|حقك على عيني|معلش|أنا آسف|انا اسف|أنا أسف|آسف|اسف|أعتذر|اعتذر)/u;
     const clean = t => t
       .replace(/\[[^\]]*\]\([^)]*\)/gu, ' ')
@@ -351,9 +551,9 @@ async function run(req, res) {
         started = true;
       }
       if (/\{|https?:\/\/|\[/u.test(out)) return;
-      if (out.length > 200) { const cut = out.length - 200; const piece = out.slice(0, cut); full += piece; res.write(piece); out = out.slice(cut); }
+      if (out.length > 200) { const cut = out.length - 200; const piece = out.slice(0, cut); push(piece); out = out.slice(cut); }
     };
-    const flushTail = () => { if (out) { const c = clean(out); if (c) { full += c; res.write(c); } out = ''; } };
+    const flushTail = () => { if (out) { const c = clean(out); if (c) push(c); out = ''; } };
     try {
       for await (const chunk of r.body) {
         buf += Buffer.from(chunk).toString('utf8');
@@ -373,6 +573,28 @@ async function run(req, res) {
       }
     } catch (e) { /* انقطاع في نص الستريم */ }
     flushTail();
+    if (buffered) {
+      const allowed = new Set([...aFacts.songs, ...aFacts.films, ...aFacts.plays, ...aFacts.bioTitles].map(norm));
+      const credits = archiveTitleCredits(idx || {});
+      const personKey = norm(namedArtist.ar);
+      const isHis = t => {
+        const k = norm(t);
+        if (allowed.has(k)) return true;
+        const who = credits.get(k);
+        return !!(who && who.has(personKey));
+      };
+      const invented = quotedIn(held).filter(t => !isHis(t));
+      const fakeCount = /\d{3,}[^\S\n]*\s?(?:أغني|اغني|فيلم|أفلام|افلام|اسم|أسماء|اسماء)/u.test(held);
+      let text = held;
+      if (invented.length || fakeCount) text = honestWorksReply(namedArtist, aFacts, history);
+      if (!text.trim()) text = honestWorksReply(namedArtist, aFacts, history);
+      full = text;
+      // نفس إحساس الكتابة حرف بحرف، بس بعد التأكد من كل عنوان.
+      for (let i = 0; i < text.length; i += 3) {
+        res.write(text.slice(i, i + 3));
+        await new Promise(done => setTimeout(done, 10));
+      }
+    }
     appendOffer();
     clearTimeout(to);
     return res.end();
