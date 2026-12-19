@@ -45,7 +45,7 @@ ${SCOPE_LINE}
 9. ممنوع تكتب أي سطر عن «بطاقة» أو «مرجع» أو «أرشيف سينماتيك» في آخر الرد — البطاقة بتظهر تلقائيًا تحت إجابتك، فمتكررهاش ومتعلنش عنها.
 9أ. ممنوع تعتذر وممنوع تشرح نفسك وممنوع تتكلم عن الأرشيف أو عن اللي عنده أو مش عنده. لو الزائر صحّح لك أو قال إن البطاقة غلط، جاوب سؤاله الحقيقي عن الشخص في سطرين بالكتير، وبلا أي تعليق على أدائك أو على «كنت بقصد» أو «كنت بوضح». متقولش «حقك عليا» ولا «معلش» ولا «أنا أسف».
 9ب. متتكلمش عن نفسك ولا عن قدراتك ولا عن إنك بتدور في سجل؛ الزائر عايز يعرف عن الشخص، مش عنك.
-9ج. ممنوع ترفق صورة أو بطاقة من نفسك، وممنوع تقول إنك بتبعت صورة. لو حسيت إن صورة الشخص هتنفع، ممكن آخر سطر يكون عرض قصير زي «تحب أجبلك صورتها؟» — سطر واحد، اختياري، ومش لازم، ومتجددوش.
+9ج. ممنوع تكتب أي رابط أو JSON أو كود صورة في الرد، وممنوع ترفق صورة أو بطاقة من نفسك، وممنوع تقول إنك بتبعت صورة. لو حسيت إن صورة الشخص هتنفع، ممكن آخر سطر يكون عرض قصير زي «تحب أجبلك صورتها؟» — سطر واحد، اختياري، ومش لازم، ومتجددوش.
 10. كمّل جملتك للآخر؛ ممنوع تقطع الرد في نص الكلام.`;
 
 
@@ -236,23 +236,29 @@ async function run(req, res) {
       if (top.img) res.setHeader('x-hk-img', encodeURIComponent(top.img));
     }
     let buf = '';
-    let head = '';
-    let headDone = false;
+    let out = '';
+    let started = false;
     const APOLOGY = /^\s*(حقك عليا|حقك على عيني|معلش|أنا آسف|انا اسف|أنا أسف|آسف|اسف|أعتذر|اعتذر)/u;
+    const clean = t => t.replace(/\{[^{}]*\}/gu, ' ').replace(/https?:\/\/[^\s"'}]+/gu, ' ').replace(/[ \t]{2,}/gu, ' ');
     const stripApology = t => {
       if (!APOLOGY.test(t)) return t;
       const cut = t.search(/[.!؟\n]/u);
       if (cut >= 0 && cut <= 110) return t.slice(cut + 1).replace(/^\s+/u, '');
       return t.replace(APOLOGY, '').replace(/^[\s،,]+/u, '');
     };
-    const finishHead = () => { headDone = true; const c = stripApology(head); if (c) res.write(c); };
     const emit = txt => {
       if (!txt) return;
-      if (headDone) { res.write(txt); return; }
-      head += txt;
-      if (!APOLOGY.test(head)) { if (head.length >= 8) finishHead(); return; }
-      if (/[.!؟\n]/u.test(head) || head.length >= 140) finishHead();
+      out += txt;
+      if (!started) {
+        if (APOLOGY.test(out)) { if (!/[.!؟\n]/u.test(out) && out.length < 140) return; }
+        else if (out.length < 8) return;
+        out = stripApology(out);
+        started = true;
+      }
+      if (/\{|https?:\/\//u.test(out)) return;
+      if (out.length > 200) { const cut = out.length - 200; res.write(out.slice(0, cut)); out = out.slice(cut); }
     };
+    const flushTail = () => { if (out) { const c = clean(out); if (c) res.write(c); out = ''; } };
     try {
       for await (const chunk of r.body) {
         buf += Buffer.from(chunk).toString('utf8');
@@ -271,7 +277,7 @@ async function run(req, res) {
         }
       }
     } catch (e) { /* انقطاع في نص الستريم */ }
-    if (!headDone) { const c = stripApology(head); if (c) res.write(c); }
+    flushTail();
     clearTimeout(to);
     return res.end();
   }
