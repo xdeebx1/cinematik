@@ -45,6 +45,8 @@ ${SCOPE_LINE}
 9. ممنوع تكتب أي سطر عن «بطاقة» أو «مرجع» أو «أرشيف سينماتيك» في آخر الرد — البطاقة بتظهر تلقائيًا تحت إجابتك، فمتكررهاش ومتعلنش عنها.
 9أ. ممنوع تعتذر وممنوع تشرح نفسك وممنوع تتكلم عن الأرشيف أو عن اللي عنده أو مش عنده. لو الزائر صحّح لك أو قال إن البطاقة غلط، جاوب سؤاله الحقيقي عن الشخص في سطرين بالكتير، وبلا أي تعليق على أدائك أو على «كنت بقصد» أو «كنت بوضح». متقولش «حقك عليا» ولا «معلش» ولا «أنا أسف».
 9ب. متتكلمش عن نفسك ولا عن قدراتك ولا عن إنك بتدور في سجل؛ الزائر عايز يعرف عن الشخص، مش عنك.
+9هـ. ممنوع تحط لينك من نفسك. لو حسيت إن لينك البروفايل أو الأعمال هينفع، ممكن آخر سطر يكون عرض قصير: «تحب أجبلك لينك البروفايل؟» — سطر واحد، اختياري، مش كل مرة.
+9د. اللينكات بتظهر تلقائيًا تحت الرد، فممنوع تكتب أي رابط بنفسك. لو الزائر طلب رابط بروفايل أو صفحة أو أغنية، رد بسطر واحد قصير جدًا مش نبذة. ولو آخر رد في المحادثة كان عن نفس الشخص، متعيدش نفس النبذة — قول سطر واحد مختلف واللينك بيظهر تحته.
 9ج. ممنوع تكتب أي رابط أو JSON أو كود صورة في الرد، وممنوع ترفق صورة أو بطاقة من نفسك، وممنوع تقول إنك بتبعت صورة. لو حسيت إن صورة الشخص هتنفع، ممكن آخر سطر يكون عرض قصير زي «تحب أجبلك صورتها؟» — سطر واحد، اختياري، ومش لازم، ومتجددوش.
 10. كمّل جملتك للآخر؛ ممنوع تقطع الرد في نص الكلام.`;
 
@@ -128,28 +130,43 @@ function retrieve(idx, q) {
   return { artists: [...picked.values()].slice(0, 4), works };
 }
 
-// البطاقة تتبع موضوع السؤال نفسه: أول اسم فنان مذكور في السؤال، وإلا صاحب العمل المسؤول عنه.
-// مفيش أي رجوع لفنان تاني، ومفيش وراثة من دور سابق في المحادثة.
-function cardFor(idx, q, works) {
+// البطاقة واللينكات بطلب فقط: طلب صريح، أو موافقة على عرض في آخر الرد السابق.
+const ASK_CARD = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وريني|ورينى|ورّيني|جبلي|جبلى|جيبلي|اعرض|اطلع|طلع|ابعت|حط|ضيف|أضف)\s+(?:لي|لى|لنا|ليا)?\s*[^؟\n]{0,18}?(صور|صوره|صورة|كرت|بطاق|فوتو|بورترية)/u;
+const AFFIRM = /^(ايوه|أيوه|ايوة|أيوة|اه|أه|تمام|ماشي|ماشى|موافق|يلا|اكيد|أكيد|طبعا|طبعل|yes|ok|okay|اوك|أوك)\b/i;
+const OFFER = /تحب\s+(?:أ|ا)?جبلك/;
+const ASK_LINK = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وريني|ورينى|جبلي|جبلى|جيبلي|ابعت|اعرض|حط|ضيف|أضف)\s*(?:لي|لى|لنا|ليا)?\s*[^؟\n]{0,22}?(لينك|رابط|لينكات|روابط|بروفايل|صفحة|صفحه|أعمال|اعمال|أغنية|اغنية|أغاني|اغاني|فيلم|مسرحية|مسرحيات)/u;
+const OFFER_LINK = /تحب\s+(?:أ|ا)?جبلك\s*(?:لينك|رابط)/;
+
+// الشخص المقصود: أطول مقطع متصل من اسم فنان مذكور في السؤال (اسم كامل أو جزء منه زي «عبد الحليم»).
+function firstNamed(idx, q) {
   if (!idx || !idx.artists) return null;
   const nq = norm(q);
   if (!nq) return null;
-  const whole = w => {
-    const at = nq.indexOf(w);
-    if (at < 0) return -1;
-    const before = at === 0 ? ' ' : nq[at - 1];
-    const after = at + w.length >= nq.length ? ' ' : nq[at + w.length];
-    return (before === ' ' && after === ' ') ? at : -1;
-  };
+  const words = nq.split(' ');
+  const where = (w, from) => { for (let i = from; i < words.length; i++) if (words[i] === w) return i; return -1; };
   let best = null;
   for (const a of idx.artists) {
-    for (const n of [a.ar, a.en, ...(a.al || [])].map(norm).filter(x => x.length >= 3)) {
-      const at = whole(n);
-      if (at < 0) continue;
-      if (!best || at < best.at || (at === best.at && n.length > best.len)) best = { a, at, len: n.length };
+    for (const name of [a.ar, a.en, ...(a.al || [])].map(norm).filter(Boolean)) {
+      const toks = name.split(' ').filter(Boolean);
+      if (!toks.length) continue;
+      for (let start = 0; start < toks.length; start++) {
+        const at = where(toks[start], 0);
+        if (at < 0) continue;
+        let run = 1;
+        while (start + run < toks.length && words[at + run] === toks[start + run]) run++;
+        if (run < toks.length && run < 2) continue;
+        const len = toks.slice(start, start + run).join(' ').length;
+        if (!best || at < best.at || (at === best.at && len > best.len)) best = { a, at, len };
+      }
     }
   }
-  if (best) return best.a.img ? best.a : null;
+  return best ? best.a : null;
+}
+
+// البطاقة تتبع موضوع السؤال نفسه، ومفيش أي رجوع لفنان تاني ولا وراثة من دور سابق.
+function cardFor(idx, q, works) {
+  const named = firstNamed(idx, q);
+  if (named) return named.img ? named : null;
   for (const w of works || []) {
     if (!w || !w.singer) continue;
     const p = idx.artists.find(a => [a.ar, a.en, ...(a.al || [])].map(norm).includes(norm(w.singer)));
@@ -158,11 +175,29 @@ function cardFor(idx, q, works) {
   return null;
 }
 
-// مفيش صورة ولا بطاقة من نفسنا. البطاقة تظهر بس لو الزائر طلبها صريح، أو وافق على عرض،
-// وساعتها تكون لموضوع الكلام نفسه، ولو مفيش صورة ليه متظهرش حاجة.
-const ASK_CARD = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وريني|ورينى|ورّيني|جبلي|جبلى|جيبلي|اعرض|اطلع|طلع|ابعت|حط|ضيف|أضف)\s+(?:لي|لى|لنا|ليا)?\s*[^؟\n]{0,18}?(صور|صوره|صورة|كرت|بطاق|فوتو|بورترية)/;
-const AFFIRM = /^(ايوه|أيوه|ايوة|أيوة|اه|أه|تمام|ماشي|ماشى|موافق|يلا|اكيد|أكيد|طبعا|طبعل|yes|ok|okay|اوك|أوك)\b/i;
-const OFFER = /تحب\s+(?:أ|ا)?جبلك/;
+// لينكات الصفحات بتتولد من الفهرس، مش من الموديل: بروفايل / أعمال / أغنية / فيلم.
+function linksFor(idx, q, context) {
+  if (!idx) return [];
+  const wants = /(رابط|لينك|لينكات|روابط|بروفايل|صفحة|صفحه|أعمال|اعمال|فيلموغرافيا|أغاني|اغاني|أغنية|اغنية|فيلم|مسرحية|مسرحيات)/u.test(q);
+  if (!wants) return [];
+  const nq = norm(q);
+  const hit = list => (list || []).find(w => { const t = norm(w.ar); return t.length >= 3 && nq.includes(t); });
+  const song = hit(idx.songs);
+  const film = hit(idx.films);
+  const person = firstNamed(idx, q)
+    || (song && song.singer ? idx.artists.find(a => norm(a.ar) === norm(song.singer)) : null)
+    || (film && film.director ? idx.artists.find(a => norm(a.ar) === norm(film.director)) : null)
+    || (context ? firstNamed(idx, context) : null)
+    || null;
+  const out = [];
+  if (song) out.push({ label: `أغنية ${song.ar}`, href: `/song/${song.id}` });
+  else if (film) out.push({ label: `فيلم ${film.ar}`, href: `/film/${film.id}` });
+  if (person) {
+    const wantsWorks = /(أعمال|اعمال|فيلموغرافيا)/u.test(q);
+    out.push({ label: `${wantsWorks ? 'أعمال' : 'بروفايل'} ${person.ar}`, href: `/artist/${person.id}` });
+  }
+  return out.slice(0, 3);
+}
 
 async function handler(req, res) {
   try {
@@ -235,6 +270,10 @@ async function run(req, res) {
       res.setHeader('x-hk-href', `/artist/${top.id}`);
       if (top.img) res.setHeader('x-hk-img', encodeURIComponent(top.img));
     }
+    const lastBotText = prevBot ? String(prevBot.text || '') : '';
+    const askedLink = ASK_LINK.test(q) || (AFFIRM.test(q.trim()) && OFFER_LINK.test(lastBotText));
+    const links = askedLink ? linksFor(idx, q, lastBotText) : [];
+    if (links.length) res.setHeader('x-hk-links', encodeURIComponent(JSON.stringify(links)));
     let buf = '';
     let out = '';
     let started = false;
@@ -286,3 +325,4 @@ async function run(req, res) {
 
 module.exports = handler;
 module.exports.cardFor = cardFor;
+module.exports.linksFor = linksFor;

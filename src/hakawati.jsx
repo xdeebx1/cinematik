@@ -59,10 +59,14 @@ function useChat(getImage) {
       const name = r.headers.get('x-hk-name');
       const href = r.headers.get('x-hk-href');
       const img = r.headers.get('x-hk-img');
+      const linksRaw = r.headers.get('x-hk-links');
+      let links = null;
+      if (linksRaw) { try { links = JSON.parse(decodeURIComponent(linksRaw)); } catch { links = null; } }
       setMsgs(m => m.map(x => (x.id === botId ? {
         ...x,
         chip: from === 'archive' && name && href ? { label: `بطاقة ${decodeURIComponent(name)}`, href: decodeURIComponent(href) } : null,
         image: from === 'archive' && img && name ? { src: decodeURIComponent(img), alt: `صورة ${decodeURIComponent(name)}`, caption: decodeURIComponent(name) } : null,
+        links: Array.isArray(links) && links.length ? links : null,
       } : x)));
       const reader = r.body.getReader();
       const dec = new TextDecoder();
@@ -103,6 +107,11 @@ function Message({ m }) {
             <img src={m.image.src} alt={m.image.alt} loading="lazy" width="800" height="1000" />
             <figcaption>{m.image.caption}</figcaption>
           </figure>
+        )}
+        {!m.typing && m.links && (
+          <div className="hk-links">
+            {m.links.map(l => <a key={l.href} href={`#${l.href}`}>{l.label}</a>)}
+          </div>
         )}
         {!m.typing && m.chip && (
           <div className="hk-chip"><span>◆</span><a href={`#${m.chip.href}`}>{m.chip.label}</a></div>
