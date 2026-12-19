@@ -3,7 +3,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "prebuild": "node scripts/audio-manifest.mjs && node scripts/check-audio.mjs && node scripts/archive-index.mjs",
+    "prebuild": "node scripts/audio-manifest.mjs && node scripts/check-audio.mjs && node scripts/archive-index.mjs && node -e \"require('fs').copyFileSync('public/archive-index.json','api/archive-index.json')\"",
     "predev": "node scripts/sitemap.mjs",
     "audio:manifest": "node scripts/audio-manifest.mjs",
     "audio:check": "node scripts/check-audio.mjs"

@@ -52,22 +52,17 @@ const norm = s => String(s == null ? '' : s).toLowerCase()
   .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 
 let INDEX = null;
-async function loadIndex() {
+function loadIndex() {
   if (INDEX) return INDEX;
-  const base = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000';
+  // النسخة المرفقة مع الفانكشن نفسه — مضمونة الوجود ومفيش شبكة في النص.
   try {
-    const r = await fetch(`${base}/archive-index.json`, { cache: 'no-store' });
-    if (r.ok) INDEX = await r.json();
+    INDEX = require('./archive-index.json');
+    if (INDEX && INDEX.artists) return INDEX;
   } catch (e) { INDEX = null; }
-  if (!INDEX) {
-    // احتياطي: اقرأ النسخة المرفقة مع البناء (نفس الملف اللي بيتقدّم كأصل ثابت).
-    try {
-      const fs = await import('node:fs/promises');
-      const path = await import('node:path');
-      const p = path.join(process.cwd(), 'public', 'archive-index.json');
-      INDEX = JSON.parse(await fs.readFile(p, 'utf8'));
-    } catch (e) { INDEX = null; }
-  }
+  try {
+    const path = require('node:path');
+    INDEX = require(path.join(process.cwd(), 'public', 'archive-index.json'));
+  } catch (e) { INDEX = null; }
   return INDEX;
 }
 
@@ -149,7 +144,7 @@ async function run(req, res) {
   if (!q) return bad(res, 400, 'empty');
 
   const historyText = history.map(h => `${h.role === 'user' ? 'الزائر' : 'حكواتي'}: ${String(h.text).slice(0, 300)}`).join('\n');
-  const idx = await loadIndex();
+  const idx = loadIndex();
   const rec = retrieve(idx, `${q} ${history.map(h => h.text).join(' ')}`);
   const hasRecords = rec.artists.length > 0 || rec.works.length > 0;
   const fmtArtist = a => `• ${a.ar}${a.en ? ` (${a.en})` : ''} — ${a.y || 'سنوات غير محددة'}${a.bp ? ` — مولده: ${a.bp}` : ''}\n  ${a.t}\n  وقائع من سيرته (للاستخدام كسياق، مش للنسخ): ${String(a.bio || '').slice(0, 900)}\n  عنده بطاقة في الأرشيف: ${a.img ? 'نعم' : 'لا'}`;
