@@ -48,6 +48,7 @@ ${SCOPE_LINE}
 9و. لو الزائر طلب لينك أو صفحة، الرد سطر واحد قصير جدًا، وممنوع تكرار نبذة أو تفاصيل قالها الرد اللي قبله في نفس المحادثة.
 9هـ. ممنوع تحط لينك من نفسك. لو حسيت إن لينك البروفايل أو الأعمال هينفع، ممكن آخر سطر يكون عرض قصير: «تحب أجبلك لينك البروفايل؟» — سطر واحد، اختياري، مش كل مرة.
 9د. اللينكات بتظهر تلقائيًا تحت الرد، فممنوع تكتب أي رابط بنفسك. لو الزائر طلب رابط بروفايل أو صفحة أو أغنية، رد بسطر واحد قصير جدًا مش نبذة. ولو آخر رد في المحادثة كان عن نفس الشخص، متعيدش نفس النبذة — قول سطر واحد مختلف واللينك بيظهر تحته.
+9ز. ممنوع تكتب أي لينك بصيغة ماركداون أو بين أقواس مربعة زي [رابط البروفايل] — اللينك بيظهر شيب تحت الرد لوحده.
 9ج. ممنوع تكتب أي رابط أو JSON أو كود صورة في الرد، وممنوع ترفق صورة أو بطاقة من نفسك، وممنوع تقول إنك بتبعت صورة. لو حسيت إن صورة الشخص هتنفع، ممكن آخر سطر يكون عرض قصير زي «تحب أجبلك صورتها؟» — سطر واحد، اختياري، ومش لازم، ومتجددوش.
 10. كمّل جملتك للآخر؛ ممنوع تقطع الرد في نص الكلام.`;
 
@@ -143,10 +144,11 @@ function retrieve(idx, q) {
 
 // البطاقة واللينكات بطلب فقط: طلب صريح، أو موافقة على عرض في آخر الرد السابق.
 const ASK_CARD = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وريني|ورينى|ورّيني|جبلي|جبلى|جيبلي|اعرض|اطلع|طلع|ابعت|حط|ضيف|أضف)\s+(?:لي|لى|لنا|ليا)?\s*[^؟\n]{0,18}?(صور|صوره|صورة|كرت|بطاق|فوتو|بورترية)/u;
-const AFFIRM = /^(ايوه|أيوه|ايوة|أيوة|اه|أه|تمام|ماشي|ماشى|موافق|يلا|اكيد|أكيد|طبعا|طبعل|yes|ok|okay|اوك|أوك)\b/i;
+const AFFIRM = /^(ايوه|أيوه|ايوة|أيوة|اه|أه|تمام|ماشي|ماشى|موافق|يلا|اكيد|أكيد|طبعا|طبعل|yes|ok|okay|اوك|أوك)(?=\s|$|[،.!؟])/i;
 const OFFER = /تحب\s+(?:أ|ا)?جبلك/;
 const ASK_LINK = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وريني|ورينى|جبلي|جبلى|جيبلي|ابعت|اعرض|حط|ضيف|أضف)\s*(?:لي|لى|لنا|ليا)?\s*[^؟\n]{0,22}?(لينك|رابط|لينكات|روابط|بروفايل|صفحة|صفحه|أعمال|اعمال|أغنية|اغنية|أغاني|اغاني|فيلم|مسرحية|مسرحيات)/u;
 const OFFER_LINK = /تحب\s+(?:أ|ا)?جبلك\s*(?:لينك|رابط)/;
+const NEGATIVE = /^(لأ|لا|لأ شكرا|لا شكرا|لا شكرًا|مش عايز|مش عاوز|مش دلوقتي|بلاها|مش لازم|مش محتاج)(?=\s|$|[،.!؟])/i;
 
 // الشخص المقصود: أطول مقطع متصل من اسم فنان مذكور في السؤال (اسم كامل أو جزء منه زي «عبد الحليم»).
 function firstNamed(idx, q) {
@@ -187,9 +189,9 @@ function cardFor(idx, q, works) {
 }
 
 // لينكات الصفحات بتتولد من الفهرس، مش من الموديل: بروفايل / أعمال / أغنية / فيلم.
-function linksFor(idx, q, context) {
+function linksFor(idx, q, context, force) {
   if (!idx) return [];
-  const wants = /(رابط|لينك|لينكات|روابط|بروفايل|صفحة|صفحه|أعمال|اعمال|فيلموغرافيا|أغاني|اغاني|أغنية|اغنية|فيلم|مسرحية|مسرحيات)/u.test(q);
+  const wants = force ? true : /(رابط|لينك|لينكات|روابط|بروفايل|صفحة|صفحه|أعمال|اعمال|فيلموغرافيا|أغاني|اغاني|أغنية|اغنية|فيلم|مسرحية|مسرحيات)/u.test(q);
   if (!wants) return [];
   const nq = norm(q);
   const hit = list => (list || []).find(w => { const t = norm(w.ar); return t.length >= 3 && nq.includes(t); });
@@ -227,7 +229,7 @@ async function run(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   const q = String(body?.q || '').slice(0, 500);
   const archive = body?.archive || {};
-  const history = Array.isArray(body?.history) ? body.history.slice(-4) : [];
+  const history = Array.isArray(body?.history) ? body.history.slice(-8) : [];
   if (!q) return bad(res, 400, 'empty');
 
   const historyText = history.map(h => `${h.role === 'user' ? 'الزائر' : 'حكواتي'}: ${String(h.text).slice(0, 300)}`).join('\n');
@@ -249,8 +251,21 @@ async function run(req, res) {
   const card = (asked || accepted)
     ? (cardFor(idx, q, rec.works) || cardFor(idx, historyText, []))
     : null;
-  const askedLink = ASK_LINK.test(q) || (AFFIRM.test(q.trim()) && OFFER_LINK.test(lastBotText));
-  const links = askedLink ? linksFor(idx, q, lastBotText) : [];
+  const acceptedLink = AFFIRM.test(q.trim()) && OFFER_LINK.test(lastBotText);
+  const askedLink = ASK_LINK.test(q) || acceptedLink;
+  const links = askedLink ? linksFor(idx, q, lastBotText, acceptedLink) : [];
+
+  // رفض العرض: سطر قصير، من غير شيب ومن غير عرض جديد.
+  const declined = NEGATIVE.test(q.trim()) && OFFER_LINK.test(lastBotText);
+  if (declined) {
+    res.status(200);
+    res.setHeader('content-type', 'text/plain; charset=utf-8');
+    res.setHeader('cache-control', 'no-store');
+    res.setHeader('x-hakawati-model', 'direct');
+    setChatHeaders(res, { card: null, links: [], hasRecords });
+    res.write('تمام، تحت أمرك.');
+    return res.end();
+  }
 
   // طلب لينك لنفس الشخص اللي الرد اللي فات اتكلم عنه: سطر واحد قصير بدل نفس النبذة.
   const prevPerson = firstNamed(idx, lastBotText);
@@ -269,6 +284,19 @@ async function run(req, res) {
     return res.end();
   }
 
+  // عرض لينك البروفايل: حتمي، مرة واحدة لكل شخص في المحادثة، وبس لو الرد مفيهوش شيب ولا كارت.
+  const OFFER_LINE = '\n\nتحب أجبلك لينك البروفايل؟';
+  const appendOffer = () => {
+    if (card || links.length) return;
+    const person = firstNamed(idx, q) || firstNamed(idx, full);
+    if (!person) return;
+    if (/تحب\s+(?:أ|ا)?جبلك\s+لينك/u.test(full)) return;
+    const already = history.some(h => h.role !== 'user' && /تحب\s+(?:أ|ا)?جبلك\s+لينك\s+البروفايل/u.test(String(h.text || '')) && norm(String(h.text || '')).includes(norm(person.ar)));
+    if (already) return;
+    res.write(OFFER_LINE);
+  };
+
+  let full = '';
   const models = await pickModel(key);
   if (!models.length) return bad(res, 503, 'no_model');
   let lastStatus = 502;
@@ -300,7 +328,12 @@ async function run(req, res) {
     let out = '';
     let started = false;
     const APOLOGY = /^\s*(حقك عليا|حقك على عيني|معلش|أنا آسف|انا اسف|أنا أسف|آسف|اسف|أعتذر|اعتذر)/u;
-    const clean = t => t.replace(/\{[^{}]*\}/gu, ' ').replace(/https?:\/\/[^\s"'}]+/gu, ' ').replace(/[ \t]{2,}/gu, ' ');
+    const clean = t => t
+      .replace(/\[[^\]]*\]\([^)]*\)/gu, ' ')
+      .replace(/\[[^\]]*(?:رابط|لينك|بروفايل|صفحة|بطاقة)[^\]]*\]/gu, ' ')
+      .replace(/\{[^{}]*\}/gu, ' ')
+      .replace(/https?:\/\/[^\s"'}]+/gu, ' ')
+      .replace(/[ \t]{2,}/gu, ' ');
     const stripApology = t => {
       if (!APOLOGY.test(t)) return t;
       const cut = t.search(/[.!؟\n]/u);
@@ -316,10 +349,10 @@ async function run(req, res) {
         out = stripApology(out);
         started = true;
       }
-      if (/\{|https?:\/\//u.test(out)) return;
-      if (out.length > 200) { const cut = out.length - 200; res.write(out.slice(0, cut)); out = out.slice(cut); }
+      if (/\{|https?:\/\/|\[/u.test(out)) return;
+      if (out.length > 200) { const cut = out.length - 200; const piece = out.slice(0, cut); full += piece; res.write(piece); out = out.slice(cut); }
     };
-    const flushTail = () => { if (out) { const c = clean(out); if (c) res.write(c); out = ''; } };
+    const flushTail = () => { if (out) { const c = clean(out); if (c) { full += c; res.write(c); } out = ''; } };
     try {
       for await (const chunk of r.body) {
         buf += Buffer.from(chunk).toString('utf8');
@@ -339,6 +372,7 @@ async function run(req, res) {
       }
     } catch (e) { /* انقطاع في نص الستريم */ }
     flushTail();
+    appendOffer();
     clearTimeout(to);
     return res.end();
   }
