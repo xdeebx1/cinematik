@@ -39,7 +39,7 @@ function useChat(getImage) {
     setStreaming(true);
     const ac = new AbortController();
     timer.current = { abort: () => ac.abort() };
-    const guard = setTimeout(() => ac.abort(), 15000);
+    const guard = setTimeout(() => ac.abort(), 40000);
     try {
       const r = await fetch('/api/chat', {
         method: 'POST', headers: { 'content-type': 'application/json' }, signal: ac.signal,
