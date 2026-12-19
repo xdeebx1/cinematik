@@ -224,6 +224,27 @@ function archiveTitleCredits(idx) {
   return m;
 }
 
+// جمل بتقول إن حاجة «اتذكرت في سيرته» أو «مذكورة في السجل»: أي عنوان أرشيفي فيها
+// لازم يكون منسوب للفنان فعلًا، مش مجرد كلام من الموديل.
+const BIO_CLAIM = /(سيرت|السيرة|نبذت|بطاقت|مذكور|اتذكر|منسوب|مسجّل|مسجل|اتقال|ورد|جاء)/u;
+function unquotedClaims(text, idx, isHis) {
+  const all = [
+    ...((idx.songs || []).map(s => s.ar)),
+    ...((idx.films || []).map(f => f.ar)),
+    ...((idx.plays || []).map(p => p.ar)),
+  ].filter(t => t && norm(t).length >= 6);
+  const out = [];
+  for (const sentence of String(text || '').split(/[.!؟\n]+/u)) {
+    if (!BIO_CLAIM.test(sentence)) continue;
+    const ns = norm(sentence);
+    for (const t of all) {
+      const nt = norm(t);
+      if (ns.includes(nt) && !isHis(t) && !out.includes(t)) out.push(t);
+    }
+  }
+  return out;
+}
+
 // رد أمين عن أعمال فنان لما يتأكد إن فيه عنوان مش منسوب ليه في السجل.
 function honestWorksReply(a, f, history) {
   const name = a.ar;
@@ -585,8 +606,10 @@ async function run(req, res) {
       };
       const invented = quotedIn(held).filter(t => !isHis(t));
       const fakeCount = /\d{3,}[^\S\n]*\s?(?:أغني|اغني|فيلم|أفلام|افلام|اسم|أسماء|اسماء)/u.test(held);
+      // ادعاء إن عنوان «اتذكر في سيرته» من غير تنصيص: بيتقابل مع سجله بالاسم.
+      const unquoted = unquotedClaims(held, idx || {}, isHis);
       let text = held;
-      if (invented.length || fakeCount) text = honestWorksReply(namedArtist, aFacts, history);
+      if (invented.length || fakeCount || unquoted.length) text = honestWorksReply(namedArtist, aFacts, history);
       if (!text.trim()) text = honestWorksReply(namedArtist, aFacts, history);
       full = text;
       // نفس إحساس الكتابة حرف بحرف، بس بعد التأكد من كل عنوان.
