@@ -193,7 +193,8 @@ async function run(req, res) {
     ? `وقائع من أرشيف سينماتيك لها علاقة بالسؤال (سياق للفهم، والإجابة منك):\n${rec.artists.map(fmtArtist).join('\n')}\n${rec.works.map(w => `• ${w.ar}${w.year ? ` (${w.year})` : ''}${w.singer ? ` — غناء: ${w.singer}` : ''}${w.composer ? ` — تلحين: ${w.composer}` : ''}${w.lyricist ? ` — كلمات: ${w.lyricist}` : ''}${w.director ? ` — إخراج: ${w.director}` : ''}`).join('\n')}`
     : `مفيش وقائع مطابقة في الأرشيف. جاوب من معرفتك العامة عادي، وبلا أي تنبيه عن الأرشيف.`;
 
-  const userText = `${archiveBlock}\n\n${historyText ? `سياق الحوار السابق:\n${historyText}\n\n` : ''}سؤال الزائر: ${q}`;
+  const TONE = 'قاعدة إلزامية: ابدأ إجابتك على طول بالمعلومة عن الشخص. ممنوع أي اعتذار (حقك عليا، معلش، آسف) وممنوع الكلام عن الأرشيف أو البطاقات أو عن نفسك أو عن إنك كنت بتوضح حاجة.';
+  const userText = `${archiveBlock}\n\n${historyText ? `سياق الحوار السابق:\n${historyText}\n\n` : ''}سؤال الزائر: ${q}\n\n${TONE}`;
 
   const models = await pickModel(key);
   if (!models.length) return bad(res, 503, 'no_model');
@@ -235,6 +236,23 @@ async function run(req, res) {
       if (top.img) res.setHeader('x-hk-img', encodeURIComponent(top.img));
     }
     let buf = '';
+    let head = '';
+    let headDone = false;
+    const APOLOGY = /^\s*(حقك عليا|حقك على عيني|معلش|أنا آسف|انا اسف|أنا أسف|آسف|اسف|أعتذر|اعتذر)/u;
+    const stripApology = t => {
+      if (!APOLOGY.test(t)) return t;
+      const cut = t.search(/[.!؟\n]/u);
+      if (cut >= 0 && cut <= 110) return t.slice(cut + 1).replace(/^\s+/u, '');
+      return t.replace(APOLOGY, '').replace(/^[\s،,]+/u, '');
+    };
+    const finishHead = () => { headDone = true; const c = stripApology(head); if (c) res.write(c); };
+    const emit = txt => {
+      if (!txt) return;
+      if (headDone) { res.write(txt); return; }
+      head += txt;
+      if (!APOLOGY.test(head)) { if (head.length >= 8) finishHead(); return; }
+      if (/[.!؟\n]/u.test(head) || head.length >= 140) finishHead();
+    };
     try {
       for await (const chunk of r.body) {
         buf += Buffer.from(chunk).toString('utf8');
@@ -248,11 +266,12 @@ async function run(req, res) {
           try {
             const j = JSON.parse(payload);
             const parts = j?.candidates?.[0]?.content?.parts || [];
-            for (const p2 of parts) if (p2.text) res.write(p2.text);
+            for (const p2 of parts) if (p2.text) emit(p2.text);
           } catch {}
         }
       }
     } catch (e) { /* انقطاع في نص الستريم */ }
+    if (!headDone) { const c = stripApology(head); if (c) res.write(c); }
     clearTimeout(to);
     return res.end();
   }
