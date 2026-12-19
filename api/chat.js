@@ -45,6 +45,7 @@ ${SCOPE_LINE}
 9. ممنوع تكتب أي سطر عن «بطاقة» أو «مرجع» أو «أرشيف سينماتيك» في آخر الرد — البطاقة بتظهر تلقائيًا تحت إجابتك، فمتكررهاش ومتعلنش عنها.
 9أ. ممنوع تعتذر وممنوع تشرح نفسك وممنوع تتكلم عن الأرشيف أو عن اللي عنده أو مش عنده. لو الزائر صحّح لك أو قال إن البطاقة غلط، جاوب سؤاله الحقيقي عن الشخص في سطرين بالكتير، وبلا أي تعليق على أدائك أو على «كنت بقصد» أو «كنت بوضح». متقولش «حقك عليا» ولا «معلش» ولا «أنا أسف».
 9ب. متتكلمش عن نفسك ولا عن قدراتك ولا عن إنك بتدور في سجل؛ الزائر عايز يعرف عن الشخص، مش عنك.
+9و. لو الزائر طلب لينك أو صفحة، الرد سطر واحد قصير جدًا، وممنوع تكرار نبذة أو تفاصيل قالها الرد اللي قبله في نفس المحادثة.
 9هـ. ممنوع تحط لينك من نفسك. لو حسيت إن لينك البروفايل أو الأعمال هينفع، ممكن آخر سطر يكون عرض قصير: «تحب أجبلك لينك البروفايل؟» — سطر واحد، اختياري، مش كل مرة.
 9د. اللينكات بتظهر تلقائيًا تحت الرد، فممنوع تكتب أي رابط بنفسك. لو الزائر طلب رابط بروفايل أو صفحة أو أغنية، رد بسطر واحد قصير جدًا مش نبذة. ولو آخر رد في المحادثة كان عن نفس الشخص، متعيدش نفس النبذة — قول سطر واحد مختلف واللينك بيظهر تحته.
 9ج. ممنوع تكتب أي رابط أو JSON أو كود صورة في الرد، وممنوع ترفق صورة أو بطاقة من نفسك، وممنوع تقول إنك بتبعت صورة. لو حسيت إن صورة الشخص هتنفع، ممكن آخر سطر يكون عرض قصير زي «تحب أجبلك صورتها؟» — سطر واحد، اختياري، ومش لازم، ومتجددوش.
@@ -52,6 +53,16 @@ ${SCOPE_LINE}
 
 
 const bad = (res, code, msg) => res.status(code).json({ error: msg });
+
+function setChatHeaders(res, { card, links, hasRecords }) {
+  res.setHeader('x-hk-from', hasRecords ? 'archive' : 'general');
+  if (card) {
+    res.setHeader('x-hk-name', encodeURIComponent(card.ar));
+    res.setHeader('x-hk-href', `/artist/${card.id}`);
+    if (card.img) res.setHeader('x-hk-img', encodeURIComponent(card.img));
+  }
+  if (links && links.length) res.setHeader('x-hk-links', encodeURIComponent(JSON.stringify(links)));
+}
 
 const norm = s => String(s == null ? '' : s).toLowerCase()
   .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
@@ -231,6 +242,33 @@ async function run(req, res) {
   const TONE = 'قاعدة إلزامية: ابدأ إجابتك على طول بالمعلومة عن الشخص. ممنوع أي اعتذار (حقك عليا، معلش، آسف) وممنوع الكلام عن الأرشيف أو البطاقات أو عن نفسك أو عن إنك كنت بتوضح حاجة.';
   const userText = `${archiveBlock}\n\n${historyText ? `سياق الحوار السابق:\n${historyText}\n\n` : ''}سؤال الزائر: ${q}\n\n${TONE}`;
 
+  const prevBot = [...history].reverse().find(h => h.role !== 'user');
+  const lastBotText = prevBot ? String(prevBot.text || '') : '';
+  const asked = ASK_CARD.test(q);
+  const accepted = AFFIRM.test(q.trim()) && OFFER.test(lastBotText);
+  const card = (asked || accepted)
+    ? (cardFor(idx, q, rec.works) || cardFor(idx, historyText, []))
+    : null;
+  const askedLink = ASK_LINK.test(q) || (AFFIRM.test(q.trim()) && OFFER_LINK.test(lastBotText));
+  const links = askedLink ? linksFor(idx, q, lastBotText) : [];
+
+  // طلب لينك لنفس الشخص اللي الرد اللي فات اتكلم عنه: سطر واحد قصير بدل نفس النبذة.
+  const prevPerson = firstNamed(idx, lastBotText);
+  const prevSong = (idx && idx.songs || []).find(w => lastBotText && norm(lastBotText).includes(norm(w.ar)));
+  const prevKey = prevPerson ? `/artist/${prevPerson.id}` : (prevSong ? `/song/${prevSong.id}` : null);
+  const curKey = links.length ? links[0].href : null;
+  if (askedLink && curKey && prevKey && curKey === prevKey) {
+    const label = links[0].label.replace(/^بروفايل\s+/u, '');
+    const line = `اتفضل، دي صفحة ${label}.`;
+    res.status(200);
+    res.setHeader('content-type', 'text/plain; charset=utf-8');
+    res.setHeader('cache-control', 'no-store');
+    res.setHeader('x-hakawati-model', 'direct');
+    setChatHeaders(res, { card: null, links, hasRecords });
+    res.write(line);
+    return res.end();
+  }
+
   const models = await pickModel(key);
   if (!models.length) return bad(res, 503, 'no_model');
   let lastStatus = 502;
@@ -257,23 +295,7 @@ async function run(req, res) {
     res.setHeader('content-type', 'text/plain; charset=utf-8');
     res.setHeader('cache-control', 'no-store');
     res.setHeader('x-hakawati-model', model);
-    const prevBot = [...history].reverse().find(h => h.role !== 'user');
-    const prevText = prevBot ? String(prevBot.text || '') : '';
-    const asked = ASK_CARD.test(q);
-    const accepted = AFFIRM.test(q.trim()) && OFFER.test(prevText);
-    const top = (asked || accepted)
-      ? (cardFor(idx, q, rec.works) || cardFor(idx, historyText, []))
-      : null;
-    res.setHeader('x-hk-from', hasRecords ? 'archive' : 'general');
-    if (top) {
-      res.setHeader('x-hk-name', encodeURIComponent(top.ar));
-      res.setHeader('x-hk-href', `/artist/${top.id}`);
-      if (top.img) res.setHeader('x-hk-img', encodeURIComponent(top.img));
-    }
-    const lastBotText = prevBot ? String(prevBot.text || '') : '';
-    const askedLink = ASK_LINK.test(q) || (AFFIRM.test(q.trim()) && OFFER_LINK.test(lastBotText));
-    const links = askedLink ? linksFor(idx, q, lastBotText) : [];
-    if (links.length) res.setHeader('x-hk-links', encodeURIComponent(JSON.stringify(links)));
+    setChatHeaders(res, { card, links, hasRecords });
     let buf = '';
     let out = '';
     let started = false;
