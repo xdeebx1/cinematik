@@ -43,6 +43,9 @@ ${SCOPE_LINE}
 7. الطول: سطر لثلاثة أسطر، إلا لو السؤال محتاج تفصيل حقيقي.
 8. ممنوع آراء شخصية أو أحكام أخلاقية على الناس.
 9. ممنوع تكتب أي سطر عن «بطاقة» أو «مرجع» أو «أرشيف سينماتيك» في آخر الرد — البطاقة بتظهر تلقائيًا تحت إجابتك، فمتكررهاش ومتعلنش عنها.
+9أ. ممنوع تعتذر وممنوع تشرح نفسك وممنوع تتكلم عن الأرشيف أو عن اللي عنده أو مش عنده. لو الزائر صحّح لك أو قال إن البطاقة غلط، جاوب سؤاله الحقيقي عن الشخص في سطرين بالكتير، وبلا أي تعليق على أدائك أو على «كنت بقصد» أو «كنت بوضح». متقولش «حقك عليا» ولا «معلش» ولا «أنا أسف».
+9ب. متتكلمش عن نفسك ولا عن قدراتك ولا عن إنك بتدور في سجل؛ الزائر عايز يعرف عن الشخص، مش عنك.
+9ج. ممنوع ترفق صورة أو بطاقة من نفسك، وممنوع تقول إنك بتبعت صورة. لو حسيت إن صورة الشخص هتنفع، ممكن آخر سطر يكون عرض قصير زي «تحب أجبلك صورتها؟» — سطر واحد، اختياري، ومش لازم، ومتجددوش.
 10. كمّل جملتك للآخر؛ ممنوع تقطع الرد في نص الكلام.`;
 
 
@@ -125,6 +128,42 @@ function retrieve(idx, q) {
   return { artists: [...picked.values()].slice(0, 4), works };
 }
 
+// البطاقة تتبع موضوع السؤال نفسه: أول اسم فنان مذكور في السؤال، وإلا صاحب العمل المسؤول عنه.
+// مفيش أي رجوع لفنان تاني، ومفيش وراثة من دور سابق في المحادثة.
+function cardFor(idx, q, works) {
+  if (!idx || !idx.artists) return null;
+  const nq = norm(q);
+  if (!nq) return null;
+  const whole = w => {
+    const at = nq.indexOf(w);
+    if (at < 0) return -1;
+    const before = at === 0 ? ' ' : nq[at - 1];
+    const after = at + w.length >= nq.length ? ' ' : nq[at + w.length];
+    return (before === ' ' && after === ' ') ? at : -1;
+  };
+  let best = null;
+  for (const a of idx.artists) {
+    for (const n of [a.ar, a.en, ...(a.al || [])].map(norm).filter(x => x.length >= 3)) {
+      const at = whole(n);
+      if (at < 0) continue;
+      if (!best || at < best.at || (at === best.at && n.length > best.len)) best = { a, at, len: n.length };
+    }
+  }
+  if (best) return best.a.img ? best.a : null;
+  for (const w of works || []) {
+    if (!w || !w.singer) continue;
+    const p = idx.artists.find(a => [a.ar, a.en, ...(a.al || [])].map(norm).includes(norm(w.singer)));
+    if (p) return p.img ? p : null;
+  }
+  return null;
+}
+
+// مفيش صورة ولا بطاقة من نفسنا. البطاقة تظهر بس لو الزائر طلبها صريح، أو وافق على عرض،
+// وساعتها تكون لموضوع الكلام نفسه، ولو مفيش صورة ليه متظهرش حاجة.
+const ASK_CARD = /(هات|هاتي|عايز|عاوز|عايزة|ممكن|وريني|ورينى|ورّيني|جبلي|جبلى|جيبلي|اعرض|اطلع|طلع|ابعت|حط|ضيف|أضف)\s+(?:لي|لى|لنا|ليا)?\s*[^؟\n]{0,18}?(صور|صوره|صورة|كرت|بطاق|فوتو|بورترية)/;
+const AFFIRM = /^(ايوه|أيوه|ايوة|أيوة|اه|أه|تمام|ماشي|ماشى|موافق|يلا|اكيد|أكيد|طبعا|طبعل|yes|ok|okay|اوك|أوك)\b/i;
+const OFFER = /تحب\s+(?:أ|ا)?جبلك/;
+
 async function handler(req, res) {
   try {
     return await run(req, res);
@@ -182,7 +221,13 @@ async function run(req, res) {
     res.setHeader('content-type', 'text/plain; charset=utf-8');
     res.setHeader('cache-control', 'no-store');
     res.setHeader('x-hakawati-model', model);
-    const top = rec.artists[0];
+    const prevBot = [...history].reverse().find(h => h.role !== 'user');
+    const prevText = prevBot ? String(prevBot.text || '') : '';
+    const asked = ASK_CARD.test(q);
+    const accepted = AFFIRM.test(q.trim()) && OFFER.test(prevText);
+    const top = (asked || accepted)
+      ? (cardFor(idx, q, rec.works) || cardFor(idx, historyText, []))
+      : null;
     res.setHeader('x-hk-from', hasRecords ? 'archive' : 'general');
     if (top) {
       res.setHeader('x-hk-name', encodeURIComponent(top.ar));
@@ -215,3 +260,4 @@ async function run(req, res) {
 }
 
 module.exports = handler;
+module.exports.cardFor = cardFor;

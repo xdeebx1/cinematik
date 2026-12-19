@@ -1,7 +1,8 @@
 /* ===== حكواتي — مساعد أرشيف سينماتيك ===== */
 .hk-launch{position:fixed;inset-inline-start:1.25rem;bottom:1.25rem;z-index:40;width:3.6rem;height:3.6rem;
   border-radius:50%;border:2px solid var(--brass);background:var(--oxblood);cursor:pointer;padding:0;
-  display:grid;place-items:center;box-shadow:0 6px 18px #14110f33;transition:transform .18s ease}
+  display:grid;place-items:center;box-shadow:0 0 0 6px var(--paper),0 6px 18px #14110f33;transition:transform .22s ease,opacity .22s ease}
+.hk-launch-away{transform:translateY(5.5rem);opacity:0;pointer-events:none}
 .hk-launch:hover{transform:translateY(-2px)}
 .hk-launch img{width:60%;height:60%;object-fit:contain;filter:brightness(0) saturate(100%) invert(92%) sepia(12%) saturate(400%) hue-rotate(340deg) brightness(103%)}
 .hk-launch:focus-visible{outline:2px solid var(--oxblood);outline-offset:4px}
@@ -101,6 +102,8 @@
 .hk-thread{border:1px solid var(--brass);background:color-mix(in srgb,var(--paper) 92%,#fff);padding:1rem;
   min-height:44vh;max-height:min(58vh,34rem);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.85rem}
 .hk-thread .hk-bubble{max-width:min(34rem,92%)}
+@media (max-width:520px){ .hk-thread .hk-row.bot .hk-bubble{max-width:calc(100% - 2.2rem)} }
+@media (min-width:521px){ .hk-thread .hk-bubble{max-width:100%} .hk-row.bot .hk-bubble{flex:1 1 auto} }
 .hk-composer{display:flex;gap:.5rem;align-items:flex-end;padding:.7rem 0 .5rem;background:var(--paper);position:sticky;bottom:0}
 .hk-composer .hk-input{flex:1}
 .hk-page .hk-note{padding-bottom:1.2rem}
@@ -119,15 +122,19 @@ html.hk-lock .hk-launch{display:none}
 .hk-page{position:fixed;top:var(--hk-bar,64px);left:0;right:0;bottom:0;
   height:auto;display:flex;flex-direction:column;padding-bottom:0;margin:0 auto;max-width:52rem;
   background:var(--paper)}
-.hk-page .head{flex:0 0 auto;margin-bottom:.6rem}
-.hk-page .head .lede{margin-bottom:0}
+.hk-page .head{flex:0 0 auto;margin:0 0 .5rem}
+.hk-page .head.hk-head-compact{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;padding:.7rem 0 .5rem;
+  width:100%;max-width:44rem;margin-inline:auto}
+.hk-page .head.hk-head-compact h1{font-family:var(--f-display);font-size:clamp(1.3rem,3.4vw,1.6rem);line-height:1.5;margin:0;padding-top:.1rem}
+.hk-head-compact .kicker{margin:0;font-size:.78rem;letter-spacing:.02em;color:var(--ink-2)}
+.hk-page .head .lede{display:none}
 .hk-thread{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;
   width:100%;max-width:44rem;margin-inline:auto;padding-bottom:1.1rem;scroll-padding-bottom:1.1rem}
-.hk-composer{flex:0 0 auto;position:static;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom,0px))}
+.hk-composer{flex:0 0 auto;position:static;width:100%;max-width:44rem;margin-inline:auto;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom,0px))}
 @media (max-width:520px){
   .hk-page{top:var(--hk-bar,56px);padding:0 .9rem}
-  .hk-page .head{padding:.6rem 0 .4rem}
-  .hk-page .head h1{font-size:1.8rem}
-  .hk-page .head .lede{font-size:.92rem}
+  .hk-page .head{padding:.55rem 0 .3rem}
+  .hk-page .head.hk-head-compact h1{font-size:1.35rem;line-height:1.5}
+  .hk-head-compact .kicker{font-size:.72rem}
   .hk-thread{border:1px solid var(--brass)}
 }

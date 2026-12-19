@@ -134,8 +134,26 @@ function Composer({ input, setInput, onSend, streaming, onStop }) {
 }
 
 export default function Hakawati() {
+  const ref = useRef(null);
+  // على الموبايل الزر بيسيب الشاشة وهو بينزل يقرأ، عشان مايغطّيش اسم الفنان.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const el = ref.current;
+      if (el) {
+        if (window.innerWidth <= 520) {
+          if (y > last + 6) el.classList.add('hk-launch-away');
+          else if (y < last - 6) el.classList.remove('hk-launch-away');
+        } else el.classList.remove('hk-launch-away');
+      }
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
-    <button className="hk-launch" onClick={() => navigate('/hakawati')} aria-label={`افتح صفحة ${BOT_NAME}`}>
+    <button ref={ref} className="hk-launch" onClick={() => navigate('/hakawati')} aria-label={`افتح صفحة ${BOT_NAME}`}>
       <img src="/hakawati-mark.png" alt="" />
     </button>
   );
@@ -165,10 +183,9 @@ export function HakawatiPage({ getImage }) {
   };
   return (
     <section className="view hk-page" ref={pageRef}>
-      <header className="head">
-        <p className="kicker">مساعد الأرشيف</p>
+      <header className="head hk-head-compact">
         <h1>حكواتي</h1>
-        <p className="lede">اسأل عن أي فنان أو فيلم أو أغنية في أرشيف سينماتيك، وأنا أحكي لك من السجل.</p>
+        <p className="kicker">مساعد الأرشيف · اسأل عن أي فنان أو فيلم أو أغنية</p>
       </header>
       <div className="hk-thread" onScroll={onScroll}>
         {msgs.length === 0 ? (

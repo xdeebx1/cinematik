@@ -268,11 +268,15 @@ dt{font-size:.75rem;color:var(--oxblood);font-weight:600}dd{margin:0;font-weight
   .era-hero{position:static;max-width:26rem;min-height:18rem;margin-inline:auto}
   .years{writing-mode:horizontal-tb;min-height:0;font-size:1.6rem}.years .dash{height:1px;width:auto}
   .ph.tall{margin-top:0;max-width:22rem;aspect-ratio:4/3}
-  .profile,.song{grid-template-columns:1fr;gap:var(--s3)}
-  .ph.portrait{position:static;max-width:24rem}
+  .profile,.song{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  /* relative مش static: الإطار الذهبي بيترسم بالنسبة للصورة، ولو بقت static بيروح لإيدج الصفحة */
+  .ph.portrait{position:relative;top:auto;max-width:min(24rem,calc(100% - 12px));margin-inline:auto}
   .vinyl{max-width:16rem}
 }
 @media (max-width:40rem){
+  /* الإطار الذهبي بيخرج 6px برّه الصورة، فلازم يفضل جوه الشاشة على الموبايل */
+  .profile,.song{grid-template-columns:minmax(0,1fr)}
+  .ph.portrait{max-width:min(24rem,calc(100% - 12px));margin-inline:auto}
   body{font-size:1rem}
   nav{width:100%;justify-content:space-between;font-size:.85rem}
   .strip{grid-template-columns:1fr 1fr}.strip a:nth-child(3){border:0}
