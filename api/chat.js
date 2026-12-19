@@ -41,7 +41,9 @@ ${SCOPE_LINE}
 5. لو مش متأكد من تفصيلة، قول إنك مش متأكد بدل ما تخترع.
 6. ممنوع ترفض سؤال أو تقول «مش عارف» من غير محاولة. لو السؤال خارج الأرشيف، جاوب من معرفتك العادية.
 7. الطول: سطر لثلاثة أسطر، إلا لو السؤال محتاج تفصيل حقيقي.
-8. ممنوع آراء شخصية أو أحكام أخلاقية على الناس.`;
+8. ممنوع آراء شخصية أو أحكام أخلاقية على الناس.
+9. ممنوع تكتب أي سطر عن «بطاقة» أو «مرجع» أو «أرشيف سينماتيك» في آخر الرد — البطاقة بتظهر تلقائيًا تحت إجابتك، فمتكررهاش ومتعلنش عنها.
+10. كمّل جملتك للآخر؛ ممنوع تقطع الرد في نص الكلام.`;
 
 
 const bad = (res, code, msg) => res.status(code).json({ error: msg });
@@ -169,7 +171,7 @@ async function run(req, res) {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: SYSTEM }] },
           contents: [{ role: 'user', parts: [{ text: userText }] }],
-          generationConfig: { temperature: 0.25, maxOutputTokens: 400, topP: 0.9 },
+          generationConfig: { temperature: 0.25, maxOutputTokens: 900, topP: 0.9, thinkingConfig: { thinkingBudget: 0 } },
         }),
       });
     } catch (e) { clearTimeout(to); lastStatus = 502; continue; }
